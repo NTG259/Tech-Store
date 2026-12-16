@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/auth")
+@RequestMapping("/api/auth")
 @Valid
 public class AuthController {
     private final AuthenticationManagerBuilder authenticationManagerBuilder;

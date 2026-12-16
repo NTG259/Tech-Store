@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/admin/users")
+@RequestMapping("/api/admin/users")
 @RequiredArgsConstructor
 public class AdminUserController {
     private final UserService userService;
@@ -36,7 +36,7 @@ public class AdminUserController {
     }
 
     // Cập nhật thông tin người dùng bởi Admin (có quyền update Role)
-    @PutMapping("{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<UserResponseDTO>> updateUserByAdmin(
             @PathVariable Long id,
             @Valid @RequestBody UpdateUserByAdminDTO dto) {

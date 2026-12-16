@@ -8,7 +8,11 @@ TechStore is an e-commerce app made of two independent projects plus Docker setu
 - `frontend/`: React 19 + Vite 7 (JavaScript, no TypeScript), Ant Design 6, Tailwind 4, Redux Toolkit, react-router v6. Port **5173**.
 - `docker/docker-compose.yml`: runs mysql + backend + frontend (nginx).
 
-Code comments, UI strings and API error messages are in Vietnamese.
+Language rules:
+- Code comments are in Vietnamese.
+- Client-facing UI (`page/client`, `page/auth`, `layout/client`, `layout/response`) is in **English**. The shop is "Crooked Lane Magic Shop", a dark wizarding-shop theme.
+- The admin area (`page/admin`, `components/`, `layout/admin`) is still in Vietnamese.
+- Backend messages (`ErrorCode`, validation messages, `ApiResponse.message`) are still in Vietnamese. Client pages that show `err.message` from the backend therefore show Vietnamese text.
 
 **Coding conventions live in `docs/`**: `api-conventions.md`, `backend-conventions.md`, `frontend-conventions.md` and `new-feature-checklist.md`. Read the relevant file before writing code and follow it. The whole API is snake_case: Jackson has `SNAKE_CASE` enabled globally. Java fields stay camelCase, but `@RequestParam` names must be written in snake_case explicitly. Frontend keys for API data are snake_case, while JS variables and props stay camelCase.
 
@@ -55,7 +59,7 @@ Docker (from `docker/`): `docker compose up -d --build`. The app is served at ht
 
 ### Frontend (`frontend/src`)
 - Routes are all defined in `main.jsx` (`createBrowserRouter`).
-  - Client pages are at `/`, `/products`, `/cart`, `/checkout`, `/profile`, `/orders`, …. Auth-only pages are wrapped in `RequireAuth`, which checks the Redux `auth.isAuthenticated` state.
+  - Client pages are at `/`, `/products`, `/movies`, `/cart`, `/checkout`, `/profile`, `/orders`, …. Auth-only pages are wrapped in `RequireAuth`, which checks the Redux `auth.isAuthenticated` state.
   - The admin area is `/dashboard/*`, nested under `App.jsx`, which uses `layout/admin/AdminLayout`.
 - `page/` holds route components (`admin`, `client`, `auth`). `components/` holds admin forms and modals per entity. `layout/` holds the admin/client shells and the success/error pages.
 - **API layer:** each `service/<entity>/api.js` calls the shared axios instance in `utils/axios.custom.js`, which:
@@ -65,4 +69,6 @@ Docker (from `docker/`): `docker compose up -d --build`. The app is served at ht
   - on a 401, calls `/api/auth/refresh` once (via the cookie), stores the new token, and retries the request. If the refresh fails, it clears storage and redirects to `/login`.
 - Auth state is kept in `service/auth/authSlice.js` plus `storage.js` (localStorage keys `access_token` and `user`). The Redux store only has the `auth` reducer.
 - Image uploads go straight from the browser to Cloudinary (`service/img/api.js`, unsigned preset). The backend only stores the URLs.
+- **Client theme:** `layout/client/magic/` holds the shared dark theme: `magic.css` (CSS variables plus classes such as `magic-page`, `btn-gold`, `btn-ghost`, `magic-card`, `magic-input`, `magic-label`), the parallax/reveal hooks, the SVG scene layers, `PageBanner`, and `antdTheme.js` (wrap antd popups in `ConfigProvider` with it). The admin area keeps the default antd look.
+- Static, non-API content lives in `src/data/` (e.g. `movies.js` for `/movies`). `utils/format.js` has `formatVND`.
 - React Compiler (`babel-plugin-react-compiler`) is enabled in `vite.config.js`.

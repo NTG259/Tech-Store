@@ -12,11 +12,14 @@ page/client/        Trang người dùng
 page/auth/          Login, Register
 components/<entity>/  Form, modal, chi tiết dùng trong trang admin: <entity>.form.jsx, <entity>.edit.jsx, <entity>.detail.jsx
 layout/admin/       Header, Sider, Footer của admin
-layout/client/      Header, Footer, ProductCard, Pagination, ... của client
+layout/client/      Header, Footer, Pagination, Sidebar, ... của client
+layout/client/magic/  Theme tối dùng chung cho client: magic.css, hook parallax/reveal, các lớp cảnh SVG, PageBanner, antdTheme.js
 layout/response/    Trang Success, Error, RouteError
 service/<entity>/api.js   Các hàm gọi API của entity đó
 service/auth/       Redux store, authSlice, storage (localStorage)
 utils/axios.custom.js     Axios instance dùng chung
+utils/format.js     formatVND
+data/               Dữ liệu tĩnh không lấy từ API (vd. movies.js)
 ```
 
 ## 2. Đặt tên
@@ -55,7 +58,7 @@ Code cũ còn vài hàm không có hậu tố `API` (`getCart`, `addToCart`). H�
   const res = await fetchAllProductsAPI(1, 10);
   res.data        // mảng sản phẩm, hoặc object với ApiResponse
   res.meta        // phân trang (với PaginationResponse)
-  res.message     // message tiếng Việt từ backend
+  res.message     // message từ backend (hiện viết tiếng Việt)
   ```
 
   **Không** viết `res.data.data`.
@@ -84,7 +87,7 @@ const loadData = async () => {
 useEffect(() => { loadData(); }, [current, pageSize, searchText]);
 ```
 
-- Thông báo cho người dùng dùng `message` của antd, nội dung tiếng Việt. Ưu tiên hiển thị `err.message` mà backend trả về.
+- Thông báo cho người dùng dùng `message` của antd. Nội dung viết tiếng Anh ở trang client, tiếng Việt ở trang admin. Ưu tiên hiển thị `err.message` mà backend trả về (lưu ý: message backend hiện là tiếng Việt).
 - Phân trang gửi `page` bắt đầu từ 1, khớp với `current` của antd `Table`/`Pagination`.
 
 ## 5. State & xác thực
@@ -109,8 +112,14 @@ useEffect(() => { loadData(); }, [current, pageSize, searchText]);
 ## 7. UI
 
 - **Trang admin** dùng component của Ant Design (`Table`, `Form`, `Modal`, `Card`, …). Form tạo/sửa đặt trong `components/<entity>/` và mở dạng `Modal`.
-- **Trang client** dùng Tailwind utility class. Màu nhấn chính là `#db4444`. Tái sử dụng các component trong `layout/client/` (`Header`, `Footer`, `ProductCard`, `Pagination`, `SectionTag`, `ViewAllButton`) thay vì viết lại.
-- Toàn bộ text hiển thị viết tiếng Việt.
+- **Trang client** dùng theme tối "Crooked Lane Magic Shop" (thư viện về đêm, chủ đề phù thủy):
+  - Bọc trang bằng `className="magic-page"` và import `layout/client/magic/magic.css`.
+  - Màu lấy từ biến CSS: `--ink`, `--ink-soft`, `--cream`, `--cream-muted`, `--gold`, `--gold-bright`. Không dùng màu `#db4444` của theme cũ.
+  - Dùng class có sẵn: `btn-gold`, `btn-ghost`, `magic-card`, `magic-input`, `magic-label`, `ornament`, `magic-focus`. Tiêu đề dùng `font-display` (Cormorant Garamond), nội dung là EB Garamond.
+  - Tái sử dụng `Header`, `Footer`, `Pagination`, `Sidebar` trong `layout/client/`, và `PageBanner` trong `layout/client/magic/` làm tiêu đề trang phụ.
+  - Component antd có popup (Dropdown, Upload, Image, ...) phải bọc `ConfigProvider` với `layout/client/magic/antdTheme.js`.
+  - Không dùng logo, huy hiệu, ảnh phim hay font chính thức của Harry Potter. Tên Harry Potter chỉ xuất hiện trong tên sản phẩm.
+- **Ngôn ngữ:** text hiển thị ở trang client viết **tiếng Anh**. Trang admin vẫn viết tiếng Việt. Comment trong code viết tiếng Việt.
 - Ảnh sản phẩm upload qua `uploadToCloudinary` (antd `Upload` `customRequest`). Backend chỉ lưu URL ảnh.
 
 ## 8. Lệnh

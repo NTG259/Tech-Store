@@ -25,6 +25,7 @@ Ví dụ minh hoạ: thêm resource `Brand` có trang quản trị CRUD.
 - [ ] **Trang**: `page/admin/Brands.jsx`, gồm antd `Table`, phân trang `page`/`size`, ô tìm kiếm, và `Popconfirm` khi xoá.
 - [ ] **Route**: thêm `{ path: "/dashboard/brands", Component: Brands }` vào `main.jsx`.
 - [ ] **Menu**: thêm mục vào `layout/admin/AppSider.jsx`.
+- [ ] **Ngôn ngữ**: text trang admin viết tiếng Việt. Nếu tính năng có phần hiển thị ở trang client thì text viết tiếng Anh và dùng theme tối (xem [frontend-conventions.md](frontend-conventions.md#7-ui)).
 
 ## Kiểm tra trước khi commit
 

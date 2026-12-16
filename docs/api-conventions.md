@@ -62,7 +62,7 @@ Quy tắc:
 }
 ```
 
-- `message` viết bằng tiếng Việt, dùng để hiển thị trực tiếp cho người dùng.
+- `message` hiện viết bằng tiếng Việt, dùng để hiển thị trực tiếp cho người dùng. Giao diện client đã chuyển sang tiếng Anh, nên message hiện trên trang client sẽ là tiếng Việt cho tới khi backend được dịch.
 - `status` phải trùng với HTTP status của response.
 
 ### Response danh sách có phân trang: `PaginationResponse<T>`

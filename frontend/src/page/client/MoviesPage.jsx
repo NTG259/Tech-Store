@@ -36,7 +36,7 @@ function MoviePoster({ movie, index, onPlay }) {
             data-reveal
             style={{ transitionDelay: `${(index % 4) * 110}ms` }}
             className="magic-focus group text-left cursor-pointer"
-            aria-label={`Xem trailer ${movie.titleVi}`}
+            aria-label={`Watch the ${movie.title} trailer`}
         >
             <div
                 className="relative aspect-[2/3] overflow-hidden border border-[var(--gold)]/35 transition-transform duration-500 group-hover:-translate-y-2"
@@ -51,11 +51,11 @@ function MoviePoster({ movie, index, onPlay }) {
                 </span>
 
                 <div className="relative h-full flex flex-col items-center justify-between p-7 text-center">
-                    <p className="text-[11px] tracking-[0.35em] uppercase text-[var(--gold)]">Phần {movie.part}</p>
+                    <p className="text-[11px] tracking-[0.35em] uppercase text-[var(--gold)]">Part {movie.part}</p>
                     <Motif size={64} strokeWidth={0.9} className="text-[var(--gold-bright)]/90" aria-hidden="true" />
                     <div>
                         <h3 className="font-display text-xl lg:text-2xl font-semibold leading-tight text-[var(--cream)]">
-                            {movie.titleVi}
+                            {movie.title}
                         </h3>
                         <p className="mt-2 text-sm text-[var(--cream-muted)]">{movie.year}</p>
                     </div>
@@ -97,23 +97,23 @@ function TrailerModal({ movie, onClose }) {
             className="fixed inset-0 z-[1000] flex items-center justify-center p-4 md:p-10 bg-black/85 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
-            aria-label={`Trailer ${movie.titleVi}`}
+            aria-label={`${movie.title} trailer`}
             onClick={onClose}
         >
             <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
                 <div className="flex items-start justify-between gap-4 mb-4">
                     <div>
                         <p className="text-xs tracking-[0.3em] uppercase text-[var(--gold)]">
-                            Phần {movie.part} · {movie.year}
+                            Part {movie.part} · {movie.year}
                         </p>
-                        <h2 className="font-display text-2xl md:text-3xl font-semibold text-[var(--cream)]">{movie.titleVi}</h2>
+                        <h2 className="font-display text-2xl md:text-3xl font-semibold text-[var(--cream)]">{movie.title}</h2>
                     </div>
                     <button
                         ref={closeRef}
                         type="button"
                         onClick={onClose}
                         className="magic-focus shrink-0 w-11 h-11 rounded-full border border-[var(--gold)]/50 flex items-center justify-center text-[var(--gold-bright)] hover:bg-[var(--gold)]/10 cursor-pointer"
-                        aria-label="Đóng trailer"
+                        aria-label="Close trailer"
                     >
                         <X size={20} />
                     </button>
@@ -123,7 +123,7 @@ function TrailerModal({ movie, onClose }) {
                     <iframe
                         className="absolute inset-0 w-full h-full"
                         src={`https://www.youtube-nocookie.com/embed/${movie.trailerId}?autoplay=1&rel=0`}
-                        title={`Trailer ${movie.titleVi}`}
+                        title={`${movie.title} trailer`}
                         allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                         allowFullScreen
                     />
@@ -135,7 +135,7 @@ function TrailerModal({ movie, onClose }) {
                     rel="noreferrer"
                     className="magic-focus inline-flex items-center gap-2 mt-4 text-sm text-[var(--cream-muted)] hover:text-[var(--gold-bright)]"
                 >
-                    Video không phát được? Mở trên YouTube <ExternalLink size={14} />
+                    Video won't play? Open it on YouTube <ExternalLink size={14} />
                 </a>
             </div>
         </div>
@@ -190,12 +190,12 @@ export default function MoviesPage() {
                     className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6"
                     style={{ ...layerStyle(0.35), opacity: "max(0, calc(1 - var(--scroll, 0) / 380))" }}
                 >
-                    <p className="ornament text-xs md:text-sm tracking-[0.4em] uppercase mb-5">Tầng hầm Tiệm Phép Thuật</p>
+                    <p className="ornament text-xs md:text-sm tracking-[0.4em] uppercase mb-5">The Crooked Lane cellar</p>
                     <h1 className="font-display font-semibold text-[clamp(3rem,8vw,6rem)] leading-none text-[var(--cream)] candle-glow">
-                        Rạp Chiếu Bóng
+                        The Picture House
                     </h1>
                     <p className="mt-6 max-w-xl text-lg md:text-xl text-[var(--cream-muted)] italic">
-                        Tám phần phim, tám chuyến phiêu lưu. Chọn một tấm poster để xem trailer.
+                        Eight films, eight adventures. Pick a poster to watch its trailer.
                     </p>
                 </div>
             </section>
@@ -213,13 +213,13 @@ export default function MoviesPage() {
             <section className="relative py-24 px-6 bg-[var(--ink-soft)]">
                 <div className="max-w-2xl mx-auto text-center" data-reveal>
                     <h2 className="font-display text-4xl md:text-5xl font-semibold text-[var(--cream)] candle-glow">
-                        Mang một chút phép thuật về nhà
+                        Take a little magic home
                     </h2>
                     <p className="mt-5 text-lg text-[var(--cream-muted)] italic">
-                        Đũa phép, khăn bốn nhà, sách cổ và bản đồ đang chờ trên kệ.
+                        Wands, house scarves, old books and maps are waiting on the shelves.
                     </p>
                     <Link to="/products" className="btn-gold mt-10">
-                        Xem tất cả sản phẩm <ArrowRight size={18} />
+                        View all products <ArrowRight size={18} />
                     </Link>
                 </div>
             </section>

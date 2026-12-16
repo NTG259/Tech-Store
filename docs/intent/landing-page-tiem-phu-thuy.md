@@ -1,6 +1,8 @@
 # Ý định: Landing page trang chủ "Tiệm Phép Thuật Hẻm Xéo"
 
 > Trạng thái: đã xác nhận (2026-12-16). Đây là tài liệu ý định, chưa phải spec kỹ thuật.
+>
+> **Cập nhật 2026-12-16:** toàn bộ chữ trên giao diện phía khách hàng chuyển sang **tiếng Anh**. Tên tiệm tiếng Anh là **Crooked Lane Magic Shop** (dịch nghĩa "Hẻm Xéo", không dùng tên "Diagon Alley"). Khu admin và thông báo lỗi từ backend vẫn bằng tiếng Việt.
 
 ## Bối cảnh
 

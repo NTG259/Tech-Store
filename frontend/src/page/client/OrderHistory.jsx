@@ -11,17 +11,17 @@ import "../../layout/client/magic/magic.css";
 
 function SidebarFilter({ appliedStatus, onApplyFilter }) {
   const statuses = [
-    { label: "Tất cả", value: "" },
-    { label: "Đang chờ", value: "PENDING" },
-    { label: "Đang giao", value: "SHIPPING" },
-    { label: "Đã giao", value: "DELIVERED" },
-    { label: "Đã xác nhận", value: "CONFIRMED" },
-    { label: "Đã hủy", value: "CANCELLED" }
+    { label: "All", value: "" },
+    { label: "Pending", value: "PENDING" },
+    { label: "Shipping", value: "SHIPPING" },
+    { label: "Delivered", value: "DELIVERED" },
+    { label: "Confirmed", value: "CONFIRMED" },
+    { label: "Cancelled", value: "CANCELLED" }
   ];
 
   return (
     <div className="magic-card p-6">
-      <h3 className="magic-label mb-5">Trạng thái</h3>
+      <h3 className="magic-label mb-5">Status</h3>
       <div className="flex flex-row flex-wrap md:flex-col gap-x-6 gap-y-4">
         {statuses.map((s) => {
           const isActive = appliedStatus === s.value;
@@ -85,7 +85,7 @@ const OrderHistory = () => {
             id: order.id,
             orderNumber: order.id,
             datePlaced: order.created_at
-              ? new Date(order.created_at).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })
+              ? new Date(order.created_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
               : "N/A",
             total: order.total_amount
               ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.total_amount)
@@ -93,9 +93,9 @@ const OrderHistory = () => {
             status: order.status,
             products: Array.isArray(order.items) ? order.items.map(item => ({
               image: item.product_img || "https://placehold.co/160x160/17100b/b8a98a/png?text=%E2%9C%A6",
-              name: item.product_name || "Sản phẩm không xác định",
+              name: item.product_name || "Unknown item",
               price: item.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price) : "0 ₫",
-              description: item.description || "Chưa có mô tả.",
+              description: item.description || "No description yet.",
             })) : []
           };
         });
@@ -121,7 +121,7 @@ const OrderHistory = () => {
   return (
     <div className="magic-page min-h-screen flex flex-col">
       <Header />
-      <PageBanner eyebrow="Sổ ghi chép của tiệm" title="Đơn" highlight="hàng" />
+      <PageBanner eyebrow="The shop ledger" title="My" highlight="orders" />
 
       <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24 w-full flex-1">
         <div className="flex flex-col md:flex-row gap-10">
@@ -131,12 +131,12 @@ const OrderHistory = () => {
 
           <div className="flex-1 min-w-0 flex flex-col">
             {isLoading ? (
-              <div className="py-20 text-center text-[var(--cream-muted)] italic">Đang lật sổ...</div>
+              <div className="py-20 text-center text-[var(--cream-muted)] italic">Turning the pages...</div>
             ) : orders.length === 0 ? (
               <div className="py-20 text-center flex flex-col items-center gap-4 border border-[var(--gold)]/15">
                 <ScrollText size={48} strokeWidth={1} className="text-[var(--gold)]" />
-                <p className="font-display text-2xl text-[var(--cream)]">Chưa có đơn hàng nào</p>
-                <Link to="/products" className="btn-ghost mt-2">Ghé kho đồ</Link>
+                <p className="font-display text-2xl text-[var(--cream)]">No orders yet</p>
+                <Link to="/products" className="btn-ghost mt-2">Visit the storeroom</Link>
               </div>
             ) : (
               <div className="flex flex-col gap-8">

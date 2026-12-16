@@ -7,13 +7,13 @@ import './magic/magic.css';
 const CONTACT = {
     email: 'exclusive@gmail.com',
     phone: '+88015-88888-9999',
-    address: 'Số 9, Hẻm Xéo, Phố Phép Thuật',
+    address: '9 Crooked Lane, Wizarding Quarter',
 };
 
 const LINKS = [
-    { to: '/', label: 'Trang chủ' },
-    { to: '/products', label: 'Sản phẩm' },
-    { to: '/movies', label: 'Rạp Chiếu Bóng' },
+    { to: '/', label: 'Home' },
+    { to: '/products', label: 'Products' },
+    { to: '/movies', label: 'The Picture House' },
 ];
 
 export default function Footer() {
@@ -29,16 +29,16 @@ export default function Footer() {
                     {/* Thương hiệu */}
                     <div>
                         <h2 className="font-display text-3xl font-semibold leading-tight text-[var(--cream)]">
-                            Tiệm Phép Thuật <span className="italic text-[var(--gold-bright)]">Hẻm Xéo</span>
+                            Crooked Lane <span className="italic text-[var(--gold-bright)]">Magic Shop</span>
                         </h2>
                         <p className="mt-4 max-w-sm text-[var(--cream-muted)] italic leading-relaxed">
-                            Đũa phép, áo choàng, sách cổ và những món đồ kỳ bí cho phù thủy ở mọi lứa tuổi.
+                            Wands, robes, old books and curious objects for witches and wizards of every age.
                         </p>
                     </div>
 
                     {/* Khám phá */}
-                    <nav aria-label="Liên kết chân trang">
-                        <h3 className="text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-5">Khám phá</h3>
+                    <nav aria-label="Footer links">
+                        <h3 className="text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-5">Explore</h3>
                         <ul className="flex flex-col gap-3">
                             {LINKS.map((link) => (
                                 <li key={link.to}>
@@ -55,7 +55,7 @@ export default function Footer() {
 
                     {/* Liên hệ */}
                     <div>
-                        <h3 className="text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-5">Liên hệ</h3>
+                        <h3 className="text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-5">Contact</h3>
                         <ul className="flex flex-col gap-3 text-[var(--cream-muted)]">
                             <li className="flex items-center gap-3">
                                 <Mail size={17} strokeWidth={1.5} className="shrink-0 text-[var(--gold)]" />
@@ -78,9 +78,9 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-14 pt-6 border-t border-[var(--gold)]/15 flex flex-col md:flex-row gap-2 items-center justify-between text-sm text-[var(--cream-muted)]/70">
-                    <p>© {new Date().getFullYear()} Tiệm Phép Thuật Hẻm Xéo.</p>
+                    <p>© {new Date().getFullYear()} Crooked Lane Magic Shop.</p>
                     <p className="italic text-center md:text-right">
-                        Cửa hàng của người hâm mộ, không liên kết với Warner Bros. hay J.K. Rowling.
+                        A fan-made shop, not affiliated with Warner Bros. or J.K. Rowling.
                     </p>
                 </div>
             </div>

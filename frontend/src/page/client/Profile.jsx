@@ -76,7 +76,7 @@ const Profile = () => {
                     avatar: user.avatar || prev.avatar,
                 }));
             } catch {
-                message.error("Không thể tải thông tin hồ sơ");
+                message.error("Could not load your profile");
             } finally {
                 setLoading(false);
             }
@@ -104,26 +104,26 @@ const Profile = () => {
                 ...options,
                 onSuccess: (data, file) => {
                     setForm(prev => ({ ...prev, avatar: data.secure_url }));
-                    message.success("Tải ảnh lên thành công!");
+                    message.success("Photo uploaded!");
                     options.onSuccess(data, file);
                 },
                 onError: (err) => {
-                    message.error("Lỗi khi tải ảnh lên!");
+                    message.error("Photo upload failed!");
                     options.onError(err);
                 }
             });
         } catch {
-            message.error("Đã xảy ra lỗi hệ thống!");
+            message.error("Something went wrong!");
         }
     };
 
     const handleSaveChanges = async () => {
         // 2. Thêm logic Validate kiểm tra không null / khoảng trắng
         if (!form.full_name || !form.full_name.trim()) {
-            return message.error("Vui lòng nhập họ và tên!");
+            return message.error("Please enter your full name!");
         }
         if (!form.phone_number || !form.phone_number.trim()) {
-            return message.error("Vui lòng nhập số điện thoại!");
+            return message.error("Please enter your phone number!");
         }
 
         try {
@@ -146,12 +146,12 @@ const Profile = () => {
                 }));
             }
 
-            message.success("Đã lưu thay đổi thành công!");
+            message.success("Changes saved!");
         } catch (error) {
             message.error(
                 error?.response?.data?.message ||
                 error?.message ||
-                "Cập nhật hồ sơ thất bại"
+                "Could not update your profile"
             );
         }
     };
@@ -164,7 +164,7 @@ const Profile = () => {
     return (
         <div className="magic-page min-h-screen">
             <Header />
-            <PageBanner eyebrow="Hồ sơ phù thủy" title="Tài khoản" highlight="của tôi" />
+            <PageBanner eyebrow="Wizard's record" title="My" highlight="account" />
 
             <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
                 <div className="magic-card max-w-[870px] mx-auto p-6 md:p-10">
@@ -178,7 +178,7 @@ const Profile = () => {
                                     setPreviewImage(form.avatar);
                                     setPreviewOpen(true);
                                 }}
-                                aria-label="Xem ảnh đại diện"
+                                aria-label="View profile photo"
                             >
                                 <UserRound size={56} strokeWidth={1} className="absolute text-[var(--gold)]/60" />
                                 <img
@@ -202,7 +202,7 @@ const Profile = () => {
                                     accept="image/*"
                                 >
                                     <button type="button" className="btn-ghost !py-2 text-sm cursor-pointer">
-                                        <ImagePlus size={16} /> Đổi ảnh
+                                        <ImagePlus size={16} /> Change photo
                                     </button>
                                 </Upload>
                             </ConfigProvider>
@@ -210,20 +210,20 @@ const Profile = () => {
 
                         {/* Thông tin */}
                         <div className="flex-1">
-                            <h2 className="font-display text-3xl font-semibold text-[var(--cream)] mb-6">Cập nhật thông tin</h2>
+                            <h2 className="font-display text-3xl font-semibold text-[var(--cream)] mb-6">Update your details</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <FormField label="Họ và tên" value={form.full_name} onChange={setField("full_name")} required />
-                                <FormField label="Số điện thoại" value={form.phone_number} onChange={setField("phone_number")} required />
+                                <FormField label="Full name" value={form.full_name} onChange={setField("full_name")} required />
+                                <FormField label="Phone number" value={form.phone_number} onChange={setField("phone_number")} required />
                                 <FormField label="Email" value={form.email} disabled />
-                                <FormField label="Địa chỉ" value={form.address} onChange={setField("address")} />
+                                <FormField label="Address" value={form.address} onChange={setField("address")} />
                             </div>
 
                             <div className="flex flex-wrap items-center justify-end gap-4 mt-10">
                                 <button type="button" onClick={handleCancel} className="btn-ghost cursor-pointer">
-                                    Hủy bỏ
+                                    Cancel
                                 </button>
                                 <button type="button" onClick={handleSaveChanges} disabled={loading} className="btn-gold cursor-pointer">
-                                    Lưu thay đổi
+                                    Save changes
                                 </button>
                             </div>
                         </div>

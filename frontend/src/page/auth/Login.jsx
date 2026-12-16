@@ -39,7 +39,7 @@ const Login = () => {
         e?.preventDefault();
         // Kiểm tra validation cơ bản trước khi gọi API
         if (!form.username || !form.password) {
-            message.warning("Vui lòng nhập đầy đủ email và mật khẩu!");
+            message.warning("Please enter your email and password!");
             return;
         }
 
@@ -62,7 +62,7 @@ const Login = () => {
             }
           
             // Thông báo đăng nhập thành công
-            message.success("Đăng nhập thành công!");
+            message.success("Signed in!");
 
             // 3. Chuyển trang
             if (user?.role === "ADMIN") navigate("/dashboard");
@@ -75,9 +75,9 @@ const Login = () => {
 
             // 2. THAY THẾ ALERT BẰNG MESSAGE.ERROR
             if (errorPayload && errorPayload.errors === "USER_DISABLED") {
-                message.error(errorPayload.message || "Tài khoản của bạn đã bị khóa!");
+                message.error(errorPayload.message || "Your account has been locked!");
             } else {
-                message.error(errorPayload?.message || "Đăng nhập thất bại! Vui lòng kiểm tra lại thông tin.");
+                message.error(errorPayload?.message || "Sign-in failed! Please check your details.");
             }
         }
     }
@@ -86,23 +86,23 @@ const Login = () => {
         <div className="magic-page min-h-screen flex flex-col">
             <Header />
             <AuthScene
-                eyebrow="Chào mừng trở lại"
-                title="Đăng"
-                highlight="nhập"
-                subtitle="Cánh cửa tiệm đã mở, chỉ chờ bạn bước vào."
-                quote="“Phép thuật bắt đầu từ lúc bạn quay lại.”"
+                eyebrow="Welcome back"
+                title="Sign"
+                highlight="in"
+                subtitle="The shop door is open, just waiting for you to step inside."
+                quote="“The magic starts the moment you come back.”"
             >
                 <form onSubmit={handleLogin} className="flex flex-col gap-6" noValidate>
                     <AuthInput id="login-email" label="Email" value={form.username} onChange={set("username")} autoComplete="username" />
-                    <AuthInput id="login-password" label="Mật khẩu" type="password" value={form.password} onChange={set("password")} autoComplete="current-password" />
+                    <AuthInput id="login-password" label="Password" type="password" value={form.password} onChange={set("password")} autoComplete="current-password" />
 
                     <button type="submit" className="btn-gold w-full justify-center mt-4 cursor-pointer">
-                        Đăng nhập
+                        Sign in
                     </button>
                     <p className="text-center text-[var(--cream-muted)]">
-                        Chưa có tài khoản?{" "}
+                        No account yet?{" "}
                         <Link to="/register" className="magic-focus text-[var(--gold-bright)] hover:underline underline-offset-4">
-                            Tạo tài khoản
+                            Create one
                         </Link>
                     </p>
                 </form>

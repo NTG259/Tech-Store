@@ -6,7 +6,7 @@ export default function HouseBanner({ house, delay = 0 }) {
 
     return (
         <div className="sway" style={{ animationDelay: `${delay}s` }}>
-            <svg viewBox="0 0 200 360" className="w-full h-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)]" role="img" aria-label={`Cờ nhà ${name}`}>
+            <svg viewBox="0 0 200 360" className="w-full h-auto drop-shadow-[0_18px_30px_rgba(0,0,0,0.6)]" role="img" aria-label={`${name} house banner`}>
                 <defs>
                     <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
                         <stop offset="0%" stopColor={main} />

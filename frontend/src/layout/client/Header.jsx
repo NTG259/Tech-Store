@@ -10,9 +10,9 @@ import magicAntdTheme from './magic/antdTheme';
 import './magic/magic.css';
 
 const NAV_LINKS = [
-    { to: '/', label: 'Trang chủ', end: true },
-    { to: '/products', label: 'Sản phẩm' },
-    { to: '/movies', label: 'Phim' },
+    { to: '/', label: 'Home', end: true },
+    { to: '/products', label: 'Products' },
+    { to: '/movies', label: 'Films' },
 ];
 
 const navLinkClass = ({ isActive }) =>
@@ -39,7 +39,7 @@ export default function Header() {
         } finally {
             clearAuthStorage();
             dispatch(logout());
-            message.success('Đã đăng xuất');
+            message.success('Signed out');
             navigate('/login');
         }
     };
@@ -53,13 +53,13 @@ export default function Header() {
     // Menu tài khoản, thêm Dashboard nếu là ADMIN
     const getMenuItems = () => {
         const items = [
-            { key: 'profile', label: <Link to="/profile">Trang cá nhân</Link> },
-            { key: 'orders', label: <Link to="/orders">Lịch sử mua hàng</Link> },
+            { key: 'profile', label: <Link to="/profile">My profile</Link> },
+            { key: 'orders', label: <Link to="/orders">Order history</Link> },
         ];
         if (user?.role === 'ADMIN') {
             items.push({ key: 'dashboard', label: <Link to="/dashboard">Dashboard</Link> });
         }
-        items.push({ key: 'logout', label: <span>Đăng xuất</span> });
+        items.push({ key: 'logout', label: <span>Sign out</span> });
         return items;
     };
 
@@ -68,11 +68,11 @@ export default function Header() {
             <div className="max-w-[1170px] mx-auto px-4 md:px-6 h-[72px] flex items-center justify-between gap-6">
                 {/* Logo */}
                 <Link to="/" className="magic-focus font-display text-2xl font-semibold leading-none text-[var(--cream)] whitespace-nowrap">
-                    Hẻm <span className="italic text-[var(--gold-bright)]">Xéo</span>
+                    Crooked <span className="italic text-[var(--gold-bright)]">Lane</span>
                 </Link>
 
                 {/* Nav desktop */}
-                <nav className="hidden md:flex items-center gap-10 text-[17px]" aria-label="Điều hướng chính">
+                <nav className="hidden md:flex items-center gap-10 text-[17px]" aria-label="Main navigation">
                     {NAV_LINKS.map((link) => (
                         <NavLink key={link.to} to={link.to} end={link.end} className={navLinkClass}>
                             {link.label}
@@ -82,7 +82,7 @@ export default function Header() {
 
                 {/* Icons */}
                 <div className="flex items-center gap-1">
-                    <Link to="/cart" className={iconButtonClass} aria-label="Giỏ hàng">
+                    <Link to="/cart" className={iconButtonClass} aria-label="Cart">
                         <ShoppingBag size={21} strokeWidth={1.6} />
                     </Link>
 
@@ -93,13 +93,13 @@ export default function Header() {
                                 trigger={['click']}
                                 placement="bottomRight"
                             >
-                                <button type="button" className={iconButtonClass} aria-label="Tài khoản">
+                                <button type="button" className={iconButtonClass} aria-label="Account">
                                     <User size={21} strokeWidth={1.6} />
                                 </button>
                             </Dropdown>
                         </ConfigProvider>
                     ) : (
-                        <Link to="/login" className={iconButtonClass} aria-label="Đăng nhập">
+                        <Link to="/login" className={iconButtonClass} aria-label="Sign in">
                             <LogIn size={21} strokeWidth={1.6} />
                         </Link>
                     )}
@@ -108,7 +108,7 @@ export default function Header() {
                         type="button"
                         className={`${iconButtonClass} md:hidden`}
                         onClick={() => setIsMenuOpen((open) => !open)}
-                        aria-label={isMenuOpen ? 'Đóng menu' : 'Mở menu'}
+                        aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                         aria-expanded={isMenuOpen}
                     >
                         {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -118,7 +118,7 @@ export default function Header() {
 
             {/* Nav mobile */}
             {isMenuOpen && (
-                <nav className="md:hidden border-t border-[var(--gold)]/15 px-4 py-4 flex flex-col gap-4 text-lg" aria-label="Điều hướng chính">
+                <nav className="md:hidden border-t border-[var(--gold)]/15 px-4 py-4 flex flex-col gap-4 text-lg" aria-label="Main navigation">
                     {NAV_LINKS.map((link) => (
                         <NavLink
                             key={link.to}

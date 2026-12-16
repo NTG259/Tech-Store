@@ -142,10 +142,10 @@ export default function AllProductList() {
 
                 <div className="relative z-10 h-full max-w-[1170px] mx-auto px-6 flex flex-col justify-center">
                     <h1 className="font-display font-semibold text-5xl md:text-6xl text-[var(--cream)] candle-glow">
-                        Kho đồ <span className="italic text-[var(--gold-bright)]">phép thuật</span>
+                        The <span className="italic text-[var(--gold-bright)]">storeroom</span>
                     </h1>
                     <p className="mt-4 text-lg text-[var(--cream-muted)] italic">
-                        {total > 0 ? `${total} món đồ đang chờ trên kệ.` : "Tìm món đồ dành cho riêng bạn."}
+                        {total > 0 ? `${total} ${total === 1 ? "item is" : "items are"} waiting on the shelves.` : "Find the piece that's meant for you."}
                     </p>
                 </div>
             </section>
@@ -183,8 +183,8 @@ export default function AllProductList() {
                                     !loading && (
                                         <div className="col-span-full text-center py-24 flex flex-col items-center gap-4 border border-[var(--gold)]/15">
                                             <SearchX size={44} strokeWidth={1} className="text-[var(--gold)]" />
-                                            <p className="font-display text-2xl text-[var(--cream)]">Kệ này trống trơn</p>
-                                            <p className="text-[var(--cream-muted)] italic">Không tìm thấy món đồ nào phù hợp. Thử đổi bộ lọc xem sao.</p>
+                                            <p className="font-display text-2xl text-[var(--cream)]">This shelf is empty</p>
+                                            <p className="text-[var(--cream-muted)] italic">Nothing matches your search. Try changing the filters.</p>
                                         </div>
                                     )
                                 )}

@@ -82,12 +82,12 @@ export default function Sidebar({
             {/* TÌM KIẾM THEO TÊN */}
             <div className="pb-5 border-b border-[var(--gold)]/15">
                 <label htmlFor="product-search" className="block text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-3">
-                    Tìm kiếm
+                    Search
                 </label>
                 <input
                     id="product-search"
                     type="text"
-                    placeholder="Nhập tên món đồ..."
+                    placeholder="Search by name..."
                     value={searchName || ""}
                     onChange={(e) => {
                         const val = e.target.value;
@@ -110,12 +110,12 @@ export default function Sidebar({
 
             {/* DANH MỤC */}
             <FilterSection
-                title="Danh mục"
+                title="Categories"
                 isOpen={openSections.category}
                 onToggle={() => toggleSection("category")}
             >
                 {isLoadingCats ? (
-                    <span className="text-sm text-[var(--cream-muted)] italic">Đang tải danh mục...</span>
+                    <span className="text-sm text-[var(--cream-muted)] italic">Loading categories...</span>
                 ) : (
                     <>
                         <label className="flex items-center gap-4 cursor-pointer group">
@@ -131,7 +131,7 @@ export default function Sidebar({
                                 className="w-[18px] h-[18px] accent-[#c9a25a] cursor-pointer"
                             />
                             <span className={`text-[16px] tracking-wide group-hover:text-[var(--gold-bright)] transition-colors ${!categoryId ? "text-[var(--gold-bright)]" : "text-[var(--cream-muted)]"}`}>
-                                Tất cả
+                                All
                             </span>
                         </label>
 
@@ -161,7 +161,7 @@ export default function Sidebar({
 
             {/* LỌC THEO KHOẢNG GIÁ */}
             <FilterSection
-                title="Lọc theo giá"
+                title="Price range"
                 isOpen={openSections.priceRange}
                 onToggle={() => toggleSection("priceRange")}
                 hideBorder={true}
@@ -170,7 +170,7 @@ export default function Sidebar({
                     <div className="flex items-center gap-2">
                         <input
                             type="text" 
-                            placeholder="Từ"
+                            placeholder="From"
                             value={minPrice || ""}
                             onChange={(e) => {
                                 const val = e.target.value.replace(/\D/g, '');
@@ -188,7 +188,7 @@ export default function Sidebar({
                         <span className="text-[var(--gold)]">–</span>
                         <input
                             type="text" 
-                            placeholder="Đến"
+                            placeholder="To"
                             value={maxPrice || ""}
                             onChange={(e) => {
                                 const val = e.target.value.replace(/\D/g, '');
@@ -210,7 +210,7 @@ export default function Sidebar({
                         onClick={onApplyPrice}
                         className="btn-gold w-full justify-center !py-2.5 text-sm mt-2 cursor-pointer"
                     >
-                        Áp dụng giá
+                        Apply price
                     </button>
                     
                     {/* NÚT LÀM MỚI (TẶNG THÊM - BẤM VÀO SẼ RELOAD LẠI TRANG) */}
@@ -219,7 +219,7 @@ export default function Sidebar({
                         onClick={handleReloadPage}
                         className="btn-ghost w-full justify-center !py-2.5 text-sm cursor-pointer"
                     >
-                        Xóa bộ lọc
+                        Clear filters
                     </button>
                 </div>
             </FilterSection>

@@ -29,6 +29,7 @@ import {
     Sparks,
 } from "../../layout/client/magic/SceneLayers";
 import HouseBanner from "../../layout/client/magic/HouseBanner";
+import { formatVND } from "../../utils/format";
 import "../../layout/client/magic/magic.css";
 
 // Landing page tĩnh: không gọi API, mọi nội dung khai báo tại đây.
@@ -36,42 +37,42 @@ import "../../layout/client/magic/magic.css";
 const CATEGORIES = [
     {
         icon: WandSparkles,
-        name: "Đũa phép",
-        description: "Gỗ thủy tùng, gỗ cơm cháy, lõi lông phượng hoàng. Mỗi cây đều tự chọn chủ nhân.",
+        name: "Wands",
+        description: "Yew, elder, phoenix-feather cores. Every wand chooses its owner.",
     },
     {
         icon: Shirt,
-        name: "Áo choàng & khăn bốn nhà",
-        description: "Len dày, viền chỉ màu nhà, đủ ấm cho những đêm canh gác trên tháp cao.",
+        name: "Robes & house scarves",
+        description: "Thick wool trimmed in house colours, warm enough for long nights up the tower.",
     },
     {
         icon: BookOpen,
-        name: "Sách & bản đồ",
-        description: "Giáo trình phép thuật, sách thần chú và bản đồ những lối đi bí mật.",
+        name: "Books & maps",
+        description: "Spellbooks, textbooks and maps of secret passages.",
     },
     {
         icon: Gem,
-        name: "Phụ kiện",
-        description: "Mặt dây chuyền, huy hiệu, lông vũ viết thư và những món đồ lấp lánh khác.",
+        name: "Accessories",
+        description: "Pendants, pins, quills and other shiny curiosities.",
     },
 ];
 
 // Màu và chữ cái đầu của bốn nhà, cờ tự vẽ (không dùng huy hiệu chính thức)
 const HOUSES = [
-    { key: "gryffindor", name: "Gryffindor", initial: "G", animal: "Sư tử", trait: "Dũng cảm", main: "#8e1b17", dark: "#4a0b09", accent: "#e8b54a", textColor: "#f6dfa4" },
-    { key: "slytherin", name: "Slytherin", initial: "S", animal: "Rắn", trait: "Tham vọng", main: "#1f5236", dark: "#0b2416", accent: "#c9ccd1", textColor: "#e3e6ea" },
-    { key: "ravenclaw", name: "Ravenclaw", initial: "R", animal: "Đại bàng", trait: "Trí tuệ", main: "#1d2f63", dark: "#0b1430", accent: "#c08a4a", textColor: "#ecd3ae" },
-    { key: "hufflepuff", name: "Hufflepuff", initial: "H", animal: "Lửng", trait: "Trung thành", main: "#e2b33c", dark: "#9a7419", accent: "#2a221c", textColor: "#2a221c" },
+    { key: "gryffindor", name: "Gryffindor", initial: "G", animal: "Lion", trait: "Bravery", main: "#8e1b17", dark: "#4a0b09", accent: "#e8b54a", textColor: "#f6dfa4" },
+    { key: "slytherin", name: "Slytherin", initial: "S", animal: "Serpent", trait: "Ambition", main: "#1f5236", dark: "#0b2416", accent: "#c9ccd1", textColor: "#e3e6ea" },
+    { key: "ravenclaw", name: "Ravenclaw", initial: "R", animal: "Eagle", trait: "Wisdom", main: "#1d2f63", dark: "#0b1430", accent: "#c08a4a", textColor: "#ecd3ae" },
+    { key: "hufflepuff", name: "Hufflepuff", initial: "H", animal: "Badger", trait: "Loyalty", main: "#e2b33c", dark: "#9a7419", accent: "#2a221c", textColor: "#2a221c" },
 ];
 
 const FEATURED = [
-    { name: "Đũa phép Elder Wand", type: "Đũa phép", price: 890000, icon: WandSparkles, tint: "#3a2a1a" },
-    { name: "Khăn quàng nhà Gryffindor", type: "Khăn bốn nhà", price: 450000, icon: Shirt, tint: "#4a1712" },
-    { name: "Bản đồ Đạo Tặc (bản sao)", type: "Sách & bản đồ", price: 390000, icon: MapIcon, tint: "#3b2e18" },
-    { name: "Bút lông vũ & lọ mực", type: "Phụ kiện", price: 260000, icon: Feather, tint: "#1d2430" },
+    { name: "The Elder Wand", type: "Wands", price: 890000, icon: WandSparkles, tint: "#3a2a1a" },
+    { name: "Gryffindor House Scarf", type: "House scarves", price: 450000, icon: Shirt, tint: "#4a1712" },
+    { name: "Marauder's Map (replica)", type: "Books & maps", price: 390000, icon: MapIcon, tint: "#3b2e18" },
+    { name: "Quill & Inkwell Set", type: "Accessories", price: 260000, icon: Feather, tint: "#1d2430" },
 ];
 
-const formatPrice = (value) => `${value.toLocaleString("vi-VN")}₫`;
+const formatPrice = (value) => formatVND(value);
 
 function SectionHeading({ eyebrow, title, children }) {
     return (
@@ -145,20 +146,20 @@ export default function ECommerceHomePage() {
                         opacity: "max(0, calc(1 - var(--scroll, 0) / 520))",
                     }}
                 >
-                    <p className="ornament text-xs md:text-sm tracking-[0.4em] uppercase mb-6">Mở cửa khi trăng lên</p>
+                    <p className="ornament text-xs md:text-sm tracking-[0.4em] uppercase mb-6">Open when the moon rises</p>
                     <h1 className="font-display font-semibold leading-[0.95] text-[var(--cream)] candle-glow text-[clamp(3rem,9vw,7rem)]">
-                        Tiệm Phép Thuật
-                        <span className="block italic text-[var(--gold-bright)]">Hẻm Xéo</span>
+                        Crooked Lane
+                        <span className="block italic text-[var(--gold-bright)]">Magic Shop</span>
                     </h1>
                     <p className="mt-7 max-w-xl text-lg md:text-xl text-[var(--cream-muted)] italic">
-                        Đũa phép, áo choàng, sách cổ và những món đồ kỳ bí cho phù thủy ở mọi lứa tuổi.
+                        Wands, robes, old books and curious objects for witches and wizards of every age.
                     </p>
                     <div className="mt-10 flex flex-wrap justify-center gap-4 pointer-events-auto">
                         <Link to="/products" className="btn-gold">
-                            Xem tất cả sản phẩm <ArrowRight size={18} />
+                            View all products <ArrowRight size={18} />
                         </Link>
                         <Link to="/movies" className="btn-ghost">
-                            <Film size={18} /> Vào Rạp Chiếu Bóng
+                            <Film size={18} /> Enter the Picture House
                         </Link>
                     </div>
                 </div>
@@ -174,10 +175,10 @@ export default function ECommerceHomePage() {
                 <div className="relative max-w-3xl mx-auto text-center" data-reveal>
                     <Scroll className="mx-auto mb-8 text-[var(--gold)]" size={36} strokeWidth={1.2} />
                     <p className="font-display text-2xl md:text-4xl leading-snug text-[var(--cream)] italic">
-                        “Hãy đi qua bức tường gạch thứ ba, rẽ trái dưới ánh đèn lồng. Cánh cửa gỗ cũ kỹ ấy chỉ mở cho
-                        những ai còn tin vào phép thuật.”
+                        “Walk past the third brick wall and turn left under the lantern. That old wooden door only
+                        opens for those who still believe in magic.”
                     </p>
-                    <p className="mt-8 text-sm tracking-[0.3em] uppercase text-[var(--gold)]">Người giữ tiệm</p>
+                    <p className="mt-8 text-sm tracking-[0.3em] uppercase text-[var(--gold)]">The shopkeeper</p>
                 </div>
             </section>
 
@@ -191,8 +192,8 @@ export default function ECommerceHomePage() {
                     }}
                 />
                 <div className="relative max-w-[1170px] mx-auto">
-                    <SectionHeading eyebrow="Đại sảnh" title="Bốn nhà, một mái tiệm">
-                        Dù chiếc mũ chọn bạn vào nhà nào, trên kệ luôn có khăn, áo choàng và huy hiệu mang màu nhà bạn.
+                    <SectionHeading eyebrow="The Great Hall" title="Four houses, one shop">
+                        Whichever house the hat picks for you, our shelves hold scarves, robes and pins in your colours.
                     </SectionHeading>
 
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14 max-w-[1000px] mx-auto">
@@ -203,7 +204,7 @@ export default function ECommerceHomePage() {
                                 data-reveal
                                 style={{ transitionDelay: `${index * 140}ms` }}
                                 className="magic-focus group block"
-                                aria-label={`Xem đồ nhà ${house.name}`}
+                                aria-label={`Shop ${house.name} items`}
                             >
                                 <div
                                     className={`transition-transform duration-500 group-hover:-translate-y-2 ${index % 2 === 1 ? "mt-7" : ""}`}
@@ -219,8 +220,8 @@ export default function ECommerceHomePage() {
             {/* ---------- NHÓM HÀNG ---------- */}
             <section className="relative py-24 px-6 bg-[var(--ink-soft)]">
                 <div className="max-w-[1170px] mx-auto">
-                    <SectionHeading eyebrow="Kệ hàng" title="Những món đồ đang chờ bạn">
-                        Bốn ngăn kệ, mỗi ngăn một loại phép thuật.
+                    <SectionHeading eyebrow="The shelves" title="Treasures waiting for you">
+                        Four shelves, each holding its own kind of magic.
                     </SectionHeading>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -252,8 +253,8 @@ export default function ECommerceHomePage() {
             {/* ---------- SẢN PHẨM NỔI BẬT ---------- */}
             <section className="relative py-24 px-6">
                 <div className="max-w-[1170px] mx-auto">
-                    <SectionHeading eyebrow="Được săn lùng nhất" title="Bảo vật trong tủ kính">
-                        Những món đồ khách ghé tiệm hỏi đến nhiều nhất mùa này.
+                    <SectionHeading eyebrow="Most wanted" title="In the display cabinet">
+                        The pieces our visitors ask about most this season.
                     </SectionHeading>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -294,7 +295,7 @@ export default function ECommerceHomePage() {
 
                     <div className="mt-16 flex justify-center" data-reveal>
                         <Link to="/products" className="btn-gold">
-                            Xem tất cả sản phẩm <ArrowRight size={18} />
+                            View all products <ArrowRight size={18} />
                         </Link>
                     </div>
                 </div>
@@ -324,15 +325,15 @@ export default function ECommerceHomePage() {
                 <div className="relative z-10 h-full flex items-center justify-center px-6">
                     <div className="text-center max-w-2xl" data-reveal>
                         <Film className="mx-auto mb-6 text-[var(--gold)]" size={40} strokeWidth={1.2} />
-                        <p className="ornament justify-center text-xs tracking-[0.35em] uppercase mb-5">Tầng hầm của tiệm</p>
+                        <p className="ornament justify-center text-xs tracking-[0.35em] uppercase mb-5">Down in the cellar</p>
                         <h2 className="font-display text-5xl md:text-6xl font-semibold text-[var(--cream)] candle-glow">
-                            Rạp Chiếu Bóng
+                            The Picture House
                         </h2>
                         <p className="mt-6 text-lg text-[var(--cream-muted)] italic">
-                            Kéo ghế, tắt bớt nến. Xem lại trailer của cả tám phần phim trước khi chọn món đồ cho riêng mình.
+                            Pull up a chair and dim the candles. Rewatch the trailers for all eight films before you pick your treasure.
                         </p>
                         <Link to="/movies" className="btn-ghost mt-10">
-                            <Film size={18} /> Xem trailer
+                            <Film size={18} /> Watch trailers
                         </Link>
                     </div>
                 </div>
@@ -343,13 +344,13 @@ export default function ECommerceHomePage() {
                 <Sparks />
                 <div className="relative max-w-2xl mx-auto text-center" data-reveal>
                     <h2 className="font-display text-4xl md:text-5xl font-semibold text-[var(--cream)] candle-glow">
-                        Cả kho đồ phép thuật đang chờ
+                        A whole storeroom of magic awaits
                     </h2>
                     <p className="mt-5 text-lg text-[var(--cream-muted)] italic">
-                        Đũa phép, áo choàng, sách cổ, bản đồ. Ghé từng kệ và chọn món đồ dành cho bạn.
+                        Wands, robes, old books, maps. Browse every shelf and find the one meant for you.
                     </p>
                     <Link to="/products" className="btn-gold mt-10">
-                        Xem tất cả sản phẩm <ArrowRight size={18} />
+                        View all products <ArrowRight size={18} />
                     </Link>
                 </div>
             </section>

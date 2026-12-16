@@ -21,18 +21,18 @@ const Success = () => {
                         <Check size={46} strokeWidth={1.4} />
                     </span>
                 }
-                eyebrow="Đặt hàng thành công"
-                title="Cú đưa thư đã cất cánh!"
+                eyebrow="Order placed"
+                title="The owl has taken flight!"
                 actions={
                     <>
-                        <Link to="/orders" className="btn-ghost">Xem đơn hàng</Link>
+                        <Link to="/orders" className="btn-ghost">View my orders</Link>
                         <Link to="/products" className="btn-gold">
-                            Tiếp tục mua sắm <ArrowRight size={18} />
+                            Continue shopping <ArrowRight size={18} />
                         </Link>
                     </>
                 }
             >
-                <p>Đơn hàng của bạn đã được ghi vào sổ của tiệm. Cảm ơn bạn đã ghé Hẻm Xéo!</p>
+                <p>Your order has been written into the shop ledger. Thank you for visiting Crooked Lane!</p>
             </MessageScene>
             <Footer />
         </div>

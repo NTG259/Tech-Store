@@ -5,7 +5,7 @@ import ErrorPage from "./Error";
 export default function RouteError() {
     const err = useRouteError();
 
-    let message = "Đã xảy ra lỗi. Vui lòng thử lại.";
+    let message = "Something went wrong. Please try again.";
 
     if (isRouteErrorResponse(err)) {
         message = `${err.status} ${err.statusText || ""}`.trim();

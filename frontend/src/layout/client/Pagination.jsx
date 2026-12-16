@@ -6,13 +6,13 @@ const baseButton =
 
 export default function Pagination({ current, total, onChange }) {
     return (
-        <nav className="flex items-center justify-center gap-2 mt-16" aria-label="Phân trang">
+        <nav className="flex items-center justify-center gap-2 mt-16" aria-label="Pagination">
             <button
                 type="button"
                 onClick={() => onChange(Math.max(1, current - 1))}
                 disabled={current === 1}
                 className={`${baseButton} text-[var(--gold)] hover:bg-[var(--gold)]/10 disabled:opacity-30 disabled:hover:bg-transparent`}
-                aria-label="Trang trước"
+                aria-label="Previous page"
             >
                 <ChevronLeft size={18} />
             </button>
@@ -42,7 +42,7 @@ export default function Pagination({ current, total, onChange }) {
                 onClick={() => onChange(Math.min(total, current + 1))}
                 disabled={current === total}
                 className={`${baseButton} text-[var(--gold)] hover:bg-[var(--gold)]/10 disabled:opacity-30 disabled:hover:bg-transparent`}
-                aria-label="Trang sau"
+                aria-label="Next page"
             >
                 <ChevronRight size={18} />
             </button>

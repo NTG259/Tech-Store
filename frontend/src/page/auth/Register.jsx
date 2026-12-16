@@ -36,7 +36,7 @@ const Register = () => {
         e?.preventDefault();
         // Validate cơ bản
         if (!form.full_name || !form.email || !form.password) {
-            message.warning("Vui lòng điền đầy đủ thông tin!");
+            message.warning("Please fill in every field!");
             return;
         }
 
@@ -47,7 +47,7 @@ const Register = () => {
             await registerAPI(form);
             
             // Thông báo thành công
-            message.success("Đăng ký thành công! Vui lòng đăng nhập.");
+            message.success("Account created! Please sign in.");
             
             // Đưa về trang login
             navigate("/login");
@@ -55,7 +55,7 @@ const Register = () => {
         } catch (error) {
             console.error("Lỗi đăng ký:", error);
             // Bắt lỗi từ backend trả về (nếu email đã tồn tại, v.v.)
-            const errMsg = error?.response?.data?.message || error?.message || "Đăng ký thất bại. Vui lòng thử lại!";
+            const errMsg = error?.response?.data?.message || error?.message || "Sign-up failed. Please try again!";
             message.error(errMsg);
         } finally {
             setIsLoading(false);
@@ -66,24 +66,24 @@ const Register = () => {
         <div className="magic-page min-h-screen flex flex-col">
             <Header />
             <AuthScene
-                eyebrow="Thư nhập học"
-                title="Tạo"
-                highlight="tài khoản"
-                subtitle="Ghi tên vào sổ của tiệm để bắt đầu sắm đồ."
-                quote="“Mỗi phù thủy đều bắt đầu bằng một cái tên.”"
+                eyebrow="Your acceptance letter"
+                title="Create an"
+                highlight="account"
+                subtitle="Sign the shop ledger to start shopping."
+                quote="“Every witch and wizard begins with a name.”"
             >
                 <form onSubmit={handleRegister} className="flex flex-col gap-6" noValidate>
-                    <AuthInput id="register-name" label="Họ và tên" value={form.full_name} onChange={set("full_name")} autoComplete="name" />
+                    <AuthInput id="register-name" label="Full name" value={form.full_name} onChange={set("full_name")} autoComplete="name" />
                     <AuthInput id="register-email" label="Email" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
-                    <AuthInput id="register-password" label="Mật khẩu" type="password" value={form.password} onChange={set("password")} autoComplete="new-password" />
+                    <AuthInput id="register-password" label="Password" type="password" value={form.password} onChange={set("password")} autoComplete="new-password" />
 
                     <button type="submit" disabled={isLoading} className="btn-gold w-full justify-center mt-4 cursor-pointer">
-                        {isLoading ? "Đang tạo tài khoản..." : "Tạo tài khoản"}
+                        {isLoading ? "Creating account..." : "Create account"}
                     </button>
                     <p className="text-center text-[var(--cream-muted)]">
-                        Đã có tài khoản?{" "}
+                        Already have an account?{" "}
                         <Link to="/login" className="magic-focus text-[var(--gold-bright)] hover:underline underline-offset-4">
-                            Đăng nhập
+                            Sign in
                         </Link>
                     </p>
                 </form>

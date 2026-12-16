@@ -5,11 +5,11 @@ import "../../layout/client/magic/magic.css";
 
 // Nhãn tiếng Việt và màu của từng trạng thái (tông trầm hợp theme tối)
 const STATUS_CONFIG = {
-    PENDING: { label: "Đang chờ", color: "#e8c277" },
-    SHIPPING: { label: "Đang giao", color: "#8fb4e8" },
-    DELIVERED: { label: "Đã giao", color: "#c3a6ec" },
-    CONFIRMED: { label: "Đã xác nhận", color: "#a7cf92" },
-    CANCELLED: { label: "Đã hủy", color: "#e48b74" },
+    PENDING: { label: "Pending", color: "#e8c277" },
+    SHIPPING: { label: "Shipping", color: "#8fb4e8" },
+    DELIVERED: { label: "Delivered", color: "#c3a6ec" },
+    CONFIRMED: { label: "Confirmed", color: "#a7cf92" },
+    CANCELLED: { label: "Cancelled", color: "#e48b74" },
 };
 
 function StatusBadge({ status }) {
@@ -31,15 +31,15 @@ function OrderHeader({ orderNumber, datePlaced, total, status }) {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 py-4 border-b border-[var(--gold)]/15 bg-[var(--ink)]/60">
             <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
                 <div>
-                    <p className="magic-label !text-[11px]">Mã đơn</p>
+                    <p className="magic-label !text-[11px]">Order</p>
                     <p className="font-display text-xl text-[var(--cream)]">#{orderNumber}</p>
                 </div>
                 <div>
-                    <p className="magic-label !text-[11px]">Ngày đặt</p>
+                    <p className="magic-label !text-[11px]">Placed on</p>
                     <p className="text-[var(--cream-muted)]">{datePlaced}</p>
                 </div>
                 <div>
-                    <p className="magic-label !text-[11px]">Tổng tiền</p>
+                    <p className="magic-label !text-[11px]">Total</p>
                     <p className="text-[var(--gold-bright)]">{total}</p>
                 </div>
             </div>
@@ -76,14 +76,14 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
 
             await updateOrdersAPI(orderId, { status: newStatus });
 
-            message.success(`Cập nhật đơn hàng thành công!`);
+            message.success(`Order updated!`);
 
             if (onUpdateSuccess) {
                 onUpdateSuccess();
             }
         } catch (error) {
             console.error("Lỗi khi cập nhật đơn hàng:", error);
-            message.error("Cập nhật thất bại. Vui lòng thử lại!");
+            message.error("Update failed. Please try again!");
         } finally {
             setIsUpdating(false);
         }
@@ -100,14 +100,14 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
                     disabled={isUpdating}
                     className="btn-ghost !py-2 !border-[#d9735e]/60 !text-[#f0a48f] hover:!bg-[#d9735e]/10 cursor-pointer"
                 >
-                    {isUpdating ? "Đang xử lý..." : "Hủy đơn"}
+                    {isUpdating ? "Processing..." : "Cancel order"}
                 </button>
             );
         }
         if (currentStatus === "SHIPPING") {
             return (
-                <button type="button" disabled className="btn-ghost !py-2" title="Đơn đang giao, không thể hủy">
-                    Hủy đơn
+                <button type="button" disabled className="btn-ghost !py-2" title="This order is on its way and can't be cancelled">
+                    Cancel order
                 </button>
             );
         }
@@ -120,7 +120,7 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
                         disabled={isUpdating}
                         className="btn-ghost !py-2 cursor-pointer"
                     >
-                        Trả hàng
+                        Return
                     </button>
                     <button
                         type="button"
@@ -128,7 +128,7 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
                         disabled={isUpdating}
                         className="btn-gold !py-2 cursor-pointer"
                     >
-                        Đã nhận hàng
+                        I've received it
                     </button>
                 </div>
             );

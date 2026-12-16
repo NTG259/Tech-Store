@@ -9,7 +9,7 @@ import "../client/magic/magic.css";
 const Error = ({ message }) => {
     const location = useLocation();
     const stateMessage = location?.state?.message;
-    const detail = message || stateMessage || "Đã xảy ra lỗi. Vui lòng thử lại.";
+    const detail = message || stateMessage || "Something went wrong. Please try again.";
 
     return (
         <div className="magic-page min-h-screen flex flex-col">
@@ -20,13 +20,13 @@ const Error = ({ message }) => {
                         <Compass size={44} strokeWidth={1.2} />
                     </span>
                 }
-                eyebrow="Lạc đường rồi"
-                title="Phép thuật trục trặc"
+                eyebrow="Lost your way"
+                title="A spell went wrong"
                 actions={
                     <>
-                        <Link to="/" className="btn-ghost">Về trang chủ</Link>
+                        <Link to="/" className="btn-ghost">Back to home</Link>
                         <Link to="/products" className="btn-gold">
-                            Tiếp tục mua sắm <ArrowRight size={18} />
+                            Continue shopping <ArrowRight size={18} />
                         </Link>
                     </>
                 }

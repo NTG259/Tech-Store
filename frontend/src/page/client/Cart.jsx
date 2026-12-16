@@ -17,7 +17,7 @@ function QtySpinner({ value, onChange }) {
                 type="button"
                 onClick={() => onChange(value - 1)}
                 className="magic-focus w-9 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 transition-colors cursor-pointer"
-                aria-label="Giảm số lượng"
+                aria-label="Decrease quantity"
             >
                 <Minus size={15} />
             </button>
@@ -28,7 +28,7 @@ function QtySpinner({ value, onChange }) {
                 type="button"
                 onClick={() => onChange(value + 1)}
                 className="magic-focus w-9 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 transition-colors cursor-pointer"
-                aria-label="Tăng số lượng"
+                aria-label="Increase quantity"
             >
                 <Plus size={15} />
             </button>
@@ -49,7 +49,7 @@ function CartRow({ image, name, unitPrice, qty, onQtyChange, onRemove }) {
             </div>
 
             <span className="text-[var(--cream-muted)] col-span-2 md:col-span-1">
-                <span className="md:hidden magic-label !inline mr-2">Giá</span>
+                <span className="md:hidden magic-label !inline mr-2">Price</span>
                 {formatVND(unitPrice)}
             </span>
 
@@ -63,7 +63,7 @@ function CartRow({ image, name, unitPrice, qty, onQtyChange, onRemove }) {
                 type="button"
                 onClick={onRemove}
                 className="magic-focus absolute top-3 right-3 md:static w-8 h-8 rounded-full flex items-center justify-center text-[var(--cream-muted)] border border-[var(--gold)]/25 hover:text-[#e48b74] hover:border-[#e48b74]/60 transition-colors cursor-pointer"
-                aria-label={`Xóa ${name} khỏi giỏ hàng`}
+                aria-label={`Remove ${name} from cart`}
             >
                 <X size={15} />
             </button>
@@ -165,7 +165,7 @@ export default function Cart() {
                 
             } catch (e) {
                 if (!alive) return;
-                setError(e?.message || "Không thể lấy giỏ hàng. Vui lòng thử lại.");
+                setError(e?.message || "Could not load your cart. Please try again.");
                 setItems([]);
                 setInvalidItems([]);
             } finally {
@@ -227,16 +227,16 @@ export default function Cart() {
     return (
         <div className="magic-page min-h-screen">
             <Header />
-            <PageBanner eyebrow="Túi đồ của bạn" title="Giỏ" highlight="hàng" />
+            <PageBanner eyebrow="Your satchel" title="Shopping" highlight="cart" />
 
             <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
                 {loading ? (
-                    <div className="py-20 text-center text-[var(--cream-muted)] italic">Đang mở túi đồ...</div>
+                    <div className="py-20 text-center text-[var(--cream-muted)] italic">Opening your satchel...</div>
                 ) : error ? (
                     <div className="py-20 text-center">
                         <p className="text-[var(--cream-muted)] mb-6">{error}</p>
                         <button type="button" onClick={() => window.location.reload()} className="btn-gold cursor-pointer">
-                            Thử lại
+                            Try again
                         </button>
                     </div>
                 ) : (items.length > 0 || invalidItems.length > 0) ? (
@@ -246,10 +246,10 @@ export default function Cart() {
                             {items.length > 0 && (
                                 <>
                                     <div className="hidden md:grid grid-cols-[minmax(0,1fr)_150px_150px_140px_40px] gap-x-5 px-6 pb-3 magic-label">
-                                        <span>Sản phẩm</span>
-                                        <span>Giá</span>
-                                        <span>Số lượng</span>
-                                        <span>Tạm tính</span>
+                                        <span>Item</span>
+                                        <span>Price</span>
+                                        <span>Quantity</span>
+                                        <span>Subtotal</span>
                                         <span />
                                     </div>
                                     <div className="flex flex-col gap-3 mb-8">
@@ -269,12 +269,12 @@ export default function Cart() {
                             {invalidItems.length > 0 && (
                                 <div className="p-5 border border-[#d9735e]/40 bg-[#2a120c]/60">
                                     <h3 className="font-display text-2xl text-[#f0a48f] mb-4 flex items-center gap-2">
-                                        <AlertTriangle size={22} /> Sản phẩm không thể thanh toán
+                                        <AlertTriangle size={22} /> Items that can't be checked out
                                     </h3>
                                     <div className="flex flex-col gap-3">
                                         {invalidItems.map((invalidItem, index) => {
                                             const productData = invalidItem.product_response || invalidItem.product || {};
-                                            const name = productData.name || "Sản phẩm không xác định";
+                                            const name = productData.name || "Unknown item";
                                             const image = productData.product_img || imgFallback;
                                             const deleteId = productData.id;
 
@@ -292,7 +292,7 @@ export default function Cart() {
                                                         onClick={() => removeInvalidItem(deleteId)}
                                                         className="btn-ghost !py-2 text-sm !border-[#d9735e]/60 !text-[#f0a48f] cursor-pointer"
                                                     >
-                                                        Xóa khỏi giỏ hàng
+                                                        Remove from cart
                                                     </button>
                                                 </div>
                                             );
@@ -304,23 +304,23 @@ export default function Cart() {
 
                         {/* TỔNG TIỀN & NÚT CHECKOUT */}
                         <aside className="magic-card p-7 lg:sticky lg:top-[96px]">
-                            <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mb-5">Tổng đơn hàng</h3>
+                            <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mb-5">Order summary</h3>
                             <div className="flex items-center justify-between py-3 border-b border-[var(--gold)]/15">
-                                <span className="text-[var(--cream-muted)]">Tạm tính</span>
+                                <span className="text-[var(--cream-muted)]">Subtotal</span>
                                 <span className="text-[var(--cream)]">{formatVND(subtotal)}</span>
                             </div>
                             <div className="flex items-center justify-between py-3 border-b border-[var(--gold)]/15">
-                                <span className="text-[var(--cream-muted)]">Phí vận chuyển</span>
-                                <span className="text-[#a7cf92]">Miễn phí</span>
+                                <span className="text-[var(--cream-muted)]">Shipping</span>
+                                <span className="text-[#a7cf92]">Free</span>
                             </div>
                             <div className="flex items-center justify-between pt-4">
-                                <span className="text-[var(--cream)]">Tổng tiền</span>
+                                <span className="text-[var(--cream)]">Total</span>
                                 <span className="font-display text-3xl text-[var(--gold-bright)]">{formatVND(subtotal)}</span>
                             </div>
 
                             {invalidItems.length > 0 && (
                                 <p className="magic-error-text mt-4 italic">
-                                    * Vui lòng xóa các sản phẩm ngừng kinh doanh trước khi thanh toán.
+                                    * Please remove discontinued items before checking out.
                                 </p>
                             )}
 
@@ -330,20 +330,20 @@ export default function Cart() {
                                 disabled={checkoutDisabled}
                                 className="btn-gold w-full justify-center mt-6 cursor-pointer"
                             >
-                                Thanh toán <ArrowRight size={18} />
+                                Checkout <ArrowRight size={18} />
                             </button>
                             <Link to="/products" className="magic-focus block text-center mt-4 text-sm text-[var(--cream-muted)] hover:text-[var(--gold-bright)] transition-colors">
-                                Tiếp tục mua sắm
+                                Continue shopping
                             </Link>
                         </aside>
                     </div>
                 ) : (
                     <div className="text-center py-20 flex flex-col items-center gap-4">
                         <ShoppingBag size={56} strokeWidth={1} className="text-[var(--gold)]" />
-                        <p className="font-display text-3xl text-[var(--cream)]">Túi đồ còn trống</p>
-                        <p className="text-[var(--cream-muted)] italic">Ghé kho đồ và chọn vài món phép thuật nhé.</p>
+                        <p className="font-display text-3xl text-[var(--cream)]">Your satchel is empty</p>
+                        <p className="text-[var(--cream-muted)] italic">Visit the storeroom and pick out a few magical things.</p>
                         <Link to="/products" className="btn-gold mt-4">
-                            Tiếp tục mua sắm <ArrowRight size={18} />
+                            Continue shopping <ArrowRight size={18} />
                         </Link>
                     </div>
                 )}

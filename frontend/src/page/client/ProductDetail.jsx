@@ -25,10 +25,10 @@ export function ProductDetail() {
                 if (res && res.data) {
                     setProduct(res.data);
                 } else {
-                    message.error("Không lấy được thông tin sản phẩm");
+                    message.error("Could not load this product");
                 }
             } catch {
-                message.error("Lỗi khi tải thông tin sản phẩm");
+                message.error("Error loading product details");
             } finally {
                 setLoading(false);
             }
@@ -44,14 +44,14 @@ export function ProductDetail() {
         if (!product) return;
         try {
             await addToCart({ product_id: product.id, quantity: qty });
-            message.success("Đã thêm vào giỏ hàng");
+            message.success("Added to cart");
         } catch (err) {
             const errMsg =
                 err?.message ||
                 err?.error ||
                 err?.data?.message ||
                 err?.response?.data?.message ||
-                "Thêm vào giỏ hàng thất bại";
+                "Could not add to cart";
             message.error(errMsg);
         }
     };
@@ -83,17 +83,17 @@ export function ProductDetail() {
                         to="/products"
                         className="magic-focus inline-flex items-center gap-2 text-[var(--cream-muted)] hover:text-[var(--gold-bright)] transition-colors mb-10"
                     >
-                        <ArrowLeft size={18} /> Quay lại kho đồ
+                        <ArrowLeft size={18} /> Back to the storeroom
                     </Link>
 
                     {loading ? (
                         <div className="flex items-center justify-center h-72">
-                            <p className="text-[var(--cream-muted)] italic">Đang mở tủ kính...</p>
+                            <p className="text-[var(--cream-muted)] italic">Opening the display cabinet...</p>
                         </div>
                     ) : !product ? (
                         <div className="flex flex-col items-center justify-center h-72 gap-4 text-center">
-                            <p className="font-display text-3xl text-[var(--cream)]">Không tìm thấy món đồ này</p>
-                            <Link to="/products" className="btn-ghost">Xem các món đồ khác</Link>
+                            <p className="font-display text-3xl text-[var(--cream)]">We couldn't find this item</p>
+                            <Link to="/products" className="btn-ghost">Browse other items</Link>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -102,7 +102,7 @@ export function ProductDetail() {
                                 <img
                                     src={
                                         product.product_img ||
-                                        "https://placehold.co/500x625/17100b/b8a98a/png?text=Ch%C6%B0a+c%C3%B3+%E1%BA%A3nh"
+                                        "https://placehold.co/500x625/17100b/b8a98a/png?text=No+image"
                                     }
                                     alt={product.name}
                                     className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isOutOfStock ? "grayscale-[60%] opacity-70" : ""}`}
@@ -111,7 +111,7 @@ export function ProductDetail() {
                                 <span className="absolute inset-3 border border-[var(--gold)]/20 pointer-events-none" />
                                 {product.is_hot && !isOutOfStock && (
                                     <span className="absolute top-5 left-5 inline-flex items-center gap-1.5 px-3 py-1 text-xs tracking-[0.15em] uppercase bg-[#0c0806]/80 border border-[#e8834a]/60 text-[#f3a66b]">
-                                        <Flame size={14} className="flicker" /> Đang hot
+                                        <Flame size={14} className="flicker" /> Trending
                                     </span>
                                 )}
                             </div>
@@ -135,7 +135,7 @@ export function ProductDetail() {
                                         }`}
                                     >
                                         <span className={`w-1.5 h-1.5 rounded-full ${isOutOfStock ? "bg-[var(--cream-muted)]" : "bg-[#a7cf92]"}`} />
-                                        {isOutOfStock ? "Hết hàng" : `Còn ${product.stock_quantity} món`}
+                                        {isOutOfStock ? "Out of stock" : `${product.stock_quantity} in stock`}
                                     </span>
                                 </div>
 
@@ -144,7 +144,7 @@ export function ProductDetail() {
                                 </div>
 
                                 <p className="text-lg leading-relaxed text-[var(--cream-muted)] whitespace-pre-line">
-                                    {product.description || "Món đồ này chưa có lời giới thiệu."}
+                                    {product.description || "No description for this item yet."}
                                 </p>
 
                                 <div className="mt-10 flex flex-wrap items-center gap-4">
@@ -155,7 +155,7 @@ export function ProductDetail() {
                                             onClick={handleDecrease}
                                             disabled={qty <= 1}
                                             className="magic-focus w-12 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 disabled:opacity-30 transition-colors cursor-pointer disabled:cursor-default"
-                                            aria-label="Giảm số lượng"
+                                            aria-label="Decrease quantity"
                                         >
                                             <Minus size={18} />
                                         </button>
@@ -166,7 +166,7 @@ export function ProductDetail() {
                                             type="button"
                                             onClick={handleIncrease}
                                             className="magic-focus w-12 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 transition-colors cursor-pointer"
-                                            aria-label="Tăng số lượng"
+                                            aria-label="Increase quantity"
                                         >
                                             <Plus size={18} />
                                         </button>
@@ -178,7 +178,7 @@ export function ProductDetail() {
                                         disabled={isOutOfStock}
                                         className="btn-gold h-12 !py-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                                     >
-                                        <ShoppingBag size={18} /> Thêm vào giỏ
+                                        <ShoppingBag size={18} /> Add to cart
                                     </button>
                                 </div>
                             </div>

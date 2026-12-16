@@ -25,14 +25,14 @@ export default function ProductCard({
         e.preventDefault();
         try {
             await addToCart({ product_id: id, quantity: 1 });
-            message.success("Đã thêm vào giỏ hàng");
+            message.success("Added to cart");
         } catch (err) {
             const errMsg =
                 err?.message ||
                 err?.error ||
                 err?.data?.message ||
                 err?.response?.data?.message ||
-                "Thêm vào giỏ hàng thất bại";
+                "Could not add to cart";
             message.error(errMsg);
         }
     };
@@ -50,7 +50,7 @@ export default function ProductCard({
                 {/* Ảnh sản phẩm */}
                 <Link to={`/products/${id}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
                     <img
-                        src={productImg || "https://placehold.co/400x500/17100b/b8a98a/png?text=Ch%C6%B0a+c%C3%B3+%E1%BA%A3nh"}
+                        src={productImg || "https://placehold.co/400x500/17100b/b8a98a/png?text=No+image"}
                         alt=""
                         className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isOutOfStock ? "grayscale-[60%] opacity-70" : ""}`}
                     />
@@ -68,12 +68,12 @@ export default function ProductCard({
 
                 {/* Nút xem và thêm vào giỏ */}
                 <div className="absolute top-4 right-4 z-10 flex flex-col gap-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 focus-within:opacity-100 focus-within:translate-x-0 transition-all duration-300">
-                    <Link to={`/products/${id}`} className={actionButtonClass} aria-label={`Xem ${name}`}>
+                    <Link to={`/products/${id}`} className={actionButtonClass} aria-label={`View ${name}`}>
                         <Eye size={17} />
                     </Link>
                     {/* Chỉ hiển thị nút giỏ hàng khi còn hàng */}
                     {showAddToCart && !isOutOfStock && (
-                        <button type="button" onClick={handleAddToCart} className={actionButtonClass} aria-label={`Thêm ${name} vào giỏ hàng`}>
+                        <button type="button" onClick={handleAddToCart} className={actionButtonClass} aria-label={`Add ${name} to cart`}>
                             <ShoppingBag size={17} />
                         </button>
                     )}
@@ -83,16 +83,16 @@ export default function ProductCard({
                 {isHot && !isOutOfStock && (
                     <span
                         className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] tracking-[0.15em] uppercase bg-[#0c0806]/80 border border-[#e8834a]/60 text-[#f3a66b]"
-                        title="Sản phẩm đang hot"
+                        title="Trending item"
                     >
-                        <Flame size={13} className="flicker" /> Đang hot
+                        <Flame size={13} className="flicker" /> Trending
                     </span>
                 )}
 
                 {/* Hết hàng */}
                 {isOutOfStock && (
                     <div className="absolute bottom-0 left-0 z-10 w-full py-2.5 text-center text-xs tracking-[0.3em] uppercase bg-[#0c0806]/85 text-[var(--cream-muted)] border-t border-[var(--gold)]/25">
-                        Hết hàng
+                        Out of stock
                     </div>
                 )}
             </div>

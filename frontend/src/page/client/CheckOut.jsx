@@ -54,7 +54,7 @@ function SelectField({ label, required, options = [], value, onChange, name }) {
                 {required && <span className="text-[#e48b74] ml-1">*</span>}
             </label>
             <select id={id} name={name} value={value} onChange={onChange} className="magic-input h-[50px] cursor-pointer">
-                <option value="" disabled>-- Chọn {label.toLowerCase()} --</option>
+                <option value="" disabled>-- Select {label.toLowerCase()} --</option>
                 {options.map((opt) => (
                     <option key={opt.id} value={opt.id}>
                         {opt.name}
@@ -181,7 +181,7 @@ export default function CheckOut() {
                 }, 0);
                 setSubTotal(total);
             } catch {
-                message.error("Không thể tải giỏ hàng để thanh toán");
+                message.error("Could not load your cart for checkout");
             }
         };
 
@@ -212,12 +212,12 @@ export default function CheckOut() {
     // --- Hàm xử lý khi nhấn Place Order ---
     const handlePlaceOrder = async () => {
         if (!form.full_name || !form.phone || !selectedCity.name || !selectedWard.name || !form.specificAddress) {
-            message.error("Vui lòng nhập đầy đủ thông tin giao hàng (Họ tên, Thành phố, Xã, Địa chỉ cụ thể, SĐT)");
+            message.error("Please fill in all delivery details (name, phone, province/city, ward, street address)");
             return;
         }
 
         if (!cartItems.length) {
-            message.error("Giỏ hàng trống, không thể đặt hàng");
+            message.error("Your cart is empty, nothing to order");
             return;
         }
 
@@ -239,13 +239,13 @@ export default function CheckOut() {
         try {
             setIsSubmitting(true);
             await checkoutCart(payload);
-            message.success("Đặt hàng thành công!");
+            message.success("Order placed!");
             navigate("/success");
         } catch (error) {
             message.error(
                 error?.response?.data?.message ||
                 error?.message ||
-                "Đặt hàng thất bại, vui lòng thử lại"
+                "Could not place your order, please try again"
             );
         } finally {
             setIsSubmitting(false);
@@ -255,23 +255,23 @@ export default function CheckOut() {
     return (
         <div className="magic-page min-h-screen">
             <Header />
-            <PageBanner eyebrow="Bước cuối" title="Đặt" highlight="hàng" subtitle="Cho cú đưa thư biết nơi cần giao đồ." />
+            <PageBanner eyebrow="Final step" title="Check" highlight="out" subtitle="Tell the owl where to deliver your order." />
 
             <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
                     {/* KHU VỰC ĐIỀN THÔNG TIN */}
                     <section className="magic-card p-6 md:p-8">
-                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-6">Thông tin giao hàng</h2>
+                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-6">Delivery details</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <BillingField
-                                label="Họ và tên người nhận"
+                                label="Recipient's full name"
                                 required
                                 name="full_name"
                                 value={form.full_name}
                                 onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))}
                             />
                             <BillingField
-                                label="Số điện thoại"
+                                label="Phone number"
                                 required
                                 type="tel"
                                 name="phone"
@@ -279,7 +279,7 @@ export default function CheckOut() {
                                 onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
                             />
                             <SelectField
-                                label="Tỉnh/Thành phố"
+                                label="Province/City"
                                 required
                                 name="city"
                                 options={cities}
@@ -287,7 +287,7 @@ export default function CheckOut() {
                                 onChange={handleCityChange}
                             />
                             <SelectField
-                                label="Xã/Phường"
+                                label="Ward"
                                 required
                                 name="ward"
                                 options={wards}
@@ -296,17 +296,17 @@ export default function CheckOut() {
                             />
                             <div className="md:col-span-2">
                                 <BillingField
-                                    label="Địa chỉ cụ thể (số nhà, đường...)"
+                                    label="Street address (house number, street...)"
                                     required
                                     name="specificAddress"
-                                    placeholder="Ví dụ: Số 123, Đường Lê Lợi"
+                                    placeholder="e.g. 123 Le Loi Street"
                                     value={form.specificAddress}
                                     onChange={(e) => setForm((prev) => ({ ...prev, specificAddress: e.target.value }))}
                                 />
                             </div>
                             <div className="md:col-span-2">
                                 <BillingField
-                                    label="Ghi chú"
+                                    label="Notes"
                                     multiline
                                     name="notes"
                                     value={form.notes}
@@ -318,11 +318,11 @@ export default function CheckOut() {
 
                     {/* KHU VỰC TỔNG KẾT ĐƠN HÀNG */}
                     <aside className="magic-card p-6 md:p-7 lg:sticky lg:top-[96px]">
-                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-3">Đơn hàng của bạn</h2>
+                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-3">Your order</h2>
                         <div className="flex flex-col divide-y divide-[var(--gold)]/10 mb-4 max-h-[320px] overflow-y-auto pr-1">
                             {cartItems.map((item) => {
                                 const product = item?.product ?? {};
-                                const name = product?.name ?? item?.name ?? "Sản phẩm";
+                                const name = product?.name ?? item?.name ?? "Item";
                                 const quantity = Number(item?.quantity ?? item?.qty ?? 0);
                                 const priceValue = (Number(item?.price ?? product?.price ?? 0) * quantity) || 0;
 
@@ -339,19 +339,19 @@ export default function CheckOut() {
                         </div>
 
                         <div className="flex items-center justify-between py-3 border-t border-[var(--gold)]/15">
-                            <span className="text-[var(--cream-muted)]">Tạm tính</span>
+                            <span className="text-[var(--cream-muted)]">Subtotal</span>
                             <span className="text-[var(--cream)]">{formatCurrency(subTotal)}</span>
                         </div>
                         <div className="flex items-center justify-between py-3 border-t border-[var(--gold)]/15">
-                            <span className="text-[var(--cream-muted)]">Phí vận chuyển</span>
-                            <span className="text-[#a7cf92]">Miễn phí</span>
+                            <span className="text-[var(--cream-muted)]">Shipping</span>
+                            <span className="text-[#a7cf92]">Free</span>
                         </div>
                         <div className="flex items-center justify-between pt-4 border-t border-[var(--gold)]/15">
-                            <span className="text-[var(--cream)]">Tổng tiền</span>
+                            <span className="text-[var(--cream)]">Total</span>
                             <span className="font-display text-3xl text-[var(--gold-bright)]">{formatCurrency(subTotal)}</span>
                         </div>
 
-                        <p className="magic-label mt-7 mb-3">Phương thức thanh toán</p>
+                        <p className="magic-label mt-7 mb-3">Payment method</p>
                         <label
                             className={`flex items-center gap-3 p-4 cursor-pointer border transition-colors ${
                                 payMethod === "cod" ? "border-[var(--gold)]/70 bg-[var(--gold)]/5" : "border-[var(--gold)]/20"
@@ -366,7 +366,7 @@ export default function CheckOut() {
                                 className="w-[18px] h-[18px] accent-[#c9a25a]"
                             />
                             <Truck size={18} className="text-[var(--gold)]" />
-                            <span className="text-[var(--cream)]">Thanh toán khi nhận hàng</span>
+                            <span className="text-[var(--cream)]">Cash on delivery</span>
                         </label>
 
                         <button
@@ -375,7 +375,7 @@ export default function CheckOut() {
                             disabled={isSubmitting}
                             className="btn-gold w-full justify-center mt-7 cursor-pointer"
                         >
-                            {isSubmitting ? "Đang xử lý..." : "Đặt hàng"}
+                            {isSubmitting ? "Processing..." : "Place order"}
                         </button>
                     </aside>
                 </div>

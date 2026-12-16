@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
+import PageBanner from "../../layout/client/magic/PageBanner";
+import Pagination from "../../layout/client/Pagination";
+import { Link } from "react-router-dom";
+import { ScrollText } from "lucide-react";
 import { fetchAllOrdersAPI } from "../../service/order/api";
 import OrderCard from "./OrderCard";
+import "../../layout/client/magic/magic.css";
 
 function SidebarFilter({ appliedStatus, onApplyFilter }) {
   const statuses = [
@@ -15,24 +20,27 @@ function SidebarFilter({ appliedStatus, onApplyFilter }) {
   ];
 
   return (
-    <div className="w-full">
-      <h3 className="font-semibold text-sm text-[#111827] mb-5 uppercase tracking-wider">Trạng thái</h3>
-      <div className="flex flex-col gap-4 pb-6 border-b border-gray-200 border-dashed">
-        {statuses.map((s) => (
-          <label key={s.value} className="flex items-center gap-3 cursor-pointer group">
-            <input
-              type="radio"
-              name="orderStatus"
-              value={s.value}
-              // Sử dụng trực tiếp appliedStatus từ component cha để biết radio nào đang active
-              checked={appliedStatus === s.value} 
-              // Gọi thẳng hàm cập nhật của cha khi người dùng click
-              onChange={(e) => onApplyFilter(e.target.value)}
-              className="w-4 h-4 rounded-full border-gray-300 text-[#db4444] focus:ring-[#db4444] cursor-pointer"
-            />
-            <span className="text-sm text-[#374151] font-medium group-hover:text-black">{s.label}</span>
-          </label>
-        ))}
+    <div className="magic-card p-6">
+      <h3 className="magic-label mb-5">Trạng thái</h3>
+      <div className="flex flex-row flex-wrap md:flex-col gap-x-6 gap-y-4">
+        {statuses.map((s) => {
+          const isActive = appliedStatus === s.value;
+          return (
+            <label key={s.value} className="flex items-center gap-3 cursor-pointer group">
+              <input
+                type="radio"
+                name="orderStatus"
+                value={s.value}
+                checked={isActive}
+                onChange={(e) => onApplyFilter(e.target.value)}
+                className="w-[18px] h-[18px] accent-[#c9a25a] cursor-pointer"
+              />
+              <span className={`transition-colors group-hover:text-[var(--gold-bright)] ${isActive ? "text-[var(--gold-bright)]" : "text-[var(--cream-muted)]"}`}>
+                {s.label}
+              </span>
+            </label>
+          );
+        })}
       </div>
     </div>
   );
@@ -77,14 +85,14 @@ const OrderHistory = () => {
             id: order.id,
             orderNumber: order.id,
             datePlaced: order.created_at
-              ? new Date(order.created_at).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })
+              ? new Date(order.created_at).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric" })
               : "N/A",
             total: order.total_amount
               ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.total_amount)
               : "0 ₫",
             status: order.status,
             products: Array.isArray(order.items) ? order.items.map(item => ({
-              image: item.product_img || "https://placehold.co/160",
+              image: item.product_img || "https://placehold.co/160x160/17100b/b8a98a/png?text=%E2%9C%A6",
               name: item.product_name || "Sản phẩm không xác định",
               price: item.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price) : "0 ₫",
               description: item.description || "Chưa có mô tả.",
@@ -110,39 +118,32 @@ const OrderHistory = () => {
     setCurrentPage(1); // Trở về trang 1 khi chuyển tab
   };
 
-  const handleNextPage = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-  };
-
-  const handlePrevPage = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
-  };
-
   return (
-    <div className="min-h-screen bg-white font-sans flex flex-col">
+    <div className="magic-page min-h-screen flex flex-col">
       <Header />
+      <PageBanner eyebrow="Sổ ghi chép của tiệm" title="Đơn" highlight="hàng" />
 
-      <main className="max-w-[1170px] mx-auto px-4 pt-10 pb-16 w-full flex-1">
-        <div className="flex flex-col md:flex-row gap-10 md:gap-16">
-
-          <div className="w-full md:w-[220px] shrink-0">
-            <h1 className="text-[28px] md:text-[32px] font-bold text-[#111827] mb-8 leading-none">
-              Đơn hàng
-            </h1>
+      <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24 w-full flex-1">
+        <div className="flex flex-col md:flex-row gap-10">
+          <div className="w-full md:w-[230px] shrink-0 md:sticky md:top-[96px] self-start">
             <SidebarFilter appliedStatus={currentStatus} onApplyFilter={handleApplyFilter} />
           </div>
 
-          <div className="flex-1 flex flex-col">
+          <div className="flex-1 min-w-0 flex flex-col">
             {isLoading ? (
-              <div className="flex justify-center items-center py-20 text-gray-500">Đang tải dữ liệu...</div>
+              <div className="py-20 text-center text-[var(--cream-muted)] italic">Đang lật sổ...</div>
             ) : orders.length === 0 ? (
-              <div className="flex justify-center items-center py-20 text-gray-500">Không tìm thấy đơn hàng nào.</div>
+              <div className="py-20 text-center flex flex-col items-center gap-4 border border-[var(--gold)]/15">
+                <ScrollText size={48} strokeWidth={1} className="text-[var(--gold)]" />
+                <p className="font-display text-2xl text-[var(--cream)]">Chưa có đơn hàng nào</p>
+                <Link to="/products" className="btn-ghost mt-2">Ghé kho đồ</Link>
+              </div>
             ) : (
               <div className="flex flex-col gap-8">
                 {orders.map((order) => (
-                  <OrderCard 
-                    key={order.id} 
-                    {...order} 
+                  <OrderCard
+                    key={order.id}
+                    {...order}
                     onUpdateSuccess={() => fetchOrders(currentPage, pageSize, currentStatus)}
                   />
                 ))}
@@ -150,39 +151,9 @@ const OrderHistory = () => {
             )}
 
             {!isLoading && totalPages > 0 && (
-              <div className="flex justify-center items-center gap-2 mt-12">
-                <button
-                  onClick={handlePrevPage}
-                  disabled={currentPage === 1}
-                  className="w-10 h-10 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50 text-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </button>
-
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                  <button
-                    key={page}
-                    onClick={() => setCurrentPage(page)}
-                    className={`w-10 h-10 flex items-center justify-center rounded font-medium shadow-sm transition-colors ${currentPage === page
-                      ? "bg-[#db4444] text-white"
-                      : "border border-gray-300 hover:bg-gray-50 text-gray-700"
-                      }`}
-                  >
-                    {page}
-                  </button>
-                ))}
-
-                <button
-                  onClick={handleNextPage}
-                  disabled={currentPage === totalPages}
-                  className="w-10 h-10 flex items-center justify-center rounded border border-gray-300 hover:bg-gray-50 text-gray-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                </button>
-              </div>
+              <Pagination current={currentPage} total={totalPages} onChange={setCurrentPage} />
             )}
           </div>
-
         </div>
       </main>
 

@@ -1,11 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { message } from "antd";
-import { EyeIcon, CartIcon } from "../../components/icon/icons";
+import { Eye, ShoppingBag, Flame } from "lucide-react";
 import { addToCart } from "../../service/cart/api";
+import "../../layout/client/magic/magic.css";
 
-export default function ProductCard({ 
-    id, 
+const actionButtonClass =
+    "magic-focus w-9 h-9 rounded-full flex items-center justify-center bg-[#0c0806]/85 border border-[var(--gold)]/40 text-[var(--gold-bright)] hover:bg-[var(--gold)] hover:text-[#1a0f08] transition-colors cursor-pointer";
+
+export default function ProductCard({
+    id,
     product_img: productImg,
     name,
     price,
@@ -14,8 +18,6 @@ export default function ProductCard({
     stock_quantity: stockQuantity = 0,
     is_hot: isHot = false,
 }) {
-    const [, setHovered] = useState(false);
-
     // Kiểm tra trạng thái hết hàng (số lượng <= 0)
     const isOutOfStock = Number(stockQuantity) <= 0;
 
@@ -35,100 +37,76 @@ export default function ProductCard({
         }
     };
 
-    const formattedPrice = new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND'
+    const formattedPrice = new Intl.NumberFormat("vi-VN", {
+        style: "currency",
+        currency: "VND",
     }).format(price || 0);
 
-    const categoryDisplay = typeof category === 'object' ? category?.name : category;
+    const categoryDisplay = typeof category === "object" ? category?.name : category;
 
     return (
-        <div
-            className={`flex flex-col items-center gap-3 w-full ${isOutOfStock ? 'opacity-90' : ''}`}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => setHovered(false)}
-        >
-            <div className="relative bg-[#f5f5f5] rounded w-full h-[250px] overflow-hidden group">
-                
-                {/* Badge Category */}
+        <div className="group flex flex-col w-full">
+            <div className="relative aspect-[4/5] overflow-hidden border border-[var(--gold)]/25 bg-[var(--ink-soft)] transition-colors duration-300 group-hover:border-[var(--gold)]/70">
+                {/* Ảnh sản phẩm */}
+                <Link to={`/products/${id}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
+                    <img
+                        src={productImg || "https://placehold.co/400x500/17100b/b8a98a/png?text=Ch%C6%B0a+c%C3%B3+%E1%BA%A3nh"}
+                        alt=""
+                        className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 ${isOutOfStock ? "grayscale-[60%] opacity-70" : ""}`}
+                    />
+                </Link>
+                {/* Ánh nến phủ nhẹ từ dưới lên */}
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0c0806]/70 via-transparent to-transparent" />
+                <span className="absolute inset-2 border border-[var(--gold)]/15 pointer-events-none" />
+
+                {/* Danh mục */}
                 {categoryDisplay && (
-                    <span className="absolute top-3 left-3 bg-[#db4444] text-white text-[10px] font-bold px-2 py-1 rounded z-10">
+                    <span className="absolute top-4 left-4 z-10 px-2.5 py-1 text-[11px] tracking-[0.2em] uppercase bg-[#0c0806]/80 border border-[var(--gold)]/40 text-[var(--gold-bright)]">
                         {categoryDisplay}
                     </span>
                 )}
 
-                {/* Các nút chức năng (Eye & Cart) */}
-                <div className="absolute top-3 right-3 flex gap-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Link
-                        to={`/products/${id}`}
-                        className="w-[34px] h-[34px] bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors"
-                    >
-                        <EyeIcon />
+                {/* Nút xem và thêm vào giỏ */}
+                <div className="absolute top-4 right-4 z-10 flex flex-col gap-2 opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 focus-within:opacity-100 focus-within:translate-x-0 transition-all duration-300">
+                    <Link to={`/products/${id}`} className={actionButtonClass} aria-label={`Xem ${name}`}>
+                        <Eye size={17} />
                     </Link>
-                    
-                    {/* CHỈ HIỂN THỊ NÚT GIỎ HÀNG KHI CÒN HÀNG */}
+                    {/* Chỉ hiển thị nút giỏ hàng khi còn hàng */}
                     {showAddToCart && !isOutOfStock && (
-                        <button
-                            onClick={handleAddToCart}
-                            className="w-[34px] h-[34px] bg-white rounded-full flex items-center justify-center shadow-sm hover:bg-gray-100 transition-colors"
-                        >
-                            <CartIcon />
+                        <button type="button" onClick={handleAddToCart} className={actionButtonClass} aria-label={`Thêm ${name} vào giỏ hàng`}>
+                            <ShoppingBag size={17} />
                         </button>
                     )}
                 </div>
 
-                {/* Hình ảnh sản phẩm */}
-                <div className="absolute inset-0 overflow-hidden rounded">
-                    <img
-                        src={productImg || "https://placehold.co/400x400/f5f5f5/333333/png?text=No+Image"}
-                        alt={name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                </div>
-
-                {/* ICON HOT DƯỚI GÓC PHẢI */}
+                {/* Đang hot */}
                 {isHot && !isOutOfStock && (
-                    <div 
-                        className="absolute bottom-3 right-3 z-10 flex items-center justify-center w-10 h-10 bg-white/95 rounded-full shadow-lg animate-pulse"
-                        title="Sản phẩm đang Hot"
+                    <span
+                        className="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] tracking-[0.15em] uppercase bg-[#0c0806]/80 border border-[#e8834a]/60 text-[#f3a66b]"
+                        title="Sản phẩm đang hot"
                     >
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-7 h-7 drop-shadow-sm">
-                            {/* Định nghĩa dải màu từ Đỏ sang Cam */}
-                            <defs>
-                                <linearGradient id="fireGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-                                    <stop offset="0%" stopColor="#dc2626" />   {/* Đỏ đậm ở phần đáy */}
-                                    <stop offset="40%" stopColor="#ef4444" />   {/* Đỏ tươi ở giữa */}
-                                    <stop offset="100%" stopColor="#f97316" />  {/* Cam sáng ở ngọn */}
-                                </linearGradient>
-                            </defs>
-                            <path 
-                                fill="url(#fireGradient)" 
-                                fillRule="evenodd" 
-                                d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.545 3.75 3.75 0 013.255 3.717z" 
-                                clipRule="evenodd" 
-                            />
-                        </svg>
-                    </div>
+                        <Flame size={13} className="flicker" /> Đang hot
+                    </span>
                 )}
 
-                {/* BANNER HẾT HÀNG */}
+                {/* Hết hàng */}
                 {isOutOfStock && (
-                    <div className="absolute bottom-0 left-0 w-full bg-black/70 text-white text-center py-2 text-xs font-bold z-10 uppercase tracking-widest backdrop-blur-sm">
+                    <div className="absolute bottom-0 left-0 z-10 w-full py-2.5 text-center text-xs tracking-[0.3em] uppercase bg-[#0c0806]/85 text-[var(--cream-muted)] border-t border-[var(--gold)]/25">
                         Hết hàng
                     </div>
                 )}
             </div>
 
             {/* Thông tin sản phẩm */}
-            <div className="flex flex-col items-center gap-1 w-full mt-2 text-center">
+            <div className="mt-4 text-center">
                 <Link
                     to={`/products/${id}`}
-                    className="text-base text-black font-medium line-clamp-1 w-full px-2 hover:text-[#db4444] transition-colors"
+                    className="magic-focus font-display text-xl font-semibold leading-snug text-[var(--cream)] line-clamp-1 hover:text-[var(--gold-bright)] transition-colors"
                     title={name}
                 >
                     {name}
                 </Link>
-                <p className="text-base text-[#db4444] font-medium">{formattedPrice}</p>
+                <p className="mt-1 text-lg text-[var(--gold)]">{formattedPrice}</p>
             </div>
         </div>
     );

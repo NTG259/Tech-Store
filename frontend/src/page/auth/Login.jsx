@@ -1,24 +1,28 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { message } from "antd"; // 1. IMPORT MESSAGE TỪ ANTD
+import { message } from "antd";
 import { loginAPI } from "../../service/auth/api";
 import { setCredentials } from "../../service/auth/authSlice";
 import { setAuthToStorage } from "../../service/auth/storage";
 
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
+import AuthScene from "../../layout/client/magic/AuthScene";
 import { refreshTokenAPI } from "../../service/auth/api";
+import "../../layout/client/magic/magic.css";
 
-function UnderlineInput({ placeholder, type = "text", value, onChange }) {
+function AuthInput({ id, label, type = "text", value, onChange, autoComplete }) {
     return (
-        <div className="flex flex-col gap-2 w-[370px]">
+        <div className="flex flex-col gap-2">
+            <label htmlFor={id} className="magic-label">{label}</label>
             <input
+                id={id}
                 type={type}
-                placeholder={placeholder}
                 value={value || ""}
                 onChange={(e) => onChange(e.target.value)}
-                className="bg-transparent border-b border-black border-opacity-50 pb-2 text-base text-black placeholder-black placeholder-opacity-40 outline-none focus:border-opacity-100 focus:border-[#db4444] transition-colors"
+                autoComplete={autoComplete}
+                className="magic-input h-[50px]"
             />
         </div>
     );
@@ -31,7 +35,8 @@ const Login = () => {
 
     const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
 
-    const handleLogin = async () => {
+    const handleLogin = async (e) => {
+        e?.preventDefault();
         // Kiểm tra validation cơ bản trước khi gọi API
         if (!form.username || !form.password) {
             message.warning("Vui lòng nhập đầy đủ email và mật khẩu!");
@@ -78,46 +83,30 @@ const Login = () => {
     }
 
     return (
-        <div className="min-h-screen bg-white font-sans flex flex-col">
+        <div className="magic-page min-h-screen flex flex-col">
             <Header />
-            <div className="w-full border-b border-black border-opacity-30" />
-            <div className="flex flex-1">
-                <div className="flex-1 flex items-center justify-center px-16 py-20">
-                    <div className="flex flex-col gap-12 w-[370px]">
-                        <div className="flex flex-col gap-4">
-                            <h1 className="text-4xl font-semibold text-black tracking-wide">Log in to Exclusive</h1>
-                            <p className="text-base text-black">Enter your details below</p>
-                        </div>
+            <AuthScene
+                eyebrow="Chào mừng trở lại"
+                title="Đăng"
+                highlight="nhập"
+                subtitle="Cánh cửa tiệm đã mở, chỉ chờ bạn bước vào."
+                quote="“Phép thuật bắt đầu từ lúc bạn quay lại.”"
+            >
+                <form onSubmit={handleLogin} className="flex flex-col gap-6" noValidate>
+                    <AuthInput id="login-email" label="Email" value={form.username} onChange={set("username")} autoComplete="username" />
+                    <AuthInput id="login-password" label="Mật khẩu" type="password" value={form.password} onChange={set("password")} autoComplete="current-password" />
 
-                        <div className="flex flex-col gap-6">
-                            <UnderlineInput
-                                placeholder="Email"
-                                type="text"
-                                value={form.username}
-                                onChange={set("username")}
-                            />
-                            <UnderlineInput
-                                placeholder="Password"
-                                type="password"
-                                value={form.password}
-                                onChange={set("password")}
-                            />
-                        </div>
-
-                        <div className="flex items-center justify-between mt-4">
-                            <button
-                                onClick={handleLogin}
-                                className="bg-[#db4444] text-white text-base px-12 py-4 rounded hover:bg-[#c03c3c] transition-colors"
-                            >
-                                Log in
-                            </button>
-                            <Link to="/register" className="text-[#db4444] text-base hover:opacity-80 transition-opacity">
-                                Create Account
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                    <button type="submit" className="btn-gold w-full justify-center mt-4 cursor-pointer">
+                        Đăng nhập
+                    </button>
+                    <p className="text-center text-[var(--cream-muted)]">
+                        Chưa có tài khoản?{" "}
+                        <Link to="/register" className="magic-focus text-[var(--gold-bright)] hover:underline underline-offset-4">
+                            Tạo tài khoản
+                        </Link>
+                    </p>
+                </form>
+            </AuthScene>
             <Footer />
         </div>
     );

@@ -1,28 +1,36 @@
 import React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+const baseButton =
+    "magic-focus w-10 h-10 flex items-center justify-center rounded-full transition-colors cursor-pointer disabled:cursor-default";
 
 export default function Pagination({ current, total, onChange }) {
     return (
-        <div className="flex items-center justify-center gap-2 mt-12">
+        <nav className="flex items-center justify-center gap-2 mt-16" aria-label="Phân trang">
             <button
+                type="button"
                 onClick={() => onChange(Math.max(1, current - 1))}
                 disabled={current === 1}
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 disabled:opacity-30 transition-colors border border-transparent hover:border-gray-200"
+                className={`${baseButton} text-[var(--gold)] hover:bg-[var(--gold)]/10 disabled:opacity-30 disabled:hover:bg-transparent`}
+                aria-label="Trang trước"
             >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
+                <ChevronLeft size={18} />
             </button>
 
             {Array.from({ length: total }).map((_, i) => {
                 const page = i + 1;
+                const isActive = page === current;
                 return (
                     <button
+                        type="button"
                         key={page}
                         onClick={() => onChange(page)}
-                        className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition-colors ${page === current
-                            ? "bg-[#db4444] text-white shadow-md"
-                            : "text-black hover:bg-gray-100 border border-transparent hover:border-gray-200"
-                            }`}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`${baseButton} font-display text-lg ${
+                            isActive
+                                ? "bg-[var(--gold)] text-[#1a0f08] font-semibold shadow-[0_0_18px_rgba(232,194,119,0.45)]"
+                                : "text-[var(--cream-muted)] border border-[var(--gold)]/20 hover:border-[var(--gold)]/60 hover:text-[var(--cream)]"
+                        }`}
                     >
                         {page}
                     </button>
@@ -30,14 +38,14 @@ export default function Pagination({ current, total, onChange }) {
             })}
 
             <button
+                type="button"
                 onClick={() => onChange(Math.min(total, current + 1))}
                 disabled={current === total}
-                className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 disabled:opacity-30 transition-colors border border-transparent hover:border-gray-200"
+                className={`${baseButton} text-[var(--gold)] hover:bg-[var(--gold)]/10 disabled:opacity-30 disabled:hover:bg-transparent`}
+                aria-label="Trang sau"
             >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
+                <ChevronRight size={18} />
             </button>
-        </div>
+        </nav>
     );
 }

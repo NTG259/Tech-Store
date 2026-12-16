@@ -1,34 +1,39 @@
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { message } from "antd";
+import { registerAPI } from "../../service/auth/api";
+
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
-import { Link, useNavigate } from "react-router-dom";
-import { message } from "antd"; // Import message từ antd để hiển thị thông báo
-// Nhớ import registerAPI từ đúng đường dẫn file api của bạn
-import { registerAPI } from "../../service/auth/api"; 
+import AuthScene from "../../layout/client/magic/AuthScene";
+import "../../layout/client/magic/magic.css";
 
-function UnderlineInput({ placeholder, type = "text", value, onChange }) {
+function AuthInput({ id, label, type = "text", value, onChange, autoComplete }) {
     return (
-        <div className="flex flex-col gap-2 w-[370px]">
+        <div className="flex flex-col gap-2">
+            <label htmlFor={id} className="magic-label">{label}</label>
             <input
+                id={id}
                 type={type}
-                placeholder={placeholder}
-                value={value}
+                value={value || ""}
                 onChange={(e) => onChange(e.target.value)}
-                className="bg-transparent border-b border-black border-opacity-50 pb-2 text-base text-black placeholder-black placeholder-opacity-40 outline-none focus:border-opacity-100 focus:border-[#db4444] transition-colors"
+                autoComplete={autoComplete}
+                className="magic-input h-[50px]"
             />
         </div>
     );
 }
 
 const Register = () => {
-    const [form, setForm] = useState({ name: "", email: "", password: "" });
+    const [form, setForm] = useState({ full_name: "", email: "", password: "" });
     const [isLoading, setIsLoading] = useState(false); // Thêm state loading
     const navigate = useNavigate(); // Hook dùng để chuyển hướng trang
 
     const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
 
     // Hàm xử lý gọi API đăng ký
-    const handleRegister = async () => {
+    const handleRegister = async (e) => {
+        e?.preventDefault();
         // Validate cơ bản
         if (!form.full_name || !form.email || !form.password) {
             message.warning("Vui lòng điền đầy đủ thông tin!");
@@ -58,63 +63,31 @@ const Register = () => {
     };
 
     return (
-        <div className="min-h-screen bg-white font-sans flex flex-col">
+        <div className="magic-page min-h-screen flex flex-col">
             <Header />
+            <AuthScene
+                eyebrow="Thư nhập học"
+                title="Tạo"
+                highlight="tài khoản"
+                subtitle="Ghi tên vào sổ của tiệm để bắt đầu sắm đồ."
+                quote="“Mỗi phù thủy đều bắt đầu bằng một cái tên.”"
+            >
+                <form onSubmit={handleRegister} className="flex flex-col gap-6" noValidate>
+                    <AuthInput id="register-name" label="Họ và tên" value={form.full_name} onChange={set("full_name")} autoComplete="name" />
+                    <AuthInput id="register-email" label="Email" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
+                    <AuthInput id="register-password" label="Mật khẩu" type="password" value={form.password} onChange={set("password")} autoComplete="new-password" />
 
-            <div className="w-full border-b border-black border-opacity-30" />
-
-            <div className="flex flex-1">
-                <div className="flex-1 flex items-center justify-center px-16 py-20">
-                    <div className="flex flex-col gap-12 w-[370px]">
-                        <div className="flex flex-col gap-4">
-                            <h1 className="text-4xl font-semibold text-black tracking-wide">Create an account</h1>
-                            <p className="text-base text-black">Enter your details below</p>
-                        </div>
-
-                        <div className="flex flex-col gap-10">
-                            <UnderlineInput
-                                placeholder="Name"
-                                value={form.full_name}
-                                onChange={set("full_name")}
-                            />
-                            <UnderlineInput
-                                placeholder="Email"
-                                type="email"
-                                value={form.email}
-                                onChange={set("email")}
-                            />
-                            <UnderlineInput
-                                placeholder="Password"
-                                type="password"
-                                value={form.password}
-                                onChange={set("password")}
-                            />
-                        </div>
-
-                        <div className="flex flex-col gap-4 items-center">
-                            {/* Thêm sự kiện onClick và disabled khi đang load */}
-                            <button 
-                                onClick={handleRegister}
-                                disabled={isLoading}
-                                className="w-full bg-[#db4444] text-white text-base py-4 rounded hover:bg-[#c03c3c] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
-                            >
-                                {isLoading ? "Creating..." : "Create Account"}
-                            </button>
-
-                            <div className="flex items-center gap-4 mt-2">
-                                <span className="text-base text-black opacity-70">Already have account?</span>
-                                <div className="flex flex-col gap-0.5">
-                                    <Link to="/login" className="text-base text-black opacity-70 hover:opacity-100 transition-opacity">
-                                        Log in
-                                    </Link>
-                                    <div className="h-px bg-black opacity-50 w-full" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+                    <button type="submit" disabled={isLoading} className="btn-gold w-full justify-center mt-4 cursor-pointer">
+                        {isLoading ? "Đang tạo tài khoản..." : "Tạo tài khoản"}
+                    </button>
+                    <p className="text-center text-[var(--cream-muted)]">
+                        Đã có tài khoản?{" "}
+                        <Link to="/login" className="magic-focus text-[var(--gold-bright)] hover:underline underline-offset-4">
+                            Đăng nhập
+                        </Link>
+                    </p>
+                </form>
+            </AuthScene>
             <Footer />
         </div>
     );

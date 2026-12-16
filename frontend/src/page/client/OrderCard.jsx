@@ -1,14 +1,15 @@
 import React, { useState } from "react";
-import { message } from "antd"; 
+import { message } from "antd";
 import { updateOrdersAPI } from "../../service/order/api";
+import "../../layout/client/magic/magic.css";
 
-// 1. Cập nhật cấu hình: Thêm trường label tiếng Việt vào map
+// Nhãn tiếng Việt và màu của từng trạng thái (tông trầm hợp theme tối)
 const STATUS_CONFIG = {
-    PENDING: { label: "Đang chờ", bg: "#f59e0b", text: "#ffffff" },
-    SHIPPING: { label: "Đang giao", bg: "#3b82f6", text: "#ffffff" },
-    DELIVERED: { label: "Đã giao", bg: "#8b5cf6", text: "#ffffff" },
-    CONFIRMED: { label: "Đã xác nhận", bg: "#22c55e", text: "#ffffff" },
-    CANCELLED: { label: "Đã hủy", bg: "#ef4444", text: "#ffffff" },
+    PENDING: { label: "Đang chờ", color: "#e8c277" },
+    SHIPPING: { label: "Đang giao", color: "#8fb4e8" },
+    DELIVERED: { label: "Đã giao", color: "#c3a6ec" },
+    CONFIRMED: { label: "Đã xác nhận", color: "#a7cf92" },
+    CANCELLED: { label: "Đã hủy", color: "#e48b74" },
 };
 
 function StatusBadge({ status }) {
@@ -16,10 +17,10 @@ function StatusBadge({ status }) {
     const config = STATUS_CONFIG[status] || STATUS_CONFIG.PENDING;
     return (
         <span
-            className="inline-flex items-center px-4 py-1.5 rounded text-sm font-medium tracking-wide"
-            style={{ backgroundColor: config.bg, color: config.text }}
+            className="inline-flex items-center gap-2 px-3 py-1 text-xs tracking-[0.2em] uppercase border"
+            style={{ color: config.color, borderColor: `${config.color}80` }}
         >
-            {/* 2. Hiển thị text tiếng Việt thay vì key tiếng Anh */}
+            <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: config.color }} />
             {config.label}
         </span>
     );
@@ -27,42 +28,38 @@ function StatusBadge({ status }) {
 
 function OrderHeader({ orderNumber, datePlaced, total, status }) {
     return (
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-6 py-4 border-b border-[#e5e7eb] bg-white">
-            <div className="flex items-center gap-10 md:gap-16">
-                <div className="flex flex-col gap-1">
-                    <p className="text-sm font-medium text-[#111827]">Mã đơn hàng</p>
-                    <p className="text-sm text-[#6b7280]">#{orderNumber}</p>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-6 py-4 border-b border-[var(--gold)]/15 bg-[var(--ink)]/60">
+            <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
+                <div>
+                    <p className="magic-label !text-[11px]">Mã đơn</p>
+                    <p className="font-display text-xl text-[var(--cream)]">#{orderNumber}</p>
                 </div>
-                <div className="flex flex-col gap-1">
-                    <p className="text-sm font-medium text-[#111827]">Ngày đặt </p>
-                    <p className="text-sm text-[#6b7280]">{datePlaced}</p>
+                <div>
+                    <p className="magic-label !text-[11px]">Ngày đặt</p>
+                    <p className="text-[var(--cream-muted)]">{datePlaced}</p>
                 </div>
-                <div className="flex flex-col gap-1">
-                    <p className="text-sm font-medium text-[#111827]">Tổng số tiền</p>
-                    <p className="text-sm font-medium text-[#111827]">{total}</p>
+                <div>
+                    <p className="magic-label !text-[11px]">Tổng tiền</p>
+                    <p className="text-[var(--gold-bright)]">{total}</p>
                 </div>
             </div>
-            <div className="mt-4 sm:mt-0">
-                <StatusBadge status={status} />
-            </div>
+            <StatusBadge status={status} />
         </div>
     );
 }
 
 function OrderProduct({ image, name, price, description, first }) {
     return (
-        <div className={`flex flex-col sm:flex-row items-start p-6 ${!first ? "border-t border-[#e5e7eb]" : ""} gap-6 bg-white`}>
-            <div className="w-[140px] h-[140px] bg-[#f9fafb] rounded-lg overflow-hidden shrink-0 flex items-center justify-center p-2">
-                <img src={image} alt={name} className="max-w-full max-h-full object-contain mix-blend-multiply" />
+        <div className={`flex flex-col sm:flex-row items-start gap-5 p-6 ${!first ? "border-t border-[var(--gold)]/10" : ""}`}>
+            <div className="w-24 h-24 shrink-0 overflow-hidden border border-[var(--gold)]/25 bg-[var(--ink)]">
+                <img src={image} alt={name} className="w-full h-full object-cover" />
             </div>
-            <div className="flex-1 w-full">
-                <div className="flex items-start justify-between mb-2">
-                    <p className="text-[15px] font-medium text-[#111827]">{name}</p>
-                    <p className="text-[15px] font-medium text-[#111827]">{price}</p>
+            <div className="flex-1 w-full min-w-0">
+                <div className="flex items-start justify-between gap-4 mb-2">
+                    <p className="font-display text-xl text-[var(--cream)]">{name}</p>
+                    <p className="text-[var(--cream-muted)] shrink-0">{price}</p>
                 </div>
-                <p className="text-sm text-[#6b7280] leading-relaxed max-w-3xl">
-                    {description}
-                </p>
+                <p className="text-[var(--cream-muted)]/80 leading-relaxed line-clamp-2">{description}</p>
             </div>
         </div>
     );
@@ -98,9 +95,10 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
         if (currentStatus === "PENDING") {
             return (
                 <button
+                    type="button"
                     onClick={() => handleUpdateStatus("CANCELLED")}
                     disabled={isUpdating}
-                    className="px-6 py-2 bg-white border border-[#db4444] text-[#db4444] rounded hover:bg-[#db4444] hover:text-white transition-colors font-medium disabled:opacity-50"
+                    className="btn-ghost !py-2 !border-[#d9735e]/60 !text-[#f0a48f] hover:!bg-[#d9735e]/10 cursor-pointer"
                 >
                     {isUpdating ? "Đang xử lý..." : "Hủy đơn"}
                 </button>
@@ -108,7 +106,7 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
         }
         if (currentStatus === "SHIPPING") {
             return (
-                <button disabled className="px-6 py-2 bg-gray-100 border border-gray-200 text-gray-400 rounded cursor-not-allowed font-medium">
+                <button type="button" disabled className="btn-ghost !py-2" title="Đơn đang giao, không thể hủy">
                     Hủy đơn
                 </button>
             );
@@ -117,16 +115,18 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
             return (
                 <div className="flex gap-3">
                     <button
+                        type="button"
                         onClick={() => handleUpdateStatus("CANCELLED")}
                         disabled={isUpdating}
-                        className="px-6 py-2 bg-white border border-gray-300 text-gray-700 rounded hover:bg-gray-50 transition-colors font-medium disabled:opacity-50"
+                        className="btn-ghost !py-2 cursor-pointer"
                     >
                         Trả hàng
                     </button>
                     <button
+                        type="button"
                         onClick={() => handleUpdateStatus("CONFIRMED")}
                         disabled={isUpdating}
-                        className="px-6 py-2 bg-[#22c55e] text-white rounded hover:bg-[#16a34a] transition-colors font-medium shadow-sm disabled:opacity-50"
+                        className="btn-gold !py-2 cursor-pointer"
                     >
                         Đã nhận hàng
                     </button>
@@ -139,7 +139,7 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
     const actionButtons = renderActionButtons();
 
     return (
-        <div className="bg-white border border-[#e5e7eb] rounded-lg shadow-sm overflow-hidden">
+        <div className="magic-card overflow-hidden">
             <OrderHeader orderNumber={orderNumber} datePlaced={datePlaced} total={total} status={status} />
 
             {products.map((p, i) => (
@@ -147,7 +147,7 @@ function OrderCard({ id, orderNumber, datePlaced, total, status, products, onUpd
             ))}
 
             {actionButtons && (
-                <div className="border-t border-[#e5e7eb] bg-[#f9fafb] p-4 flex justify-end">
+                <div className="border-t border-[var(--gold)]/15 bg-[var(--ink)]/40 p-4 flex justify-end">
                     {actionButtons}
                 </div>
             )}

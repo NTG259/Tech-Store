@@ -1,62 +1,42 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-
-// Import Header và Footer của bạn
+import { Check, ArrowRight } from "lucide-react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
-import { useEffect } from "react";
-/* ─── Green Checkmark Circle ─── */
-function CheckCircle() {
-  return (
-    <div className="w-[100px] h-[100px] bg-[#3ac318] rounded-full flex items-center justify-center shrink-0 shadow-lg">
-      {/* Sử dụng mã SVG trực tiếp, không cần tải từ link ngoài hay file local */}
-      <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="20 6 9 17 4 12"></polyline>
-      </svg>
-    </div>
-  );
-}
+import MessageScene from "../client/magic/MessageScene";
+import "../client/magic/magic.css";
 
 const Success = () => {
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-    });
-  }, []);
-  return (
-    <div className="min-h-screen bg-white font-sans flex flex-col">
-      {/* Header của bạn */}
-      <Header />
+    useEffect(() => {
+        window.scrollTo({ top: 0 });
+    }, []);
 
-      {/* ── Success Hero ── */}
-      <main className="flex-1 flex flex-col items-center justify-center gap-10 py-20 mt-10">
-
-        {/* Checkmark + Success text side by side */}
-        <div className="flex items-center gap-6">
-          <CheckCircle />
-          <h1
-            className="text-black tracking-wide select-none"
-            style={{ fontSize: "70px", lineHeight: "1.05", fontFamily: "Inter, sans-serif", fontWeight: 500 }}
-          >
-            Đặt hàng thành công
-          </h1>
+    return (
+        <div className="magic-page min-h-screen flex flex-col">
+            <Header />
+            <MessageScene
+                withOwl
+                icon={
+                    <span className="w-24 h-24 rounded-full border border-[var(--gold)]/70 flex items-center justify-center text-[var(--gold-bright)] shadow-[0_0_40px_rgba(232,194,119,0.35)]">
+                        <Check size={46} strokeWidth={1.4} />
+                    </span>
+                }
+                eyebrow="Đặt hàng thành công"
+                title="Cú đưa thư đã cất cánh!"
+                actions={
+                    <>
+                        <Link to="/orders" className="btn-ghost">Xem đơn hàng</Link>
+                        <Link to="/products" className="btn-gold">
+                            Tiếp tục mua sắm <ArrowRight size={18} />
+                        </Link>
+                    </>
+                }
+            >
+                <p>Đơn hàng của bạn đã được ghi vào sổ của tiệm. Cảm ơn bạn đã ghé Hẻm Xéo!</p>
+            </MessageScene>
+            <Footer />
         </div>
-
-        {/* Subtitle */}
-        <p className="text-base text-black text-xl">Cảm ơn quý khách đã tin tưởng sốp &lt;3</p>
-
-        {/* Nút chuyển về trang chủ */}
-        <Link to="/">
-          <button className="bg-[#db4444] text-white text-base px-20 py-4 rounded hover:bg-[#c03c3c] transition-colors mt-4 font-medium">
-            Tiếp tục mua hàng 
-          </button>
-        </Link>
-      </main>
-
-      {/* Footer của bạn */}
-      <Footer />
-    </div>
-  );
-}
+    );
+};
 
 export default Success;

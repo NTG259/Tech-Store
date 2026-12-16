@@ -20,6 +20,7 @@ import Products from "./page/admin/Products";
 import ECommerceHomePage from './page/client/HomePage';
 import AllProductList from './page/client/ViewAllProductPage'
 import ProductDetail from './page/client/ProductDetail';
+import MoviesPage from './page/client/MoviesPage';
 import Cart from './page/client/Cart';
 import CheckOut from './page/client/CheckOut';
 import Profile from './page/client/Profile';
@@ -56,6 +57,11 @@ const router = createBrowserRouter([
   {
     path: "/products/:id",
     Component: ProductDetail,
+    errorElement: <RouteError />,
+  },
+  {
+    path: "/movies",
+    Component: MoviesPage,
     errorElement: <RouteError />,
   },
   {

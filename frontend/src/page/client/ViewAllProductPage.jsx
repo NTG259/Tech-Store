@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
 import ProductCard from "./ProductCard";
 import Sidebar from "../../layout/client/Sidebar";
 import Pagination from "../../layout/client/Pagination";
 import { fetchAllProductsAPI } from "../../service/product/api";
-import { Link } from "react-router-dom";
+import { SearchX } from "lucide-react";
+import useParallax, { layerStyle } from "../../layout/client/magic/useParallax";
+import { NightSky, Moon, Fog, Candle } from "../../layout/client/magic/SceneLayers";
+import "../../layout/client/magic/magic.css";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -14,6 +17,8 @@ export default function AllProductList() {
     const [loading, setLoading] = useState(false);
     const [total, setTotal] = useState(0);
     const [currentPage, setPage] = useState(1);
+    const bannerRef = useRef(null);
+    useParallax(bannerRef);
 
     // 1. STATE NHÁP (Lưu giá trị hiển thị trên ô input khi đang gõ - Không gọi API)
     const [searchDraft, setSearchDraft] = useState("");
@@ -115,17 +120,39 @@ export default function AllProductList() {
     const totalPages = Math.max(1, Math.ceil(total / ITEMS_PER_PAGE));
 
     return (
-        <div className="min-h-screen bg-white font-sans text-gray-900">
+        <div className="magic-page min-h-screen">
             <Header />
 
-            <div className="max-w-[1170px] mx-auto px-4 mt-10 mb-5 text-sm text-gray-500">
-                <Link to="/" className="hover:text-black">Trang chủ</Link> <span className="mx-2">/</span> <span className="text-black">Sản phẩm</span>
-            </div>
+            {/* ---------- BANNER ---------- */}
+            <section ref={bannerRef} className="relative h-[300px] md:h-[340px] overflow-hidden">
+                <div className="parallax-layer" style={layerStyle(0.6)}>
+                    <NightSky />
+                </div>
+                <div className="parallax-layer" style={layerStyle(0.45)}>
+                    <Moon className="w-20 h-20 md:w-24 md:h-24 top-[18%] right-[12%]" />
+                </div>
+                <div className="parallax-layer" style={layerStyle(0.25)}>
+                    <Candle style={{ top: "26%", left: "8%" }} delay={0.3} height={40} />
+                    <Candle style={{ top: "44%", right: "28%" }} delay={1.4} height={32} className="hidden md:block" />
+                </div>
+                <div className="parallax-layer" style={layerStyle(0.1)}>
+                    <Fog className="bottom-0 h-[45%]" opacity={0.35} />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#0c0806]" />
 
-            <main className="max-w-[1170px] mx-auto px-4 py-6">
-                <div className="flex flex-col md:flex-row gap-10">
+                <div className="relative z-10 h-full max-w-[1170px] mx-auto px-6 flex flex-col justify-center">
+                    <h1 className="font-display font-semibold text-5xl md:text-6xl text-[var(--cream)] candle-glow">
+                        Kho đồ <span className="italic text-[var(--gold-bright)]">phép thuật</span>
+                    </h1>
+                    <p className="mt-4 text-lg text-[var(--cream-muted)] italic">
+                        {total > 0 ? `${total} món đồ đang chờ trên kệ.` : "Tìm món đồ dành cho riêng bạn."}
+                    </p>
+                </div>
+            </section>
 
-                    {/* TRUYỀN PROPS CHO SIDEBAR TẠI ĐÂY */}
+            <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
+                <div className="flex flex-col md:flex-row gap-10 lg:gap-14">
+
                     <Sidebar
                         // 1. Phần tìm kiếm tên
                         searchName={searchDraft}
@@ -142,9 +169,9 @@ export default function AllProductList() {
                         onPriceChange={handleFilterChange}
                         onApplyPrice={handlePriceSubmit}
                     />
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                         <div className={`transition-opacity duration-300 ${loading ? 'opacity-50' : 'opacity-100'}`}>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12">
                                 {products.length > 0 ? (
                                     products.map((product) => (
                                         <ProductCard
@@ -154,12 +181,10 @@ export default function AllProductList() {
                                     ))
                                 ) : (
                                     !loading && (
-                                        <div className="col-span-3 text-center text-gray-500 py-20 flex flex-col items-center gap-2">
-                                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-gray-300">
-                                                <circle cx="11" cy="11" r="8"></circle>
-                                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                            </svg>
-                                            <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+                                        <div className="col-span-full text-center py-24 flex flex-col items-center gap-4 border border-[var(--gold)]/15">
+                                            <SearchX size={44} strokeWidth={1} className="text-[var(--gold)]" />
+                                            <p className="font-display text-2xl text-[var(--cream)]">Kệ này trống trơn</p>
+                                            <p className="text-[var(--cream-muted)] italic">Không tìm thấy món đồ nào phù hợp. Thử đổi bộ lọc xem sao.</p>
                                         </div>
                                     )
                                 )}

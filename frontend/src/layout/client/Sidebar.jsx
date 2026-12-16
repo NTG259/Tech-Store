@@ -3,19 +3,21 @@ import { fetchAllCategoriesAPI } from "../../service/category/api";
 
 const FilterSection = ({ title, isOpen, onToggle, children, hideBorder }) => {
     return (
-        <div className={`py-4 ${hideBorder ? "" : "border-b border-dashed border-gray-300"}`}>
-            <div
-                className="flex items-center justify-between cursor-pointer group"
+        <div className={`py-5 ${hideBorder ? "" : "border-b border-[var(--gold)]/15"}`}>
+            <button
+                type="button"
+                className="magic-focus w-full flex items-center justify-between cursor-pointer group"
                 onClick={onToggle}
+                aria-expanded={isOpen}
             >
-                <span className="text-base font-medium text-black tracking-wide group-hover:text-[#db4444] transition-colors">
+                <span className="text-xs tracking-[0.3em] uppercase text-[var(--gold)] group-hover:text-[var(--gold-bright)] transition-colors">
                     {title}
                 </span>
                 <svg
                     width="16" height="16" viewBox="0 0 24 24"
                     fill="none" stroke="currentColor" strokeWidth="2"
                     strokeLinecap="round" strokeLinejoin="round"
-                    className="text-gray-600 transition-transform duration-200"
+                    className="text-[var(--gold)] transition-transform duration-200"
                 >
                     {isOpen ? (
                         <polyline points="18 15 12 9 6 15"></polyline>
@@ -23,7 +25,7 @@ const FilterSection = ({ title, isOpen, onToggle, children, hideBorder }) => {
                         <polyline points="9 18 15 12 9 6"></polyline>
                     )}
                 </svg>
-            </div>
+            </button>
             {isOpen && <div className="mt-4 flex flex-col gap-3">{children}</div>}
         </div>
     );
@@ -75,16 +77,17 @@ export default function Sidebar({
     };
 
     return (
-        <aside className="w-[240px] shrink-0 flex flex-col">
+        <aside className="w-full md:w-[240px] shrink-0 flex flex-col self-start md:sticky md:top-[96px] p-6 border border-[var(--gold)]/20 bg-[var(--ink-soft)]">
             
             {/* TÌM KIẾM THEO TÊN */}
-            <div className="pb-4 border-b border-dashed border-gray-300">
-                <span className="block text-base font-medium text-black tracking-wide mb-3">
+            <div className="pb-5 border-b border-[var(--gold)]/15">
+                <label htmlFor="product-search" className="block text-xs tracking-[0.3em] uppercase text-[var(--gold)] mb-3">
                     Tìm kiếm
-                </span>
+                </label>
                 <input
+                    id="product-search"
                     type="text"
-                    placeholder="Nhập tên sản phẩm"
+                    placeholder="Nhập tên món đồ..."
                     value={searchName || ""}
                     onChange={(e) => {
                         const val = e.target.value;
@@ -101,7 +104,7 @@ export default function Sidebar({
                             onApplySearch();    
                         }
                     }}
-                    className="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#db4444] focus:ring-1 focus:ring-[#db4444] transition-colors"
+                    className="w-full px-3 py-2 text-sm bg-[var(--ink)] text-[var(--cream)] placeholder:text-[var(--cream-muted)]/60 border border-[var(--gold)]/30 rounded-sm focus:outline-none focus:border-[var(--gold-bright)] focus:ring-1 focus:ring-[var(--gold-bright)] transition-colors"
                 />
             </div>
 
@@ -112,7 +115,7 @@ export default function Sidebar({
                 onToggle={() => toggleSection("category")}
             >
                 {isLoadingCats ? (
-                    <span className="text-sm text-gray-500 italic">Đang tải danh mục...</span>
+                    <span className="text-sm text-[var(--cream-muted)] italic">Đang tải danh mục...</span>
                 ) : (
                     <>
                         <label className="flex items-center gap-4 cursor-pointer group">
@@ -125,9 +128,9 @@ export default function Sidebar({
                                     onCategoryChange("");
                                     handleReloadPage(); // Bấm 'Tất cả' cũng reload lại trang
                                 }}
-                                className="w-[18px] h-[18px] accent-[#db4444] cursor-pointer"
+                                className="w-[18px] h-[18px] accent-[#c9a25a] cursor-pointer"
                             />
-                            <span className={`text-[15px] tracking-wide group-hover:text-[#db4444] transition-colors ${!categoryId ? "text-[#db4444] font-medium" : "text-[#333]"}`}>
+                            <span className={`text-[16px] tracking-wide group-hover:text-[var(--gold-bright)] transition-colors ${!categoryId ? "text-[var(--gold-bright)]" : "text-[var(--cream-muted)]"}`}>
                                 Tất cả
                             </span>
                         </label>
@@ -144,9 +147,9 @@ export default function Sidebar({
                                         value={val}
                                         checked={isChecked}
                                         onChange={(e) => onCategoryChange(e.target.value)}
-                                        className="w-[18px] h-[18px] accent-[#db4444] cursor-pointer"
+                                        className="w-[18px] h-[18px] accent-[#c9a25a] cursor-pointer"
                                     />
-                                    <span className={`text-[15px] tracking-wide group-hover:text-[#db4444] transition-colors ${isChecked ? "text-[#db4444] font-medium" : "text-[#333]"}`}>
+                                    <span className={`text-[16px] tracking-wide group-hover:text-[var(--gold-bright)] transition-colors ${isChecked ? "text-[var(--gold-bright)]" : "text-[var(--cream-muted)]"}`}>
                                         {cat.name}
                                     </span>
                                 </label>
@@ -180,9 +183,9 @@ export default function Sidebar({
                                     onApplyPrice();
                                 }
                             }}
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#db4444] focus:ring-1 focus:ring-[#db4444] transition-colors"
+                            className="w-full px-2 py-1.5 text-sm bg-[var(--ink)] text-[var(--cream)] placeholder:text-[var(--cream-muted)]/60 border border-[var(--gold)]/30 rounded-sm focus:outline-none focus:border-[var(--gold-bright)] focus:ring-1 focus:ring-[var(--gold-bright)] transition-colors"
                         />
-                        <span className="text-gray-500">-</span>
+                        <span className="text-[var(--gold)]">–</span>
                         <input
                             type="text" 
                             placeholder="Đến"
@@ -197,7 +200,7 @@ export default function Sidebar({
                                     onApplyPrice();
                                 }
                             }}
-                            className="w-full px-2 py-1.5 text-sm border border-gray-300 rounded-md focus:outline-none focus:border-[#db4444] focus:ring-1 focus:ring-[#db4444] transition-colors"
+                            className="w-full px-2 py-1.5 text-sm bg-[var(--ink)] text-[var(--cream)] placeholder:text-[var(--cream-muted)]/60 border border-[var(--gold)]/30 rounded-sm focus:outline-none focus:border-[var(--gold-bright)] focus:ring-1 focus:ring-[var(--gold-bright)] transition-colors"
                         />
                     </div>
                     
@@ -205,7 +208,7 @@ export default function Sidebar({
                     <button
                         type="button" 
                         onClick={onApplyPrice}
-                        className="w-full py-2 bg-black text-white text-sm font-medium rounded hover:bg-[#db4444] transition-colors mt-2"
+                        className="btn-gold w-full justify-center !py-2.5 text-sm mt-2 cursor-pointer"
                     >
                         Áp dụng giá
                     </button>
@@ -214,7 +217,7 @@ export default function Sidebar({
                     <button
                         type="button" 
                         onClick={handleReloadPage}
-                        className="w-full py-2 bg-gray-200 text-gray-700 text-sm font-medium rounded hover:bg-gray-300 transition-colors"
+                        className="btn-ghost w-full justify-center !py-2.5 text-sm cursor-pointer"
                     >
                         Xóa bộ lọc
                     </button>

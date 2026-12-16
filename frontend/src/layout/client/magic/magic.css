@@ -1,0 +1,227 @@
+/* Theme "thư viện về đêm" cho Tiệm Phép Thuật Hẻm Xéo */
+
+.magic-page {
+    --ink: #0c0806;
+    --ink-soft: #17100b;
+    --wood: #241811;
+    --cream: #efe3c8;
+    --cream-muted: #b8a98a;
+    --gold: #c9a25a;
+    --gold-bright: #e8c277;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: "EB Garamond", Georgia, serif;
+}
+
+.font-display {
+    font-family: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+}
+
+/* Chữ tiêu đề có ánh nến */
+.candle-glow {
+    text-shadow:
+        0 0 18px rgba(232, 194, 119, 0.35),
+        0 0 48px rgba(201, 162, 90, 0.18);
+}
+
+/* Nút */
+.btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.9rem;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #e8c277 0%, #c9a25a 55%, #a9813f 100%);
+    color: #1a0f08;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 0 1px rgba(255, 230, 170, 0.35) inset, 0 10px 30px -10px rgba(232, 194, 119, 0.55);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 1px rgba(255, 230, 170, 0.5) inset, 0 16px 40px -10px rgba(232, 194, 119, 0.75);
+}
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.9rem;
+    border-radius: 2px;
+    border: 1px solid rgba(201, 162, 90, 0.6);
+    color: var(--gold-bright);
+    letter-spacing: 0.04em;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+.btn-ghost:hover {
+    background: rgba(201, 162, 90, 0.1);
+    border-color: var(--gold-bright);
+}
+.btn-gold:focus-visible,
+.btn-ghost:focus-visible,
+.magic-focus:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 3px;
+}
+
+/* Khung, ô nhập liệu, nhãn dùng chung cho các trang */
+.magic-card {
+    background: var(--ink-soft);
+    border: 1px solid rgba(201, 162, 90, 0.2);
+}
+.magic-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+.magic-input {
+    width: 100%;
+    background: var(--ink);
+    color: var(--cream);
+    border: 1px solid rgba(201, 162, 90, 0.3);
+    border-radius: 2px;
+    padding: 0.7rem 0.95rem;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.magic-input::placeholder {
+    color: rgba(184, 169, 138, 0.55);
+}
+.magic-input:focus {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 1px var(--gold-bright);
+}
+.magic-input option {
+    background: var(--ink-soft);
+    color: var(--cream);
+}
+.magic-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+.magic-input-error {
+    border-color: #d9735e;
+}
+.magic-error-text {
+    color: #e48b74;
+    font-size: 0.875rem;
+}
+.btn-gold:disabled,
+.btn-ghost:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Đường kẻ trang trí */
+.ornament {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--gold);
+}
+.ornament::before,
+.ornament::after {
+    content: "";
+    height: 1px;
+    width: 4.5rem;
+    background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament::after {
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* Lớp parallax: mọi lớp đều dịch theo biến --scroll do useParallax gán */
+.parallax-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    pointer-events: none;
+}
+
+/* ---------- Animation ---------- */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+}
+.twinkle { animation: twinkle 4s ease-in-out infinite; }
+
+@keyframes flicker {
+    0%, 100% { transform: scale(1, 1) rotate(-1deg); opacity: 0.95; }
+    25% { transform: scale(0.92, 1.08) rotate(1.5deg); opacity: 1; }
+    50% { transform: scale(1.05, 0.94) rotate(-2deg); opacity: 0.85; }
+    75% { transform: scale(0.96, 1.04) rotate(1deg); opacity: 1; }
+}
+.flicker { animation: flicker 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+}
+.bob { animation: bob 6s ease-in-out infinite; }
+
+@keyframes fog-drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.fog-drift { animation: fog-drift 70s linear infinite; }
+.fog-drift-slow { animation: fog-drift 110s linear infinite reverse; }
+
+@keyframes owl-fly {
+    0% { transform: translate(-12vw, 0); }
+    50% { transform: translate(50vw, -6vh); }
+    100% { transform: translate(112vw, 2vh); }
+}
+.owl-fly { animation: owl-fly 26s linear infinite; animation-delay: 3s; }
+
+@keyframes flap {
+    0%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.45); }
+}
+.flap { animation: flap 0.5s ease-in-out infinite; transform-origin: center; }
+
+@keyframes scroll-cue {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(8px); opacity: 1; }
+}
+.scroll-cue { animation: scroll-cue 2.2s ease-in-out infinite; }
+
+@keyframes sparkle-rise {
+    0% { transform: translateY(0) scale(0.6); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-120px) scale(1); opacity: 0; }
+}
+.sparkle-rise { animation: sparkle-rise 5s ease-out infinite; }
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-1.6deg); }
+    50% { transform: rotate(1.6deg); }
+}
+.sway { animation: sway 5.5s ease-in-out infinite; transform-origin: 50% 0; }
+
+/* Hiện dần khi cuộn tới (useReveal thêm class is-visible) */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .twinkle, .flicker, .bob, .fog-drift, .fog-drift-slow,
+    .owl-fly, .flap, .scroll-cue, .sparkle-rise, .sway {
+        animation: none;
+    }
+    .owl-fly { display: none; }
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

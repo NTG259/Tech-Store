@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
-import { Upload, message, Image } from 'antd';
+import PageBanner from "../../layout/client/magic/PageBanner";
+import magicAntdTheme from "../../layout/client/magic/antdTheme";
+import { ConfigProvider, Upload, message, Image } from 'antd';
 import { useNavigate } from "react-router-dom";
-import { PlusOutlined } from '@ant-design/icons';
+import { ImagePlus, UserRound } from "lucide-react";
 import { uploadToCloudinary } from "../../service/img/api";
-import { fetchProfileAPI, updateProfileAPI, lockedAccountAPI } from "../../service/user/api";
+import { fetchProfileAPI, updateProfileAPI } from "../../service/user/api";
+import "../../layout/client/magic/magic.css";
 
 // Hàm chuyển đổi file sang base64 để preview
 const getBase64 = (file) =>
@@ -16,37 +19,23 @@ const getBase64 = (file) =>
         reader.onerror = (error) => reject(error);
     });
 
-// 1. Thêm prop "required" vào FormField
 function FormField({ label, value, onChange, disabled, placeholder, required }) {
+    const id = `profile-${label}`;
     return (
         <div className="flex flex-col gap-2">
-            <label className="text-base text-black">
-                {label} {required && <span className="text-[#db4444] ml-1">*</span>}
+            <label htmlFor={id} className="magic-label">
+                {label} {required && <span className="text-[#e48b74] ml-1">*</span>}
             </label>
             <input
+                id={id}
                 type="text"
                 value={value}
                 onChange={(e) => onChange && onChange(e.target.value)}
                 placeholder={placeholder}
                 disabled={disabled}
-                className={`h-[50px] w-[330px] rounded px-4 text-base text-black placeholder-black placeholder-opacity-50 outline-none focus:ring-2 focus:ring-[#db4444] ${disabled ? "bg-[#c2c2c2] cursor-not-allowed" : "bg-[#f5f5f5]"}`}
+                className="magic-input h-[50px]"
             />
         </div>
-    );
-}
-
-function UploadIcon() {
-    return (
-        <svg width="64" height="50" viewBox="0 0 78.5 60.5" fill="none">
-            <path
-                d="M10 40L30 20L45 35L55 25L70 40"
-                stroke="#1E1E1E"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="3.5"
-            />
-            <circle cx="25" cy="15" r="3" stroke="#1E1E1E" strokeWidth="3.5" />
-        </svg>
     );
 }
 
@@ -86,7 +75,7 @@ const Profile = () => {
                     address: user.address || "",
                     avatar: user.avatar || prev.avatar,
                 }));
-            } catch (error) {
+            } catch {
                 message.error("Không thể tải thông tin hồ sơ");
             } finally {
                 setLoading(false);
@@ -123,7 +112,7 @@ const Profile = () => {
                     options.onError(err);
                 }
             });
-        } catch (error) {
+        } catch {
             message.error("Đã xảy ra lỗi hệ thống!");
         }
     };
@@ -173,107 +162,87 @@ const Profile = () => {
 
 
     return (
-        <div className="min-h-screen bg-white font-sans">
+        <div className="magic-page min-h-screen">
             <Header />
+            <PageBanner eyebrow="Hồ sơ phù thủy" title="Tài khoản" highlight="của tôi" />
 
-            <main className="max-w-[1170px] mx-auto px-4 py-10">
-                <div className="bg-white rounded shadow-[0px_1px_13px_0px_rgba(0,0,0,0.05)] max-w-[870px] mx-auto px-10 py-10">
-                    <h2 className="text-xl text-[#db4444] mb-8">Cập nhật tài khoản</h2>
-
-                    <div className="flex gap-12 mb-8">
-                        {/* 3. Truyền prop required và sửa lỗi cú pháp */}
-                        <FormField
-                            label="Họ và tên"
-                            value={form.full_name}
-                            onChange={setField("full_name")}
-                            required
-                        />
-                        <FormField
-                            label="Số điện thoại"
-                            value={form.phone_number}
-                            onChange={setField("phone_number")}
-                            required
-                        />
-                    </div>
-
-                    <div className="flex gap-12 mb-8">
-                        <FormField
-                            label="Email"
-                            value={form.email}
-                            disabled
-                        />
-                        <FormField
-                            label="Địa chỉ"
-                            value={form.address}
-                            onChange={setField("address")}
-                            
-                        />
-                    </div>
-
-                    <div className="mb-8">
-                        <p className="text-base text-black mb-3">Ảnh đại diện</p>
-                        <div className="flex items-start gap-10">
-                            {/* Hiển thị Avatar hiện tại */}
-                            <div className="w-[298px] h-[166px] overflow-hidden rounded border border-gray-200 bg-gray-50 flex items-center justify-center">
+            <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
+                <div className="magic-card max-w-[870px] mx-auto p-6 md:p-10">
+                    <div className="flex flex-col md:flex-row gap-10">
+                        {/* Ảnh đại diện */}
+                        <div className="flex flex-col items-center gap-4 md:w-[200px] shrink-0">
+                            <button
+                                type="button"
+                                className="magic-focus relative w-36 h-36 rounded-full overflow-hidden border-2 border-[var(--gold)]/60 bg-[var(--ink)] flex items-center justify-center cursor-pointer shadow-[0_0_30px_rgba(232,194,119,0.2)]"
+                                onClick={() => {
+                                    setPreviewImage(form.avatar);
+                                    setPreviewOpen(true);
+                                }}
+                                aria-label="Xem ảnh đại diện"
+                            >
+                                <UserRound size={56} strokeWidth={1} className="absolute text-[var(--gold)]/60" />
                                 <img
                                     src={form.avatar}
-                                    alt="Avatar"
-                                    className="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform"
-                                    onClick={() => {
-                                        setPreviewImage(form.avatar);
-                                        setPreviewOpen(true);
+                                    alt=""
+                                    className="relative w-full h-full object-cover"
+                                    onError={(e) => {
+                                        e.currentTarget.style.display = "none";
                                     }}
                                 />
-                            </div>
+                            </button>
 
-                            {/* Nút Upload dùng Ant Design */}
-                            <div className="mt-4">
+                            <ConfigProvider theme={magicAntdTheme}>
                                 <Upload
                                     customRequest={handleCustomUpload}
-                                    listType="picture-card"
                                     fileList={fileList}
                                     onPreview={handlePreview}
                                     onChange={handleChange}
                                     maxCount={1}
                                     showUploadList={false}
+                                    accept="image/*"
                                 >
-                                    <div className="flex flex-col items-center justify-center gap-2">
-                                        <PlusOutlined style={{ fontSize: '24px' }} />
-                                        <span className="text-sm text-black opacity-50">Tải mới</span>
-                                    </div>
+                                    <button type="button" className="btn-ghost !py-2 text-sm cursor-pointer">
+                                        <ImagePlus size={16} /> Đổi ảnh
+                                    </button>
                                 </Upload>
+                            </ConfigProvider>
+                        </div>
+
+                        {/* Thông tin */}
+                        <div className="flex-1">
+                            <h2 className="font-display text-3xl font-semibold text-[var(--cream)] mb-6">Cập nhật thông tin</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <FormField label="Họ và tên" value={form.full_name} onChange={setField("full_name")} required />
+                                <FormField label="Số điện thoại" value={form.phone_number} onChange={setField("phone_number")} required />
+                                <FormField label="Email" value={form.email} disabled />
+                                <FormField label="Địa chỉ" value={form.address} onChange={setField("address")} />
+                            </div>
+
+                            <div className="flex flex-wrap items-center justify-end gap-4 mt-10">
+                                <button type="button" onClick={handleCancel} className="btn-ghost cursor-pointer">
+                                    Hủy bỏ
+                                </button>
+                                <button type="button" onClick={handleSaveChanges} disabled={loading} className="btn-gold cursor-pointer">
+                                    Lưu thay đổi
+                                </button>
                             </div>
                         </div>
                     </div>
 
-                    {/* Component Preview ảnh của Ant Design */}
+                    {/* Xem ảnh lớn */}
                     {previewImage && (
-                        <Image
-                            wrapperStyle={{ display: 'none' }}
-                            preview={{
-                                visible: previewOpen,
-                                onVisibleChange: (visible) => setPreviewOpen(visible),
-                                afterOpenChange: (visible) => !visible && setPreviewImage(''),
-                            }}
-                            src={previewImage}
-                        />
+                        <ConfigProvider theme={magicAntdTheme}>
+                            <Image
+                                wrapperStyle={{ display: 'none' }}
+                                preview={{
+                                    visible: previewOpen,
+                                    onVisibleChange: (visible) => setPreviewOpen(visible),
+                                    afterOpenChange: (visible) => !visible && setPreviewImage(''),
+                                }}
+                                src={previewImage}
+                            />
+                        </ConfigProvider>
                     )}
-
-                    <div className="flex items-center justify-end gap-8 mt-4">
-                        <button
-                            onClick={handleSaveChanges}
-                            disabled={loading} // Vô hiệu hóa nút khi đang loading nếu cần
-                            className="bg-[#db4444] text-white px-12 py-4 rounded hover:bg-[#c03c3c] transition-colors"
-                        >
-                            Xác nhận cập nhật
-                        </button>
-                        <button
-                            onClick={handleCancel}
-                            className="text-base text-black hover:opacity-70 transition-opacity"
-                        >
-                            Hủy bỏ
-                        </button>
-                    </div>
                 </div>
             </main>
 

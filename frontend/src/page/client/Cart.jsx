@@ -1,34 +1,36 @@
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
+import PageBanner from "../../layout/client/magic/PageBanner";
 import { Link, useNavigate } from "react-router-dom";
+import { Minus, Plus, X, AlertTriangle, ShoppingBag, ArrowRight } from "lucide-react";
 import { getCart, updateCart, deleteCart } from "../../service/cart/api";
+import { formatVND } from "../../utils/format";
+import "../../layout/client/magic/magic.css";
 
-const imgFallback = "https://placehold.co/100x100/f5f5f5/333333/png?text=Product";
+const imgFallback = "https://placehold.co/100x100/17100b/b8a98a/png?text=%E2%9C%A6";
 
 function QtySpinner({ value, onChange }) {
     return (
-        <div className="flex items-center border border-gray-400 rounded h-11 w-[120px]">
+        <div className="flex items-center h-10 border border-[var(--gold)]/40 w-[116px]">
             <button
+                type="button"
                 onClick={() => onChange(value - 1)}
-                className="w-10 h-full flex items-center justify-center hover:bg-[#db4444] hover:text-white transition-colors border-r border-gray-400 hover:border-[#db4444] rounded-l"
+                className="magic-focus w-9 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 transition-colors cursor-pointer"
+                aria-label="Giảm số lượng"
             >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
+                <Minus size={15} />
             </button>
-            <span className="flex-1 text-center text-base font-medium text-black select-none">
+            <span className="flex-1 text-center font-display text-xl text-[var(--cream)] select-none">
                 {String(value).padStart(2, "0")}
             </span>
-
             <button
+                type="button"
                 onClick={() => onChange(value + 1)}
-                className="w-10 h-full flex items-center justify-center hover:bg-[#db4444] hover:text-white transition-colors border-l border-gray-400 hover:border-[#db4444] rounded-r"
+                className="magic-focus w-9 h-full flex items-center justify-center text-[var(--gold)] hover:bg-[var(--gold)]/10 transition-colors cursor-pointer"
+                aria-label="Tăng số lượng"
             >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="12" y1="5" x2="12" y2="19"></line>
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                </svg>
+                <Plus size={15} />
             </button>
         </div>
     );
@@ -38,35 +40,33 @@ function CartRow({ image, name, unitPrice, qty, onQtyChange, onRemove }) {
     const subtotal = unitPrice * qty;
 
     return (
-        <div className="bg-white rounded shadow-[0px_1px_13px_0px_rgba(0,0,0,0.05)] min-h-[102px] relative flex flex-wrap md:flex-nowrap items-center px-6 py-4 md:py-0 gap-4 md:gap-0">
-            <button
-                onClick={onRemove}
-                className="absolute left-2 top-2 md:left-7 md:top-1/2 md:-translate-y-1/2 w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform"
-            >
-                <svg width="24" height="24" viewBox="0 0 18 18" fill="none">
-                    <circle cx="9" cy="9" r="9" fill="#DB4444" />
-                    <path d="M6 6L12 12M12 6L6 12" stroke="white" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
-                </svg>
-            </button>
-
-            <div className="flex items-center gap-4 md:gap-6 w-full md:w-[320px] md:pl-10">
-                <div className="w-[54px] h-[54px] overflow-hidden shrink-0">
-                    <img src={image} alt={name} className="w-full h-full object-contain" />
+        <div className="magic-card relative grid grid-cols-[64px_1fr] md:grid-cols-[minmax(0,1fr)_150px_150px_140px_40px] items-center gap-x-5 gap-y-3 p-4 md:px-6">
+            <div className="flex items-center gap-4 col-span-2 md:col-span-1 min-w-0">
+                <div className="w-16 h-16 shrink-0 overflow-hidden border border-[var(--gold)]/25 bg-[var(--ink)]">
+                    <img src={image} alt={name} className="w-full h-full object-cover" />
                 </div>
-                <span className="text-base text-black truncate">{name}</span>
+                <span className="font-display text-xl text-[var(--cream)] truncate pr-8 md:pr-0">{name}</span>
             </div>
 
-            <span className="text-base text-black w-1/3 md:w-[160px] md:ml-4">
-                ${unitPrice.toLocaleString()}
+            <span className="text-[var(--cream-muted)] col-span-2 md:col-span-1">
+                <span className="md:hidden magic-label !inline mr-2">Giá</span>
+                {formatVND(unitPrice)}
             </span>
 
-            <div className="w-1/3 md:w-[150px] flex justify-center md:justify-start md:ml-4">
+            <div className="col-span-1">
                 <QtySpinner value={qty} onChange={onQtyChange} />
             </div>
 
-            <span className="text-base text-black w-1/3 md:w-auto md:ml-auto text-right md:text-left font-medium">
-                ${subtotal.toLocaleString()}
-            </span>
+            <span className="text-right md:text-left text-[var(--gold-bright)] font-medium">{formatVND(subtotal)}</span>
+
+            <button
+                type="button"
+                onClick={onRemove}
+                className="magic-focus absolute top-3 right-3 md:static w-8 h-8 rounded-full flex items-center justify-center text-[var(--cream-muted)] border border-[var(--gold)]/25 hover:text-[#e48b74] hover:border-[#e48b74]/60 transition-colors cursor-pointer"
+                aria-label={`Xóa ${name} khỏi giỏ hàng`}
+            >
+                <X size={15} />
+            </button>
         </div>
     );
 }
@@ -222,145 +222,128 @@ export default function Cart() {
         [items]
     );
 
+    const checkoutDisabled = invalidItems.length > 0 || items.length === 0;
+
     return (
-        <div className="min-h-screen bg-white font-sans text-gray-900">
+        <div className="magic-page min-h-screen">
             <Header />
+            <PageBanner eyebrow="Túi đồ của bạn" title="Giỏ" highlight="hàng" />
 
-            <main className="max-w-[1170px] mx-auto px-4 py-10">
-                <div className="text-sm text-gray-500 mb-10">
-                    <span className="hover:text-black cursor-pointer">Trang chủ</span> <span className="mx-2">/</span> <span className="text-black font-medium">Giỏ hàng</span>
-                </div>
-
+            <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
                 {loading ? (
-                    <div className="py-20 text-center text-gray-500">Đang tải giỏ hàng...</div>
+                    <div className="py-20 text-center text-[var(--cream-muted)] italic">Đang mở túi đồ...</div>
                 ) : error ? (
                     <div className="py-20 text-center">
-                        <p className="text-gray-600 mb-4">{error}</p>
-                        <button
-                            onClick={() => window.location.reload()}
-                            className="bg-[#db4444] text-white px-8 py-3 rounded font-medium hover:bg-[#c03c3c] transition-colors"
-                        >
+                        <p className="text-[var(--cream-muted)] mb-6">{error}</p>
+                        <button type="button" onClick={() => window.location.reload()} className="btn-gold cursor-pointer">
                             Thử lại
                         </button>
                     </div>
                 ) : (items.length > 0 || invalidItems.length > 0) ? (
-                    <>
-                        {/* DANH SÁCH SẢN PHẨM HỢP LỆ */}
-                        {items.length > 0 && (
-                            <>
-                                <div className="hidden md:flex bg-white rounded shadow-[0px_1px_13px_0px_rgba(0,0,0,0.05)] h-[72px] items-center px-6 mb-4">
-                                    <span className="text-base font-medium text-black w-[320px]">Sản phẩm</span>
-                                    <span className="text-base font-medium text-black w-[160px] ml-4">Giá</span>
-                                    <span className="text-base font-medium text-black w-[140px] ml-4">Số lượng mua</span>
-                                    <span className="text-base font-medium text-black ml-auto">Tạm tính</span>
-                                </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 items-start">
+                        <div>
+                            {/* DANH SÁCH SẢN PHẨM HỢP LỆ */}
+                            {items.length > 0 && (
+                                <>
+                                    <div className="hidden md:grid grid-cols-[minmax(0,1fr)_150px_150px_140px_40px] gap-x-5 px-6 pb-3 magic-label">
+                                        <span>Sản phẩm</span>
+                                        <span>Giá</span>
+                                        <span>Số lượng</span>
+                                        <span>Tạm tính</span>
+                                        <span />
+                                    </div>
+                                    <div className="flex flex-col gap-3 mb-8">
+                                        {items.map((item) => (
+                                            <CartRow
+                                                key={item.id}
+                                                {...item}
+                                                onQtyChange={(qty) => updateQty(item.id, qty)}
+                                                onRemove={() => removeItem(item.id)}
+                                            />
+                                        ))}
+                                    </div>
+                                </>
+                            )}
 
-                                <div className="flex flex-col gap-4 mb-6">
-                                    {items.map((item) => (
-                                        <CartRow
-                                            key={item.id}
-                                            {...item}
-                                            onQtyChange={(qty) => updateQty(item.id, qty)}
-                                            onRemove={() => removeItem(item.id)}
-                                        />
-                                    ))}
-                                </div>
-                            </>
-                        )}
+                            {/* CẢNH BÁO SẢN PHẨM NGỪNG KINH DOANH */}
+                            {invalidItems.length > 0 && (
+                                <div className="p-5 border border-[#d9735e]/40 bg-[#2a120c]/60">
+                                    <h3 className="font-display text-2xl text-[#f0a48f] mb-4 flex items-center gap-2">
+                                        <AlertTriangle size={22} /> Sản phẩm không thể thanh toán
+                                    </h3>
+                                    <div className="flex flex-col gap-3">
+                                        {invalidItems.map((invalidItem, index) => {
+                                            const productData = invalidItem.product_response || invalidItem.product || {};
+                                            const name = productData.name || "Sản phẩm không xác định";
+                                            const image = productData.product_img || imgFallback;
+                                            const deleteId = productData.id;
 
-                        {/* CẢNH BÁO SẢN PHẨM NGỪNG KINH DOANH */}
-                        {invalidItems.length > 0 && (
-                            <div className="mb-10 p-5 bg-red-50 border border-red-200 rounded-md">
-                                <h3 className="text-lg font-bold text-red-600 mb-4 flex items-center gap-2">
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                                        <line x1="12" y1="9" x2="12" y2="13"></line>
-                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                                    </svg>
-                                    Sản phẩm không thể thanh toán
-                                </h3>
-                                
-                                <div className="flex flex-col gap-4">
-                                    {invalidItems.map((invalidItem, index) => {
-                                        const productData = invalidItem.product_response || invalidItem.product || {};
-                                        const name = productData.name || "Unknown Product";
-                                        const image = productData.product_img || imgFallback;
-                                        
-                                        // ĐÃ CÓ ID TỪ BACKEND
-                                        const deleteId = productData.id; 
-
-                                        return (
-                                            <div key={index} className="flex flex-col md:flex-row items-center justify-between bg-white p-4 rounded shadow-sm opacity-70">
-                                                <div className="flex items-center gap-4 w-full md:w-auto mb-4 md:mb-0">
-                                                    <img src={image} alt={name} className="w-16 h-16 object-cover rounded" />
-                                                    <div>
-                                                        <h4 className="font-medium text-gray-800 line-through">{name}</h4>
-                                                        <p className="text-sm text-red-600 font-medium">{invalidItem.reason}</p>
+                                            return (
+                                                <div key={index} className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 bg-[var(--ink)]/70 border border-[var(--gold)]/10">
+                                                    <div className="flex items-center gap-4 opacity-75">
+                                                        <img src={image} alt={name} className="w-14 h-14 object-cover grayscale" />
+                                                        <div>
+                                                            <h4 className="text-[var(--cream)] line-through">{name}</h4>
+                                                            <p className="text-sm text-[#e48b74]">{invalidItem.reason}</p>
+                                                        </div>
                                                     </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeInvalidItem(deleteId)}
+                                                        className="btn-ghost !py-2 text-sm !border-[#d9735e]/60 !text-[#f0a48f] cursor-pointer"
+                                                    >
+                                                        Xóa khỏi giỏ hàng
+                                                    </button>
                                                 </div>
-                                                <button 
-                                                    onClick={() => removeInvalidItem(deleteId)}
-                                                    className="w-full md:w-auto px-6 py-2 bg-red-500 text-white text-sm font-medium rounded hover:bg-red-600 transition-colors"
-                                                >
-                                                    Xóa khỏi giỏ hàng
-                                                </button>
-                                            </div>
-                                        )
-                                    })}
+                                            );
+                                        })}
+                                    </div>
                                 </div>
-                            </div>
-                        )}
+                            )}
+                        </div>
 
                         {/* TỔNG TIỀN & NÚT CHECKOUT */}
-                        <div className="flex justify-end">
-                            <div className="border border-black border-opacity-50 rounded w-full md:w-[470px] p-6">
-                                <h3 className="text-xl font-medium text-black mb-6">Tổng tiền đơn hàng</h3>
-
-                                <div className="flex items-center justify-between py-4 border-b border-black border-opacity-20">
-                                    <span className="text-base text-black">Tạm tính:</span>
-                                    <span className="text-base font-medium text-black">${subtotal.toLocaleString()}</span>
-                                </div>
-                                <div className="flex items-center justify-between py-4 border-b border-black border-opacity-20">
-                                    <span className="text-base text-black">Phí vận chuyển:</span>
-                                    <span className="text-base font-medium text-[#db4444]">Miễn phí</span>
-                                </div>
-                                <div className="flex items-center justify-between py-4">
-                                    <span className="text-base text-black">Tổng tiền:</span>
-                                    <span className="text-base font-medium text-black">${subtotal.toLocaleString()}</span>
-                                </div>
-
-                                {invalidItems.length > 0 && (
-                                    <p className="text-red-500 text-sm mt-4 text-center italic">
-                                        * Vui lòng xóa các sản phẩm ngừng kinh doanh trước khi tiến hành thanh toán.
-                                    </p>
-                                )}
-
-                                <div className="flex justify-center mt-4">
-                                    <button
-                                        onClick={handleCheckout}
-                                        disabled={invalidItems.length > 0 || items.length === 0}
-                                        className={`px-10 py-3 rounded font-medium transition-colors ${
-                                            invalidItems.length > 0 || items.length === 0
-                                            ? "bg-gray-400 text-white cursor-not-allowed"
-                                            : "bg-[#db4444] text-white hover:bg-[#c03c3c]"
-                                        }`}
-                                    >
-                                        Thanh toán
-                                    </button>
-                                </div>
+                        <aside className="magic-card p-7 lg:sticky lg:top-[96px]">
+                            <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mb-5">Tổng đơn hàng</h3>
+                            <div className="flex items-center justify-between py-3 border-b border-[var(--gold)]/15">
+                                <span className="text-[var(--cream-muted)]">Tạm tính</span>
+                                <span className="text-[var(--cream)]">{formatVND(subtotal)}</span>
                             </div>
-                        </div>
-                    </>
+                            <div className="flex items-center justify-between py-3 border-b border-[var(--gold)]/15">
+                                <span className="text-[var(--cream-muted)]">Phí vận chuyển</span>
+                                <span className="text-[#a7cf92]">Miễn phí</span>
+                            </div>
+                            <div className="flex items-center justify-between pt-4">
+                                <span className="text-[var(--cream)]">Tổng tiền</span>
+                                <span className="font-display text-3xl text-[var(--gold-bright)]">{formatVND(subtotal)}</span>
+                            </div>
+
+                            {invalidItems.length > 0 && (
+                                <p className="magic-error-text mt-4 italic">
+                                    * Vui lòng xóa các sản phẩm ngừng kinh doanh trước khi thanh toán.
+                                </p>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={handleCheckout}
+                                disabled={checkoutDisabled}
+                                className="btn-gold w-full justify-center mt-6 cursor-pointer"
+                            >
+                                Thanh toán <ArrowRight size={18} />
+                            </button>
+                            <Link to="/products" className="magic-focus block text-center mt-4 text-sm text-[var(--cream-muted)] hover:text-[var(--gold-bright)] transition-colors">
+                                Tiếp tục mua sắm
+                            </Link>
+                        </aside>
+                    </div>
                 ) : (
                     <div className="text-center py-20 flex flex-col items-center gap-4">
-                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" className="text-gray-300">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                        </svg>
-                        <p className="text-xl font-medium text-gray-500">Giỏ hàng của bạn đang trống.</p>
-                        <Link to="/" className="mt-4 bg-[#db4444] text-white px-8 py-3 rounded font-medium hover:bg-[#c03c3c] transition-colors">
-                            Tiếp tục mua sắm
+                        <ShoppingBag size={56} strokeWidth={1} className="text-[var(--gold)]" />
+                        <p className="font-display text-3xl text-[var(--cream)]">Túi đồ còn trống</p>
+                        <p className="text-[var(--cream-muted)] italic">Ghé kho đồ và chọn vài món phép thuật nhé.</p>
+                        <Link to="/products" className="btn-gold mt-4">
+                            Tiếp tục mua sắm <ArrowRight size={18} />
                         </Link>
                     </div>
                 )}

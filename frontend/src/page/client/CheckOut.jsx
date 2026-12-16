@@ -1,58 +1,59 @@
 import React, { useEffect, useState } from "react";
 import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
-import { Link, useNavigate } from "react-router-dom"; 
+import PageBanner from "../../layout/client/magic/PageBanner";
+import { useNavigate } from "react-router-dom";
 import { message } from "antd";
+import { Truck } from "lucide-react";
 import { getCart, checkoutCart } from "../../service/cart/api";
+import "../../layout/client/magic/magic.css";
 
-const imgMonitor = "https://placehold.co/100x100/f5f5f5/333333/png?text=Monitor";
-const imgGamepad = "https://placehold.co/100x100/f5f5f5/333333/png?text=Gamepad";
+const imgFallback = "https://placehold.co/100x100/17100b/b8a98a/png?text=%E2%9C%A6";
 
-// --- Component Text Input ---
+// --- Ô nhập liệu ---
 function BillingField({ label, required, type = "text", multiline = false, value, onChange, name, placeholder }) {
+    const id = `billing-${name}`;
     return (
         <div className="flex flex-col gap-2">
-            <label className="text-base text-black opacity-40">
+            <label htmlFor={id} className="magic-label">
                 {label}
-                {required && <span className="text-[#db4444] ml-1">*</span>}
+                {required && <span className="text-[#e48b74] ml-1">*</span>}
             </label>
             {multiline ? (
                 <textarea
+                    id={id}
                     name={name}
-                    rows={6}
+                    rows={5}
                     value={value}
                     onChange={onChange}
                     placeholder={placeholder}
-                    className="w-full bg-[#f5f5f5] rounded px-4 py-3 text-base text-black outline-none focus:ring-2 focus:ring-[#db4444] resize-none"
+                    className="magic-input resize-none"
                 />
             ) : (
                 <input
+                    id={id}
                     name={name}
                     type={type}
                     value={value}
                     onChange={onChange}
                     placeholder={placeholder}
-                    className="w-full h-[50px] bg-[#f5f5f5] rounded px-4 text-base text-black outline-none focus:ring-2 focus:ring-[#db4444]"
+                    className="magic-input h-[50px]"
                 />
             )}
         </div>
     );
 }
 
-// --- Component Select Dropdown ---
+// --- Ô chọn ---
 function SelectField({ label, required, options = [], value, onChange, name }) {
+    const id = `billing-${name}`;
     return (
         <div className="flex flex-col gap-2">
-            <label className="text-base text-black opacity-40">
+            <label htmlFor={id} className="magic-label">
                 {label}
-                {required && <span className="text-[#db4444] ml-1">*</span>}
+                {required && <span className="text-[#e48b74] ml-1">*</span>}
             </label>
-            <select
-                name={name}
-                value={value}
-                onChange={onChange}
-                className="w-full h-[50px] bg-[#f5f5f5] rounded px-4 text-base text-black outline-none focus:ring-2 focus:ring-[#db4444]"
-            >
+            <select id={id} name={name} value={value} onChange={onChange} className="magic-input h-[50px] cursor-pointer">
                 <option value="" disabled>-- Chọn {label.toLowerCase()} --</option>
                 {options.map((opt) => (
                     <option key={opt.id} value={opt.id}>
@@ -64,16 +65,19 @@ function SelectField({ label, required, options = [], value, onChange, name }) {
     );
 }
 
-function OrderItem({ image, name, price }) {
+function OrderItem({ image, name, quantity, price }) {
     return (
-        <div className="flex items-center justify-between py-3">
-            <div className="flex items-center gap-4">
-                <div className="w-[54px] h-[54px] overflow-hidden shrink-0">
-                    <img src={image} alt={name} className="w-full h-full object-contain" />
+        <div className="flex items-center justify-between gap-4 py-3">
+            <div className="flex items-center gap-4 min-w-0">
+                <div className="relative w-14 h-14 shrink-0 border border-[var(--gold)]/25 bg-[var(--ink)]">
+                    <img src={image} alt={name} className="w-full h-full object-cover" />
+                    <span className="absolute -top-2 -right-2 min-w-5 h-5 px-1 rounded-full bg-[var(--gold)] text-[#1a0f08] text-xs font-semibold flex items-center justify-center">
+                        {quantity}
+                    </span>
                 </div>
-                <span className="text-base text-black">{name}</span>
+                <span className="text-[var(--cream)] truncate">{name}</span>
             </div>
-            <span className="text-base font-medium text-black">{price}</span>
+            <span className="text-[var(--cream-muted)] shrink-0">{price}</span>
         </div>
     );
 }
@@ -176,7 +180,7 @@ export default function CheckOut() {
                     return sum + (Number.isFinite(unitPrice * qty) ? unitPrice * qty : 0);
                 }, 0);
                 setSubTotal(total);
-            } catch (error) {
+            } catch {
                 message.error("Không thể tải giỏ hàng để thanh toán");
             }
         };
@@ -249,147 +253,131 @@ export default function CheckOut() {
     };
 
     return (
-        <div className="min-h-screen bg-white font-sans text-gray-900">
+        <div className="magic-page min-h-screen">
             <Header />
+            <PageBanner eyebrow="Bước cuối" title="Đặt" highlight="hàng" subtitle="Cho cú đưa thư biết nơi cần giao đồ." />
 
-            <main className="max-w-[1170px] mx-auto px-4 py-10">
-                <div className="text-sm text-gray-500 mb-10 flex flex-wrap gap-2">
-                    <span className="hover:text-black cursor-pointer">Trang chủ</span>
-                    <span>/</span>
-                    <span className="text-black font-medium">Đặt hàng</span>
-                </div>
-
-                <h1 className="text-3xl md:text-4xl font-medium text-black tracking-wide mb-10">Hóa đơn</h1>
-
-                <div className="flex flex-col lg:flex-row gap-10 lg:gap-20 items-start">
+            <main className="max-w-[1170px] mx-auto px-6 pt-6 pb-24">
+                <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-10 lg:gap-14 items-start">
                     {/* KHU VỰC ĐIỀN THÔNG TIN */}
-                    <div className="flex flex-col gap-6 w-full lg:flex-1">
-                        <BillingField
-                            label="Họ và tên người nhận"
-                            required
-                            name="full_name"
-                            value={form.full_name}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, full_name: e.target.value }))
-                            }
-                        />
-
-                        <BillingField
-                            label="Số điện thoại"
-                            required
-                            type="tel"
-                            name="phone"
-                            value={form.phone}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, phone: e.target.value }))
-                            }
-                        />
-
-                        {/* Dropdown Tỉnh/Thành phố */}
-                        <SelectField 
-                            label="Tỉnh/Thành phố"
-                            required
-                            name="city"
-                            options={cities}
-                            value={selectedCity.id}
-                            onChange={handleCityChange}
-                        />
-
-                        {/* Dropdown Xã/Phường */}
-                        <SelectField 
-                            label="Xã/Phường"
-                            required
-                            name="ward"
-                            options={wards}
-                            value={selectedWard.id}
-                            onChange={handleWardChange}
-                        />
-
-                        {/* Địa chỉ cụ thể */}
-                        <BillingField
-                            label="Địa chỉ cụ thể nơi nhận (Số nhà, đường...)"
-                            required
-                            name="specificAddress"
-                            placeholder="Ví dụ: Số 123, Đường Lê Lợi"
-                            value={form.specificAddress}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, specificAddress: e.target.value }))
-                            }
-                        />
-                        
-                        <BillingField
-                            label="Ghi chú"
-                            multiline
-                            name="notes"
-                            value={form.notes}
-                            onChange={(e) =>
-                                setForm((prev) => ({ ...prev, notes: e.target.value }))
-                            }
-                        />
-                    </div>
+                    <section className="magic-card p-6 md:p-8">
+                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-6">Thông tin giao hàng</h2>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <BillingField
+                                label="Họ và tên người nhận"
+                                required
+                                name="full_name"
+                                value={form.full_name}
+                                onChange={(e) => setForm((prev) => ({ ...prev, full_name: e.target.value }))}
+                            />
+                            <BillingField
+                                label="Số điện thoại"
+                                required
+                                type="tel"
+                                name="phone"
+                                value={form.phone}
+                                onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
+                            />
+                            <SelectField
+                                label="Tỉnh/Thành phố"
+                                required
+                                name="city"
+                                options={cities}
+                                value={selectedCity.id}
+                                onChange={handleCityChange}
+                            />
+                            <SelectField
+                                label="Xã/Phường"
+                                required
+                                name="ward"
+                                options={wards}
+                                value={selectedWard.id}
+                                onChange={handleWardChange}
+                            />
+                            <div className="md:col-span-2">
+                                <BillingField
+                                    label="Địa chỉ cụ thể (số nhà, đường...)"
+                                    required
+                                    name="specificAddress"
+                                    placeholder="Ví dụ: Số 123, Đường Lê Lợi"
+                                    value={form.specificAddress}
+                                    onChange={(e) => setForm((prev) => ({ ...prev, specificAddress: e.target.value }))}
+                                />
+                            </div>
+                            <div className="md:col-span-2">
+                                <BillingField
+                                    label="Ghi chú"
+                                    multiline
+                                    name="notes"
+                                    value={form.notes}
+                                    onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
+                                />
+                            </div>
+                        </div>
+                    </section>
 
                     {/* KHU VỰC TỔNG KẾT ĐƠN HÀNG */}
-                    <div className="w-full lg:w-[470px] shrink-0 lg:mt-6">
-                        <div className="flex flex-col mb-6">
+                    <aside className="magic-card p-6 md:p-7 lg:sticky lg:top-[96px]">
+                        <h2 className="font-display text-2xl font-semibold text-[var(--cream)] mb-3">Đơn hàng của bạn</h2>
+                        <div className="flex flex-col divide-y divide-[var(--gold)]/10 mb-4 max-h-[320px] overflow-y-auto pr-1">
                             {cartItems.map((item) => {
                                 const product = item?.product ?? {};
-                                const name = product?.name ?? item?.name ?? "Product";
-                                const priceValue =
-                                    (Number(item?.price ?? product?.price ?? 0) *
-                                        Number(item?.quantity ?? item?.qty ?? 0)) || 0;
+                                const name = product?.name ?? item?.name ?? "Sản phẩm";
+                                const quantity = Number(item?.quantity ?? item?.qty ?? 0);
+                                const priceValue = (Number(item?.price ?? product?.price ?? 0) * quantity) || 0;
 
                                 return (
                                     <OrderItem
                                         key={item.id}
-                                        image={product?.product_img || product?.image || imgMonitor}
+                                        image={product?.product_img || product?.image || imgFallback}
                                         name={name}
+                                        quantity={quantity}
                                         price={formatCurrency(priceValue)}
                                     />
                                 );
                             })}
                         </div>
 
-                        <div className="flex flex-col gap-0 border-b border-black border-opacity-40 pb-4 mb-4">
-                            <div className="flex items-center justify-between py-4 border-b border-black border-opacity-20">
-                                <span className="text-base text-black">Tạm tính:</span>
-                                <span className="text-base font-medium text-black">
-                                    {formatCurrency(subTotal)}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between py-4 border-b border-black border-opacity-20">
-                                <span className="text-base text-black">Phí vận chuyển:</span>
-                                <span className="text-base font-medium text-[#db4444]">Miễn phí</span>
-                            </div>
-                            <div className="flex items-center justify-between py-4">
-                                <span className="text-base text-black">Tổng tiền:</span>
-                                <span className="text-base font-medium text-black">
-                                    {formatCurrency(subTotal)}
-                                </span>
-                            </div>
+                        <div className="flex items-center justify-between py-3 border-t border-[var(--gold)]/15">
+                            <span className="text-[var(--cream-muted)]">Tạm tính</span>
+                            <span className="text-[var(--cream)]">{formatCurrency(subTotal)}</span>
+                        </div>
+                        <div className="flex items-center justify-between py-3 border-t border-[var(--gold)]/15">
+                            <span className="text-[var(--cream-muted)]">Phí vận chuyển</span>
+                            <span className="text-[#a7cf92]">Miễn phí</span>
+                        </div>
+                        <div className="flex items-center justify-between pt-4 border-t border-[var(--gold)]/15">
+                            <span className="text-[var(--cream)]">Tổng tiền</span>
+                            <span className="font-display text-3xl text-[var(--gold-bright)]">{formatCurrency(subTotal)}</span>
                         </div>
 
-                        <div className="flex flex-col gap-4 mt-2 mb-6">
-                            <label className="flex items-center gap-3 cursor-pointer">
-                                <input
-                                    type="radio"
-                                    name="payment"
-                                    value="cod"
-                                    checked={payMethod === "cod"}
-                                    onChange={() => setPayMethod("cod")}
-                                    className="w-5 h-5 accent-black"
-                                />
-                                <span className="text-base text-black">Thanh toán khi nhận hàng</span>
-                            </label>
-                        </div>
+                        <p className="magic-label mt-7 mb-3">Phương thức thanh toán</p>
+                        <label
+                            className={`flex items-center gap-3 p-4 cursor-pointer border transition-colors ${
+                                payMethod === "cod" ? "border-[var(--gold)]/70 bg-[var(--gold)]/5" : "border-[var(--gold)]/20"
+                            }`}
+                        >
+                            <input
+                                type="radio"
+                                name="payment"
+                                value="cod"
+                                checked={payMethod === "cod"}
+                                onChange={() => setPayMethod("cod")}
+                                className="w-[18px] h-[18px] accent-[#c9a25a]"
+                            />
+                            <Truck size={18} className="text-[var(--gold)]" />
+                            <span className="text-[var(--cream)]">Thanh toán khi nhận hàng</span>
+                        </label>
 
                         <button
+                            type="button"
                             onClick={handlePlaceOrder}
                             disabled={isSubmitting}
-                            className="bg-[#db4444] text-white px-10 py-4 rounded font-medium hover:bg-[#c03c3c] transition-colors w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="btn-gold w-full justify-center mt-7 cursor-pointer"
                         >
                             {isSubmitting ? "Đang xử lý..." : "Đặt hàng"}
                         </button>
-                    </div>
+                    </aside>
                 </div>
             </main>
 

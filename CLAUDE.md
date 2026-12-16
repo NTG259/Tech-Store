@@ -10,6 +10,8 @@ TechStore is an e-commerce app made of two independent projects plus Docker setu
 
 Code comments, UI strings and API error messages are in Vietnamese.
 
+**Coding conventions live in `docs/`**: `api-conventions.md`, `backend-conventions.md`, `frontend-conventions.md` and `new-feature-checklist.md`. Read the relevant file before writing code and follow it. Auth/token JSON fields use snake_case (`access_token`). Other API fields are currently camelCase.
+
 ## Commands
 
 Backend (run from `backend/`; on Windows use `gradlew.bat`):

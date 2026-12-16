@@ -48,7 +48,7 @@ Login user and receive access token + refresh token.
       "fullName": "John Doe",
       "role": "CLIENT"
     },
-    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   }
 }
 ```
@@ -159,7 +159,7 @@ Get all product categories.
 
 Get current authenticated user's profile.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Response (200):** User information
 
@@ -169,7 +169,7 @@ Get current authenticated user's profile.
 
 Update current user's profile information.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Request:**
 
@@ -189,7 +189,7 @@ Update current user's profile information.
 
 Disable/lock current user's account.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Response (200):** Success message
 
@@ -203,7 +203,7 @@ All cart endpoints require authentication.
 
 Get current user's shopping cart.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Response (200):**
 
@@ -235,7 +235,7 @@ Get current user's shopping cart.
 
 Add product to cart.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Request:**
 
@@ -254,7 +254,7 @@ Add product to cart.
 
 Update cart item quantity.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Request:**
 
@@ -273,7 +273,7 @@ Update cart item quantity.
 
 Remove item from cart.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Path Parameters:**
 
@@ -287,7 +287,7 @@ Remove item from cart.
 
 Checkout and create order from cart.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Request:**
 
@@ -322,7 +322,7 @@ Checkout and create order from cart.
 
 Get current user's orders with pagination.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Query Parameters:**
 
@@ -358,7 +358,7 @@ Get current user's orders with pagination.
 
 Cancel/update own order status.
 
-**Headers:** `Authorization: Bearer {accessToken}`
+**Headers:** `Authorization: Bearer {access_token}`
 
 **Request:**
 
@@ -380,7 +380,7 @@ All admin endpoints require authentication and ADMIN role.
 
 Get all products with pagination and filters.
 
-**Headers:** `Authorization: Bearer {adminAccessToken}`
+**Headers:** `Authorization: Bearer {admin_access_token}`
 
 **Query Parameters:**
 

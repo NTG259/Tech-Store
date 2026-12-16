@@ -1,0 +1,33 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Logs
+*.log
+logs/
+
+# Docker: biến môi trường cho docker compose (mật khẩu, secret)
+docker/.env
+docker/*.env
+
+# Local env overrides
+*.local
+.env.local
+.env.*.local
+
+# Build output
+backend/build/
+backend/bin/
+backend/.gradle/
+frontend/node_modules/
+frontend/dist/
+
+# Claude Code local settings
+.claude/settings.local.json

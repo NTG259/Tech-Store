@@ -49,11 +49,11 @@ instance.interceptors.response.use(
         const res = await instance.post('/api/auth/refresh');
         
         const payload = res?.data ?? res;
-        // Lưu ý: Biến này phụ thuộc vào backend trả về (nếu backend trả camelCase thì giữ nguyên)
-        const newAccessToken = payload?.accessToken; 
+        // Backend trả về snake_case: { access_token, user }
+        const newAccessToken = payload?.access_token;
         const user = payload?.user;
         
-        if (!newAccessToken) throw new Error("Refresh failed: missing accessToken");
+        if (!newAccessToken) throw new Error("Refresh failed: missing access_token");
         
         // Đã đồng nhất lưu dưới dạng 'access_token'
         setAuthToStorage({ access_token: newAccessToken, user });

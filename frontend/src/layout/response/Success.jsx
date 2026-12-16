@@ -15,7 +15,6 @@ const Success = () => {
         <div className="magic-page min-h-screen flex flex-col">
             <Header />
             <MessageScene
-                withOwl
                 icon={
                     <span className="w-24 h-24 rounded-full border border-[var(--gold)]/70 flex items-center justify-center text-[var(--gold-bright)] shadow-[0_0_40px_rgba(232,194,119,0.35)]">
                         <Check size={46} strokeWidth={1.4} />

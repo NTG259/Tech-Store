@@ -1,25 +1,18 @@
 import React, { useRef } from "react";
-import useParallax, { layerStyle } from "./useParallax";
-import { NightSky, Candle, Fog } from "./SceneLayers";
+import useParallax from "./useParallax";
+import SceneImage from "./SceneImage";
+import maraudersImg from "../../../assets/home/map-marauders.jpg";
 import "./magic.css";
 
-/** Banner trời đêm thấp dùng làm tiêu đề cho các trang phụ (giỏ hàng, đơn hàng, tài khoản, ...) */
+/** Banner ảnh bản đồ thấp dùng làm tiêu đề cho các trang phụ (giỏ hàng, đơn hàng, tài khoản, ...) */
 export default function PageBanner({ eyebrow, title, highlight, subtitle }) {
     const ref = useRef(null);
     useParallax(ref);
 
     return (
         <section ref={ref} className="relative h-[220px] md:h-[250px] overflow-hidden">
-            <div className="parallax-layer" style={layerStyle(0.5)}>
-                <NightSky />
-            </div>
-            <div className="parallax-layer" style={layerStyle(0.25)}>
-                <Candle style={{ top: "22%", right: "10%" }} delay={0.5} height={36} />
-                <Candle style={{ top: "40%", left: "6%" }} delay={1.7} height={30} className="hidden md:block" />
-            </div>
-            <div className="parallax-layer" style={layerStyle(0.1)}>
-                <Fog className="bottom-0 h-[45%]" opacity={0.3} />
-            </div>
+            <SceneImage src={maraudersImg} speed={0.4} position="50% 45%" brightness={0.45} priority />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c0806]/85 via-[#0c0806]/40 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#0c0806]" />
 
             <div className="relative z-10 h-full max-w-[1170px] mx-auto px-6 flex flex-col justify-center">

@@ -6,8 +6,9 @@ import Sidebar from "../../layout/client/Sidebar";
 import Pagination from "../../layout/client/Pagination";
 import { fetchAllProductsAPI } from "../../service/product/api";
 import { SearchX } from "lucide-react";
-import useParallax, { layerStyle } from "../../layout/client/magic/useParallax";
-import { NightSky, Moon, Fog, Candle } from "../../layout/client/magic/SceneLayers";
+import useParallax from "../../layout/client/magic/useParallax";
+import SceneImage from "../../layout/client/magic/SceneImage";
+import alleyImg from "../../assets/scenes/alley.jpg";
 import "../../layout/client/magic/magic.css";
 
 const ITEMS_PER_PAGE = 9;
@@ -125,19 +126,8 @@ export default function AllProductList() {
 
             {/* ---------- BANNER ---------- */}
             <section ref={bannerRef} className="relative h-[300px] md:h-[340px] overflow-hidden">
-                <div className="parallax-layer" style={layerStyle(0.6)}>
-                    <NightSky />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.45)}>
-                    <Moon className="w-20 h-20 md:w-24 md:h-24 top-[18%] right-[12%]" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.25)}>
-                    <Candle style={{ top: "26%", left: "8%" }} delay={0.3} height={40} />
-                    <Candle style={{ top: "44%", right: "28%" }} delay={1.4} height={32} className="hidden md:block" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.1)}>
-                    <Fog className="bottom-0 h-[45%]" opacity={0.35} />
-                </div>
+                <SceneImage src={alleyImg} speed={0.4} position="50% 40%" brightness={0.55} priority />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0c0806]/85 via-[#0c0806]/40 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#0c0806]" />
 
                 <div className="relative z-10 h-full max-w-[1170px] mx-auto px-6 flex flex-col justify-center">

@@ -6,7 +6,6 @@ import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
 import { fetchProductDetailAPI } from "../../service/product/api";
 import { addToCart } from "../../service/cart/api";
-import { Sparks } from "../../layout/client/magic/SceneLayers";
 import "../../layout/client/magic/magic.css";
 
 export function ProductDetail() {
@@ -76,7 +75,6 @@ export function ProductDetail() {
                     style={{ background: "radial-gradient(circle, rgba(232,194,119,0.10) 0%, transparent 65%)" }}
                     aria-hidden="true"
                 />
-                <Sparks />
 
                 <div className="relative max-w-[1170px] mx-auto px-6 pt-10 pb-24">
                     <Link

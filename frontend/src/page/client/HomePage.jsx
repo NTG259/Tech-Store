@@ -1,12 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
-    WandSparkles,
-    Shirt,
-    BookOpen,
-    Map as MapIcon,
-    Gem,
-    Feather,
     Scroll,
     Film,
     ChevronDown,
@@ -17,18 +11,23 @@ import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
 import useParallax, { layerStyle } from "../../layout/client/magic/useParallax";
 import useReveal from "../../layout/client/magic/useReveal";
-import {
-    NightSky,
-    Moon,
-    FarHills,
-    Castle,
-    Fog,
-    Candle,
-    Owl,
-    Foreground,
-    Sparks,
-} from "../../layout/client/magic/SceneLayers";
-import HouseBanner from "../../layout/client/magic/HouseBanner";
+import HouseShowcase from "../../layout/client/magic/HouseShowcase";
+import gryffindorPoster from "../../assets/home/poster-gryffindor.jpg";
+import hufflepuffPoster from "../../assets/home/poster-hufflepuff.jpg";
+import ravenclawPoster from "../../assets/home/poster-ravenclaw.jpg";
+import slytherinPoster from "../../assets/home/poster-slytherin.jpg";
+import wandsImg from "../../assets/home/cat-wands.jpg";
+import robesImg from "../../assets/home/cat-robes.jpg";
+import booksImg from "../../assets/home/cat-books.jpg";
+import accessoriesImg from "../../assets/home/cat-accessories.jpg";
+import platformHeroImg from "../../assets/home/platform-hero.jpg";
+import dragonImg from "../../assets/home/dragon.jpg";
+import mapHallowsImg from "../../assets/home/map-hallows.jpg";
+import mapMaraudersImg from "../../assets/home/map-marauders.jpg";
+import maraudersMapImg from "../../assets/home/product-marauders-map.jpg";
+import deathlyHallowsImg from "../../assets/home/product-deathly-hallows.jpg";
+import platformTicketImg from "../../assets/home/product-platform-ticket.jpg";
+import felixFelicisImg from "../../assets/home/product-felix-felicis.jpg";
 import { formatVND } from "../../utils/format";
 import "../../layout/client/magic/magic.css";
 
@@ -36,41 +35,45 @@ import "../../layout/client/magic/magic.css";
 
 const CATEGORIES = [
     {
-        icon: WandSparkles,
+        image: wandsImg,
         name: "Wands",
         description: "Yew, elder, phoenix-feather cores. Every wand chooses its owner.",
     },
     {
-        icon: Shirt,
+        image: robesImg,
         name: "Robes & house scarves",
         description: "Thick wool trimmed in house colours, warm enough for long nights up the tower.",
     },
     {
-        icon: BookOpen,
+        image: booksImg,
         name: "Books & maps",
         description: "Spellbooks, textbooks and maps of secret passages.",
     },
     {
-        icon: Gem,
+        image: accessoriesImg,
         name: "Accessories",
         description: "Pendants, pins, quills and other shiny curiosities.",
     },
 ];
 
-// Màu và chữ cái đầu của bốn nhà, cờ tự vẽ (không dùng huy hiệu chính thức)
+// Poster, màu nền (trùng nền poster) và phẩm chất của bốn nhà
 const HOUSES = [
-    { key: "gryffindor", name: "Gryffindor", initial: "G", animal: "Lion", trait: "Bravery", main: "#8e1b17", dark: "#4a0b09", accent: "#e8b54a", textColor: "#f6dfa4" },
-    { key: "slytherin", name: "Slytherin", initial: "S", animal: "Serpent", trait: "Ambition", main: "#1f5236", dark: "#0b2416", accent: "#c9ccd1", textColor: "#e3e6ea" },
-    { key: "ravenclaw", name: "Ravenclaw", initial: "R", animal: "Eagle", trait: "Wisdom", main: "#1d2f63", dark: "#0b1430", accent: "#c08a4a", textColor: "#ecd3ae" },
-    { key: "hufflepuff", name: "Hufflepuff", initial: "H", animal: "Badger", trait: "Loyalty", main: "#e2b33c", dark: "#9a7419", accent: "#2a221c", textColor: "#2a221c" },
+    { key: "gryffindor", name: "Gryffindor", poster: gryffindorPoster, bg: "#520e0f", accent: "#e8b04a", traits: ["Bravery", "Daring", "Chivalry"] },
+    { key: "hufflepuff", name: "Hufflepuff", poster: hufflepuffPoster, bg: "#000000", accent: "#e0a83a", traits: ["Dedication", "Patience", "Loyalty"] },
+    { key: "ravenclaw", name: "Ravenclaw", poster: ravenclawPoster, bg: "#0b182b", accent: "#e8963a", traits: ["Intelligence", "Wit", "Knowledge"] },
+    { key: "slytherin", name: "Slytherin", poster: slytherinPoster, bg: "#1a2c1e", accent: "#c9ccd1", traits: ["Cunning", "Ambition", "Resourcefulness"] },
 ];
 
+// Sản phẩm nổi bật: ảnh cắt từ các ảnh chụp trong docs/img
 const FEATURED = [
-    { name: "The Elder Wand", type: "Wands", price: 890000, icon: WandSparkles, tint: "#3a2a1a" },
-    { name: "Gryffindor House Scarf", type: "House scarves", price: 450000, icon: Shirt, tint: "#4a1712" },
-    { name: "Marauder's Map (replica)", type: "Books & maps", price: 390000, icon: MapIcon, tint: "#3b2e18" },
-    { name: "Quill & Inkwell Set", type: "Accessories", price: 260000, icon: Feather, tint: "#1d2430" },
+    { name: "Marauder's Map (replica)", type: "Books & maps", price: 390000, image: maraudersMapImg },
+    { name: "Deathly Hallows Pendant", type: "Accessories", price: 320000, image: deathlyHallowsImg },
+    { name: "Platform 9¾ Ticket", type: "Keepsakes", price: 120000, image: platformTicketImg },
+    { name: "Felix Felicis (Liquid Luck)", type: "Potions", price: 280000, image: felixFelicisImg },
 ];
+
+// Lớp phủ tối cho ảnh nền để chữ màu kem luôn đọc được
+const VIGNETTE = "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 30%, rgba(12,8,6,0.85) 100%)";
 
 const formatPrice = (value) => formatVND(value);
 
@@ -105,38 +108,30 @@ export default function ECommerceHomePage() {
 
             {/* ---------- HERO PARALLAX ---------- */}
             <section ref={heroRef} className="relative h-[calc(100svh-72px)] min-h-[600px] overflow-hidden">
-                <div className="parallax-layer" style={layerStyle(0.85)}>
-                    <NightSky />
+                <div className="parallax-layer" style={layerStyle(0.4)}>
+                    <img
+                        src={platformHeroImg}
+                        alt=""
+                        fetchPriority="high"
+                        className="absolute inset-0 w-full h-full object-cover object-[55%_45%]"
+                        style={{ filter: "brightness(0.5) saturate(0.9) contrast(1.05)" }}
+                    />
                 </div>
-                <div className="parallax-layer" style={layerStyle(0.75)}>
-                    <Moon className="w-28 h-28 md:w-40 md:h-40 top-[12%] right-[14%]" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.7)}>
-                    <Owl className="top-[22%] left-0" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.6)}>
-                    <FarHills />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.45)}>
-                    <Castle />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.35)}>
-                    <Fog className="bottom-[14%] h-[30%]" opacity={0.45} />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.2)}>
-                    <Candle style={{ top: "18%", left: "9%" }} delay={0} />
-                    <Candle style={{ top: "30%", left: "22%" }} delay={1.2} height={42} />
-                    <Candle style={{ top: "12%", left: "38%" }} delay={2.4} height={36} className="hidden md:block" />
-                    <Candle style={{ top: "24%", left: "63%" }} delay={0.7} height={40} className="hidden md:block" />
-                    <Candle style={{ top: "40%", left: "80%" }} delay={1.9} height={58} />
-                    <Candle style={{ top: "9%", left: "88%" }} delay={3.1} height={34} className="hidden lg:block" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.1)}>
-                    <Fog className="bottom-0 h-[22%]" slow opacity={0.35} />
-                </div>
-                <div className="parallax-layer" style={layerStyle(-0.15)}>
-                    <Foreground />
-                </div>
+                {/* Ánh đèn ấm hắt từ bức tường gạch bên phải */}
+                <div
+                    className="parallax-layer"
+                    style={{
+                        ...layerStyle(0.3),
+                        background: "radial-gradient(ellipse 45% 60% at 85% 60%, rgba(232,194,119,0.12), transparent 70%)",
+                    }}
+                />
+                <div className="absolute inset-0 pointer-events-none" style={{ background: VIGNETTE }} />
+                {/* Làm tối vùng giữa để khối chữ nổi trên các biển hiệu phía sau */}
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{ background: "radial-gradient(ellipse 42% 48% at 50% 52%, rgba(12,8,6,0.6), transparent 75%)" }}
+                />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[var(--ink)]/70 via-transparent to-[var(--ink)]" />
 
                 {/* Tiêu đề */}
                 <div
@@ -151,14 +146,14 @@ export default function ECommerceHomePage() {
                         Crooked Lane
                         <span className="block italic text-[var(--gold-bright)]">Magic Shop</span>
                     </h1>
-                    <p className="mt-7 max-w-xl text-lg md:text-xl text-[var(--cream-muted)] italic">
+                    <p className="mt-7 max-w-xl text-lg md:text-xl text-[var(--cream)]/85 italic [text-shadow:0_2px_14px_rgba(0,0,0,0.9)]">
                         Wands, robes, old books and curious objects for witches and wizards of every age.
                     </p>
                     <div className="mt-10 flex flex-wrap justify-center gap-4 pointer-events-auto">
                         <Link to="/products" className="btn-gold">
                             View all products <ArrowRight size={18} />
                         </Link>
-                        <Link to="/movies" className="btn-ghost">
+                        <Link to="/movies" className="btn-ghost bg-[var(--ink)]/70 backdrop-blur-sm">
                             <Film size={18} /> Enter the Picture House
                         </Link>
                     </div>
@@ -171,7 +166,6 @@ export default function ECommerceHomePage() {
 
             {/* ---------- LỜI CHÀO ---------- */}
             <section className="relative py-28 px-6 overflow-hidden">
-                <Sparks />
                 <div className="relative max-w-3xl mx-auto text-center" data-reveal>
                     <Scroll className="mx-auto mb-8 text-[var(--gold)]" size={36} strokeWidth={1.2} />
                     <p className="font-display text-2xl md:text-4xl leading-snug text-[var(--cream)] italic">
@@ -196,56 +190,55 @@ export default function ECommerceHomePage() {
                         Whichever house the hat picks for you, our shelves hold scarves, robes and pins in your colours.
                     </SectionHeading>
 
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-14 max-w-[1000px] mx-auto">
-                        {HOUSES.map((house, index) => (
-                            <Link
-                                key={house.key}
-                                to="/products"
-                                data-reveal
-                                style={{ transitionDelay: `${index * 140}ms` }}
-                                className="magic-focus group block"
-                                aria-label={`Shop ${house.name} items`}
-                            >
-                                <div
-                                    className={`transition-transform duration-500 group-hover:-translate-y-2 ${index % 2 === 1 ? "mt-7" : ""}`}
-                                >
-                                    <HouseBanner house={house} delay={index * 0.7} />
-                                </div>
-                            </Link>
-                        ))}
+                    <div data-reveal>
+                        <HouseShowcase houses={HOUSES} />
                     </div>
                 </div>
             </section>
 
             {/* ---------- NHÓM HÀNG ---------- */}
-            <section className="relative py-24 px-6 bg-[var(--ink-soft)]">
-                <div className="max-w-[1170px] mx-auto">
+            <section className="relative py-24 px-6 bg-[var(--ink-soft)] overflow-hidden">
+                <img
+                    src={mapHallowsImg}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover opacity-40"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[var(--ink)] via-[var(--ink-soft)]/40 to-[var(--ink)]" />
+                <div className="relative max-w-[1170px] mx-auto">
                     <SectionHeading eyebrow="The shelves" title="Treasures waiting for you">
                         Four shelves, each holding its own kind of magic.
                     </SectionHeading>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {CATEGORIES.map((cat, index) => {
-                            const Icon = cat.icon;
-                            return (
-                                <Link
-                                    key={cat.name}
-                                    to="/products"
-                                    data-reveal
-                                    style={{ transitionDelay: `${index * 120}ms` }}
-                                    className="magic-focus group relative p-8 border border-[var(--gold)]/25 bg-[var(--ink)] hover:border-[var(--gold)]/70 transition-colors"
-                                >
-                                    <span className="absolute inset-2 border border-[var(--gold)]/10 pointer-events-none" />
-                                    <Icon
-                                        size={40}
-                                        strokeWidth={1.2}
-                                        className="text-[var(--gold)] mb-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-6deg]"
-                                    />
-                                    <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mb-3">{cat.name}</h3>
-                                    <p className="text-[var(--cream-muted)] leading-relaxed">{cat.description}</p>
-                                </Link>
-                            );
-                        })}
+                        {CATEGORIES.map((cat, index) => (
+                            <Link
+                                key={cat.name}
+                                to="/products"
+                                data-reveal
+                                style={{ transitionDelay: `${index * 120}ms` }}
+                                className="magic-focus group relative block aspect-[2/3] overflow-hidden border border-[var(--gold)]/25 bg-[var(--ink)] hover:border-[var(--gold)]/70 transition-colors"
+                            >
+                                <img
+                                    src={cat.image}
+                                    alt=""
+                                    loading="lazy"
+                                    className="absolute inset-0 w-full h-full object-cover transition duration-700 brightness-[0.8] group-hover:brightness-100 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)] via-[var(--ink)]/30 to-transparent" />
+                                <span className="absolute inset-2 border border-[var(--gold)]/15 pointer-events-none" />
+                                {/* Tên luôn hiện, mô tả trượt lên khi rê chuột */}
+                                <div className="absolute inset-x-0 bottom-0 p-6">
+                                    <h3 className="font-display text-2xl font-semibold text-[var(--cream)]">{cat.name}</h3>
+                                    {/* Thu gọn chiều cao (grid 0fr → 1fr) nên tên luôn nằm sát đáy, mô tả dài ngắn đều được */}
+                                    <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] md:group-focus-visible:grid-rows-[1fr] transition-[grid-template-rows] duration-500">
+                                        <p className="overflow-hidden pt-2 text-[var(--cream-muted)] leading-relaxed transition-opacity duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100">
+                                            {cat.description}
+                                        </p>
+                                    </div>
+                                </div>
+                            </Link>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -258,39 +251,31 @@ export default function ECommerceHomePage() {
                     </SectionHeading>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                        {FEATURED.map((item, index) => {
-                            const Icon = item.icon;
-                            return (
-                                <Link
-                                    key={item.name}
-                                    to="/products"
-                                    data-reveal
-                                    style={{ transitionDelay: `${index * 120}ms` }}
-                                    className="magic-focus group block"
-                                >
-                                    <div
-                                        className="relative aspect-[4/5] overflow-hidden border border-[var(--gold)]/30 flex items-center justify-center"
-                                        style={{ background: `radial-gradient(circle at 50% 40%, ${item.tint} 0%, #0c0806 75%)` }}
-                                    >
-                                        <span className="absolute inset-3 border border-[var(--gold)]/20" />
-                                        <div
-                                            className="absolute w-40 h-40 rounded-full opacity-60 transition-opacity duration-500 group-hover:opacity-100"
-                                            style={{ background: "radial-gradient(circle, rgba(232,194,119,0.25), transparent 70%)" }}
-                                        />
-                                        <Icon
-                                            size={84}
-                                            strokeWidth={0.9}
-                                            className="relative text-[var(--gold-bright)] transition-transform duration-700 group-hover:scale-110"
-                                        />
-                                    </div>
-                                    <p className="mt-5 text-xs tracking-[0.25em] uppercase text-[var(--gold)]">{item.type}</p>
-                                    <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mt-1 group-hover:text-[var(--gold-bright)] transition-colors">
-                                        {item.name}
-                                    </h3>
-                                    <p className="mt-1 text-lg text-[var(--cream-muted)]">{formatPrice(item.price)}</p>
-                                </Link>
-                            );
-                        })}
+                        {FEATURED.map((item, index) => (
+                            <Link
+                                key={item.name}
+                                to="/products"
+                                data-reveal
+                                style={{ transitionDelay: `${index * 120}ms` }}
+                                className="magic-focus group block"
+                            >
+                                <div className="relative aspect-[4/5] overflow-hidden border border-[var(--gold)]/30 bg-[var(--ink-soft)]">
+                                    <img
+                                        src={item.image}
+                                        alt={item.name}
+                                        loading="lazy"
+                                        className="absolute inset-0 w-full h-full object-cover transition duration-700 brightness-[0.85] group-hover:brightness-100 group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/70 via-transparent to-transparent" />
+                                    <span className="absolute inset-3 border border-[var(--gold)]/25 pointer-events-none" />
+                                </div>
+                                <p className="mt-5 text-xs tracking-[0.25em] uppercase text-[var(--gold)]">{item.type}</p>
+                                <h3 className="font-display text-2xl font-semibold text-[var(--cream)] mt-1 group-hover:text-[var(--gold-bright)] transition-colors">
+                                    {item.name}
+                                </h3>
+                                <p className="mt-1 text-lg text-[var(--cream-muted)]">{formatPrice(item.price)}</p>
+                            </Link>
+                        ))}
                     </div>
 
                     <div className="mt-16 flex justify-center" data-reveal>
@@ -303,29 +288,22 @@ export default function ECommerceHomePage() {
 
             {/* ---------- RẠP CHIẾU BÓNG ---------- */}
             <section ref={cinemaRef} className="relative h-[85vh] min-h-[520px] overflow-hidden">
-                <div className="parallax-layer" style={{ ...layerStyle(0.35), top: "-30%", bottom: "-30%" }}>
-                    <NightSky />
+                <div className="parallax-layer" style={{ ...layerStyle(0.25), top: "-25%", bottom: "-25%" }}>
+                    <img
+                        src={dragonImg}
+                        alt=""
+                        loading="lazy"
+                        className="absolute inset-0 w-full h-full object-cover object-[60%_45%]"
+                        style={{ filter: "brightness(0.9) saturate(0.85) contrast(1.05)" }}
+                    />
                 </div>
-                <div className="parallax-layer" style={layerStyle(0.25)}>
-                    <Moon className="w-24 h-24 md:w-32 md:h-32 top-[30%] left-[12%]" />
-                </div>
-                {/* Chùm sáng máy chiếu */}
-                <div
-                    className="parallax-layer"
-                    style={{
-                        ...layerStyle(0.12),
-                        background:
-                            "conic-gradient(from 160deg at 85% 0%, transparent 0deg, rgba(232,194,119,0.16) 14deg, rgba(232,194,119,0.05) 30deg, transparent 42deg)",
-                    }}
-                />
-                <div className="parallax-layer" style={layerStyle(0.05)}>
-                    <Fog className="bottom-0 h-[35%]" opacity={0.4} />
-                </div>
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[var(--ink)]/90 via-[var(--ink)]/45 to-transparent" />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[var(--ink)] via-transparent via-25% to-[var(--ink-soft)]" />
 
-                <div className="relative z-10 h-full flex items-center justify-center px-6">
-                    <div className="text-center max-w-2xl" data-reveal>
-                        <Film className="mx-auto mb-6 text-[var(--gold)]" size={40} strokeWidth={1.2} />
-                        <p className="ornament justify-center text-xs tracking-[0.35em] uppercase mb-5">Down in the cellar</p>
+                <div className="relative z-10 h-full max-w-[1170px] mx-auto flex items-center px-6">
+                    <div className="text-center md:text-left max-w-xl mx-auto md:mx-0" data-reveal>
+                        <Film className="mx-auto md:mx-0 mb-6 text-[var(--gold)]" size={40} strokeWidth={1.2} />
+                        <p className="ornament justify-center md:justify-start text-xs tracking-[0.35em] uppercase mb-5">Down in the cellar</p>
                         <h2 className="font-display text-5xl md:text-6xl font-semibold text-[var(--cream)] candle-glow">
                             The Picture House
                         </h2>
@@ -341,7 +319,13 @@ export default function ECommerceHomePage() {
 
             {/* ---------- KẾT ---------- */}
             <section className="relative py-28 px-6 bg-[var(--ink-soft)] overflow-hidden">
-                <Sparks />
+                <img
+                    src={mapMaraudersImg}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover opacity-45"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-[var(--ink-soft)] via-[var(--ink)]/35 to-[var(--ink)]" />
                 <div className="relative max-w-2xl mx-auto text-center" data-reveal>
                     <h2 className="font-display text-4xl md:text-5xl font-semibold text-[var(--cream)] candle-glow">
                         A whole storeroom of magic awaits

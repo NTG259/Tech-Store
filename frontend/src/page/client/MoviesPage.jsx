@@ -20,7 +20,8 @@ import Header from "../../layout/client/Header";
 import Footer from "../../layout/client/Footer";
 import useParallax, { layerStyle } from "../../layout/client/magic/useParallax";
 import useReveal from "../../layout/client/magic/useReveal";
-import { NightSky, Moon, Fog, Candle } from "../../layout/client/magic/SceneLayers";
+import SceneImage from "../../layout/client/magic/SceneImage";
+import trainImg from "../../assets/scenes/train.jpg";
 import "../../layout/client/magic/magic.css";
 import movies from "../../data/movies";
 
@@ -162,28 +163,9 @@ export default function MoviesPage() {
 
             {/* ---------- HERO ---------- */}
             <section ref={heroRef} className="relative h-[62vh] min-h-[460px] overflow-hidden">
-                <div className="parallax-layer" style={layerStyle(0.8)}>
-                    <NightSky />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.65)}>
-                    <Moon className="w-24 h-24 md:w-32 md:h-32 top-[14%] left-[10%]" />
-                </div>
-                <div
-                    className="parallax-layer"
-                    style={{
-                        ...layerStyle(0.45),
-                        background:
-                            "conic-gradient(from 190deg at 50% -10%, transparent 0deg, rgba(232,194,119,0.14) 12deg, rgba(232,194,119,0.04) 26deg, transparent 38deg)",
-                    }}
-                />
-                <div className="parallax-layer" style={layerStyle(0.25)}>
-                    <Candle style={{ top: "22%", right: "14%" }} delay={0.4} />
-                    <Candle style={{ top: "38%", right: "26%" }} delay={1.6} height={40} className="hidden md:block" />
-                    <Candle style={{ top: "30%", left: "24%" }} delay={2.2} height={36} className="hidden md:block" />
-                </div>
-                <div className="parallax-layer" style={layerStyle(0.1)}>
-                    <Fog className="bottom-0 h-[40%]" opacity={0.4} />
-                </div>
+                <SceneImage src={trainImg} speed={0.4} position="50% 45%" brightness={0.5} priority />
+                <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 50% 55% at 50% 50%, rgba(12,8,6,0.6), transparent 80%)" }} />
+                <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0c0806]/80 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-[#0c0806]" />
 
                 <div

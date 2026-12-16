@@ -41,12 +41,12 @@ const UserFormEdit = (props) => {
         if (selectedUserData && isOpenEditUserForm) {
             form.setFieldsValue({
                 id: selectedUserData.id,
-                fullName: selectedUserData.fullName,
+                full_name: selectedUserData.full_name,
                 email: selectedUserData.email,
                 role: selectedUserData.role,
                 phone: selectedUserData.phone,
                 address: selectedUserData.address,
-                isEnabled: selectedUserData.isEnabled, // 2. MAP DỮ LIỆU isEnabled VÀO FORM
+                is_enabled: selectedUserData.is_enabled, // 2. MAP DỮ LIỆU isEnabled VÀO FORM
             });
             if (selectedUserData.avatar) {
                 setFileList([
@@ -98,11 +98,11 @@ const UserFormEdit = (props) => {
 
     const onFinish = async (values) => {
         const payloadToBackend = {
-            fullName: values.fullName,
+            full_name: values.full_name,
             role: values.role,
-            phoneNumber: values.phone,
+            phone_number: values.phone,
             address: values.address,
-            isEnabled: values.isEnabled, // 3. THÊM isEnabled VÀO PAYLOAD GỬI LÊN BACKEND
+            is_enabled: values.is_enabled, // 3. THÊM isEnabled VÀO PAYLOAD GỬI LÊN BACKEND
             avatar: previewImage || imageUrl
         };
 
@@ -145,7 +145,7 @@ const UserFormEdit = (props) => {
                             <Input />
                         </Form.Item>
 
-                        <Form.Item label="Full Name" name="fullName" rules={[{ required: true }]}>
+                        <Form.Item label="Full Name" name="full_name" rules={[{ required: true }]}>
                             <Input />
                         </Form.Item>
 
@@ -186,7 +186,7 @@ const UserFormEdit = (props) => {
                         {/* 4. THÊM TRƯỜNG TRẠNG THÁI HOẠT ĐỘNG (isEnabled) */}
                         <Form.Item 
                             label="Trạng thái tài khoản" 
-                            name="isEnabled" 
+                            name="is_enabled" 
                             valuePropName="checked" // Bắt buộc phải có thuộc tính này đối với Switch/Checkbox
                         >
                             <Switch checkedChildren="Hoạt động" unCheckedChildren="Đã khóa" />

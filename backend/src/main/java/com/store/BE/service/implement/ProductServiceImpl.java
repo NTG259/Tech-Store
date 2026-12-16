@@ -30,7 +30,7 @@ public class ProductServiceImpl implements ProductService {
     // Tạo sản phẩm mới
     public ApiResponse<Product> createProduct(ProductRequestDTO dto) {
         Product product = ProductConvert.convertToProduct(dto);
-        if (this.productRepository.existByName(product.getName())) {
+        if (this.productRepository.existsByName(product.getName())) {
             throw new BusinessException(ErrorCode.NAME_ALREADY_EXIST);
         }
 

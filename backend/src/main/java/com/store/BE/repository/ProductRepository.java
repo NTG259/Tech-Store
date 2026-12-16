@@ -15,10 +15,7 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpecificationExecutor<Product> {
 
-    @Query(value = """
-        SELECT EXISTS(SELECT 1 FROM products WHERE name = :name)
-        """, nativeQuery = true)
-    Boolean existByName(@Param("name") String name);
+    boolean existsByName(String name);
 
     @Modifying
     @Query(value = """

@@ -12,15 +12,19 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.HashMap;
 import java.util.Map;
 
+@Slf4j
 @RestControllerAdvice
 public class GlobalException {
 
     // Xử lý lỗi hệ thống chưa xác định
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiResponse<Object>> handleSystemException(Exception ex) {
+        log.error("Unhandled exception", ex);
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ApiResponse<>(
@@ -74,7 +78,7 @@ public class GlobalException {
         ex.getBindingResult()
                 .getFieldErrors()
                 .forEach(error ->
-                        fieldErrors.put(error.getField(), error.getDefaultMessage())
+                        fieldErrors.put(toSnakeCase(error.getField()), error.getDefaultMessage())
                 );
         ErrorCode errorCode = ErrorCode.VALIDATION_ERROR;
 
@@ -122,4 +126,9 @@ public class GlobalException {
                         ErrorCode.BAD_CREDENTIALS.getStatus().value()));
     }
 
+
+    // API dùng snake_case: đổi tên field Java (camelCase) sang snake_case cho lỗi validation
+    private static String toSnakeCase(String field) {
+        return field.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase();
+    }
 }

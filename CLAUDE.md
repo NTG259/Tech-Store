@@ -10,7 +10,7 @@ TechStore is an e-commerce app made of two independent projects plus Docker setu
 
 Code comments, UI strings and API error messages are in Vietnamese.
 
-**Coding conventions live in `docs/`**: `api-conventions.md`, `backend-conventions.md`, `frontend-conventions.md` and `new-feature-checklist.md`. Read the relevant file before writing code and follow it. Auth/token JSON fields use snake_case (`access_token`). Other API fields are currently camelCase.
+**Coding conventions live in `docs/`**: `api-conventions.md`, `backend-conventions.md`, `frontend-conventions.md` and `new-feature-checklist.md`. Read the relevant file before writing code and follow it. The whole API is snake_case: Jackson has `SNAKE_CASE` enabled globally. Java fields stay camelCase, but `@RequestParam` names must be written in snake_case explicitly. Frontend keys for API data are snake_case, while JS variables and props stay camelCase.
 
 ## Commands
 

@@ -82,7 +82,7 @@ export default function CheckOut() {
     const [payMethod, setPayMethod] = useState("cod");
     
     const [form, setForm] = useState({
-        fullName: "",
+        full_name: "",
         specificAddress: "", // Đổi tên để tránh nhầm với địa chỉ tổng
         phone: "",
         notes: "",
@@ -167,7 +167,7 @@ export default function CheckOut() {
         const fetchCart = async () => {
             try {
                 const res = await getCart();
-                const items = res?.data?.cartItems ?? [];
+                const items = res?.data?.cart_items ?? [];
                 setCartItems(items);
 
                 const total = items.reduce((sum, it) => {
@@ -207,7 +207,7 @@ export default function CheckOut() {
 
     // --- Hàm xử lý khi nhấn Place Order ---
     const handlePlaceOrder = async () => {
-        if (!form.fullName || !form.phone || !selectedCity.name || !selectedWard.name || !form.specificAddress) {
+        if (!form.full_name || !form.phone || !selectedCity.name || !selectedWard.name || !form.specificAddress) {
             message.error("Vui lòng nhập đầy đủ thông tin giao hàng (Họ tên, Thành phố, Xã, Địa chỉ cụ thể, SĐT)");
             return;
         }
@@ -221,13 +221,13 @@ export default function CheckOut() {
         const fullShippingAddress = `${selectedCity.name} - ${selectedWard.name} - ${form.specificAddress}`;
 
         const payload = {
-            shippingAddress: fullShippingAddress,
-            receiverName: form.fullName,
+            shipping_address: fullShippingAddress,
+            receiver_name: form.full_name,
             phone: form.phone,
             note: form.notes,
-            paymentMethod: payMethod === "cod" ? "COD" : payMethod.toUpperCase(),
+            payment_method: payMethod === "cod" ? "COD" : payMethod.toUpperCase(),
             items: cartItems.map((item) => ({
-                productId: item?.product?.id ?? item?.productId,
+                product_id: item?.product?.id ?? item?.product_id,
                 quantity: item?.quantity ?? item?.qty ?? 1,
             })),
         };
@@ -267,10 +267,10 @@ export default function CheckOut() {
                         <BillingField
                             label="Họ và tên người nhận"
                             required
-                            name="fullName"
-                            value={form.fullName}
+                            name="full_name"
+                            value={form.full_name}
                             onChange={(e) =>
-                                setForm((prev) => ({ ...prev, fullName: e.target.value }))
+                                setForm((prev) => ({ ...prev, full_name: e.target.value }))
                             }
                         />
 
@@ -341,7 +341,7 @@ export default function CheckOut() {
                                 return (
                                     <OrderItem
                                         key={item.id}
-                                        image={product?.productImg || product?.image || imgMonitor}
+                                        image={product?.product_img || product?.image || imgMonitor}
                                         name={name}
                                         price={formatCurrency(priceValue)}
                                     />

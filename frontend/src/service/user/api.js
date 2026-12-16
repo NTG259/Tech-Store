@@ -8,7 +8,7 @@ const fetchAllUsersAPI = (page, size, searchText = "") => {
         params: {
             page: page,
             size: size,
-            fullName: searchText 
+            full_name: searchText 
         }
     });
 }

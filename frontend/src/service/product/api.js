@@ -10,8 +10,8 @@ const fetchAllProductsByAdminAPI = (page, size, searchText, categoryId, status) 
             page: page,
             size: size,
             name: searchText || undefined,
-            categoryId: categoryId || undefined,
-            productStatus: status || undefined,
+            category_id: categoryId || undefined,
+            product_status: status || undefined,
         }
     });
 }
@@ -23,10 +23,10 @@ const fetchAllProductsAPI = (page, size, status, categoryId, name, minPrice, max
             page: page,
             size: size,
             status: status || undefined,
-            categoryId: categoryId || undefined,
+            category_id: categoryId || undefined,
             name: name || undefined,
-            minPrice: minPrice || undefined,
-            maxPrice: maxPrice || undefined
+            min_price: minPrice || undefined,
+            max_price: maxPrice || undefined
         }
     });
 }
@@ -67,7 +67,7 @@ const updateProductIsHotAPI = (id, isHot) => {
         `/api/admin/products/${id}/hot`,
         null,
         {
-            params: { isHot: isHot }
+            params: { is_hot: isHot }
         }
     );
 }

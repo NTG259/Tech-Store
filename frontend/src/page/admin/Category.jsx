@@ -47,10 +47,10 @@ const Category = () => {
                     }));
 
                 setData(formattedData);
-                if (metaData && metaData.totalItems !== undefined) {
+                if (metaData && metaData.total_items !== undefined) {
                     // Nếu "Chưa xác định" luôn tồn tại trong DB, bạn có thể cân nhắc 
-                    // setTotal(metaData.totalItems - 1) để con số tổng hiển thị chính xác hơn
-                    setTotal(metaData.totalItems);
+                    // setTotal(metaData.total_items - 1) để con số tổng hiển thị chính xác hơn
+                    setTotal(metaData.total_items);
                 }
             }
         } catch (error) {

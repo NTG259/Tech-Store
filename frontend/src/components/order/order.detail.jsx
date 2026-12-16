@@ -17,9 +17,9 @@ const OrderDetailModal = (props) => {
     useEffect(() => {
         if (isOpenOrderDetail && orderData) {
             form.setFieldsValue({
-                fullName: orderData.receiverName || '',
-                address: orderData.shippingAddress || '',
-                phone: orderData.receiverPhone || '',
+                full_name: orderData.receiver_name || '',
+                address: orderData.shipping_address || '',
+                phone: orderData.receiver_phone || '',
                 note: orderData.note || '',
                 status: orderData.status ? orderData.status.toUpperCase() : 'PENDING',
             });
@@ -65,7 +65,7 @@ const OrderDetailModal = (props) => {
 
     const items = orderData?.items || [];
 
-    const subtotal = orderData?.totalAmount ? Number(orderData.totalAmount) : 0;
+    const subtotal = orderData?.total_amount ? Number(orderData.total_amount) : 0;
     const shippingFee = 0; 
     const total = subtotal + shippingFee;
 
@@ -97,7 +97,7 @@ const OrderDetailModal = (props) => {
                 <Row gutter={40}>
                     {/* CỘT TRÁI */}
                     <Col xs={24} md={12}>
-                        <Form.Item label="Người nhận" name="fullName" style={{ marginBottom: '16px' }}>
+                        <Form.Item label="Người nhận" name="full_name" style={{ marginBottom: '16px' }}>
                             <Input readOnly style={{ backgroundColor: '#f5f5f5', border: 'none', color: '#262626' }} />
                         </Form.Item>
 
@@ -129,8 +129,8 @@ const OrderDetailModal = (props) => {
                             {items.length > 0 ? (
                                 items.map(item => {
                                     // Xử lý lấy data an toàn
-                                    const productName = item.productName || item.name || 'Product';
-                                    const productImage = item.productImg || item.image || "https://placehold.co/200x200/f5f5f5/333333/png?text=No+Image";
+                                    const productName = item.product_name || item.name || 'Product';
+                                    const productImage = item.product_img || item.image || "https://placehold.co/200x200/f5f5f5/333333/png?text=No+Image";
                                     const price = item.price ? Number(item.price) : 0;
                                     const qty = item.quantity || item.qty || 1; // Fallback về 1 nếu không có
                                     const lineTotal = price * qty;

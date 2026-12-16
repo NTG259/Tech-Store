@@ -13,7 +13,7 @@ const DetailUserModal = (props) => {
     useEffect(() => {
         if (isOpenDetailUserModal && selectedUserData) {
             form.setFieldsValue({
-                fullName: selectedUserData?.fullName || '',
+                full_name: selectedUserData?.full_name || '',
                 email: selectedUserData?.email || '',
                 phone: selectedUserData?.phone || '',
                 role: selectedUserData?.role || '',
@@ -52,7 +52,7 @@ const DetailUserModal = (props) => {
                         <div style={{ paddingRight: '10px' }}>
                             <Title level={5} style={{ margin: '0 0 15px 0', fontSize: '16px' }}>Personal Information</Title>
 
-                            <Form.Item label="Full Name" name="fullName" style={{ marginBottom: '12px' }}>
+                            <Form.Item label="Full Name" name="full_name" style={{ marginBottom: '12px' }}>
                                 <Input readOnly style={{ backgroundColor: '#fafafa', cursor: 'default' }} />
                             </Form.Item>
 

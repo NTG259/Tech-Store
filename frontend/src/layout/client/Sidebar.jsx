@@ -171,7 +171,7 @@ export default function Sidebar({
                             value={minPrice || ""}
                             onChange={(e) => {
                                 const val = e.target.value.replace(/\D/g, '');
-                                onPriceChange("minPrice", val);
+                                onPriceChange("min_price", val);
                                 // Xóa hết giá cũng có thể gọi Reload ở đây (Tuỳ chọn)
                             }}
                             onKeyDown={(e) => {
@@ -189,7 +189,7 @@ export default function Sidebar({
                             value={maxPrice || ""}
                             onChange={(e) => {
                                 const val = e.target.value.replace(/\D/g, '');
-                                onPriceChange("maxPrice", val);
+                                onPriceChange("max_price", val);
                             }}
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter') {

@@ -45,7 +45,7 @@ Login user and receive access token + refresh token.
     "user": {
       "id": 1,
       "email": "user@example.com",
-      "fullName": "John Doe",
+      "full_name": "John Doe",
       "role": "CLIENT"
     },
     "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
@@ -67,7 +67,7 @@ Register new user account.
 {
   "email": "user@example.com",
   "password": "password123",
-  "fullName": "John Doe"
+  "full_name": "John Doe"
 }
 ```
 
@@ -85,27 +85,27 @@ Get all published products with pagination and filters.
 
 - `page` (required): Page number (1-based)
 - `size` (required): Items per page
-- `categoryId` (optional): Filter by category
+- `category_id` (optional): Filter by category
 - `name` (optional): Search by product name
-- `minPrice` (optional): Minimum price filter
-- `maxPrice` (optional): Maximum price filter
+- `min_price` (optional): Minimum price filter
+- `max_price` (optional): Maximum price filter
 
 **Response (200):**
 
 ```json
 {
-  "currentPage": 1,
-  "totalPages": 5,
-  "totalItems": 45,
+  "current_page": 1,
+  "total_pages": 5,
+  "total_items": 45,
   "data": [
     {
       "id": 1,
       "name": "Product Name",
       "price": 99.99,
       "description": "...",
-      "categoryId": 1,
+      "category_id": 1,
       "status": "PUBLISHED",
-      "createdAt": "2024-01-01T00:00:00Z"
+      "created_at": "2024-01-01T00:00:00Z"
     }
   ]
 }
@@ -176,8 +176,8 @@ Update current user's profile information.
 ```json
 {
   "email": "newemail@example.com",
-  "fullName": "Updated Name",
-  "phoneNumber": "0123456789"
+  "full_name": "Updated Name",
+  "phone_number": "0123456789"
 }
 ```
 
@@ -211,20 +211,20 @@ Get current user's shopping cart.
 {
   "code": 200,
   "data": {
-    "cartId": 1,
-    "userId": 1,
-    "cartItems": [
+    "cart_id": 1,
+    "user_id": 1,
+    "cart_items": [
       {
-        "itemId": 1,
-        "productId": 1,
-        "productName": "Product",
+        "item_id": 1,
+        "product_id": 1,
+        "product_name": "Product",
         "quantity": 2,
-        "unitPrice": 99.99,
-        "totalPrice": 199.98
+        "unit_price": 99.99,
+        "total_price": 199.98
       }
     ],
-    "totalPrice": 199.98,
-    "totalQuantity": 2
+    "total_price": 199.98,
+    "total_quantity": 2
   }
 }
 ```
@@ -241,7 +241,7 @@ Add product to cart.
 
 ```json
 {
-  "productId": 1,
+  "product_id": 1,
   "quantity": 2
 }
 ```
@@ -260,7 +260,7 @@ Update cart item quantity.
 
 ```json
 {
-  "productId": 1,
+  "product_id": 1,
   "quantity": 5
 }
 ```
@@ -294,7 +294,7 @@ Checkout and create order from cart.
 ```json
 {
   "address": "123 Main St",
-  "phoneNumber": "0123456789",
+  "phone_number": "0123456789",
   "note": "Optional delivery note"
 }
 ```
@@ -305,11 +305,11 @@ Checkout and create order from cart.
 {
   "code": 201,
   "data": {
-    "orderId": 1,
-    "userId": 1,
-    "totalPrice": 199.98,
+    "order_id": 1,
+    "user_id": 1,
+    "total_price": 199.98,
     "status": "PENDING",
-    "createdAt": "2024-01-01T00:00:00Z"
+    "created_at": "2024-01-01T00:00:00Z"
   }
 }
 ```
@@ -334,19 +334,19 @@ Get current user's orders with pagination.
 
 ```json
 {
-  "currentPage": 1,
-  "totalPages": 2,
-  "totalItems": 5,
+  "current_page": 1,
+  "total_pages": 2,
+  "total_items": 5,
   "data": [
     {
-      "orderId": 1,
-      "userId": 1,
-      "totalPrice": 199.98,
+      "order_id": 1,
+      "user_id": 1,
+      "total_price": 199.98,
       "status": "PENDING",
       "address": "123 Main St",
-      "phoneNumber": "0123456789",
-      "orderItems": [...],
-      "createdAt": "2024-01-01T00:00:00Z"
+      "phone_number": "0123456789",
+      "order_items": [...],
+      "created_at": "2024-01-01T00:00:00Z"
     }
   ]
 }
@@ -387,8 +387,8 @@ Get all products with pagination and filters.
 - `page` (required): Page number (1-based)
 - `size` (required): Items per page
 - `name` (optional): Search by product name
-- `productStatus` (optional): Filter by status (DRAFT, PUBLISHED, ARCHIVED)
-- `categoryId` (optional): Filter by category
+- `product_status` (optional): Filter by status (DRAFT, PUBLISHED, ARCHIVED)
+- `category_id` (optional): Filter by category
 
 **Response (200):** Paginated products list
 
@@ -414,7 +414,7 @@ Create new product.
   "description": "Product description",
   "price": 99.99,
   "quantity": 100,
-  "categoryId": 1,
+  "category_id": 1,
   "status": "DRAFT"
 }
 ```
@@ -519,7 +519,7 @@ Create new user (admin can set role).
 {
   "email": "user@example.com",
   "password": "password123",
-  "fullName": "User Name",
+  "full_name": "User Name",
   "role": "CLIENT"
 }
 ```
@@ -536,7 +536,7 @@ Get users with pagination.
 
 - `page` (required): Page number (1-based)
 - `size` (required): Items per page
-- `fullName` (required): Search by name
+- `full_name` (required): Search by name
 
 **Response (200):** Paginated users
 
@@ -551,7 +551,7 @@ Update user information (admin can update role).
 ```json
 {
   "email": "user@example.com",
-  "fullName": "Updated Name",
+  "full_name": "Updated Name",
   "role": "CLIENT"
 }
 ```
@@ -621,10 +621,10 @@ Get dashboard statistics.
 {
   "code": 200,
   "data": {
-    "userCount": 150,
-    "productCount": 250,
-    "orderSuccessCount": 1200,
-    "totalRevenue": 50000.00
+    "user_count": 150,
+    "product_count": 250,
+    "order_success_count": 1200,
+    "total_revenue": 50000.00
   }
 }
 ```

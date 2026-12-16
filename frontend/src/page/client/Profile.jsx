@@ -53,8 +53,8 @@ function UploadIcon() {
 const Profile = () => {
     const navigate = useNavigate();
     const [form, setForm] = useState({
-        fullName: "",
-        phoneNumber: "",
+        full_name: "",
+        phone_number: "",
         email: "",
         address: "",
         avatar: "https://via.placeholder.com/298x166" // Ảnh mặc định
@@ -80,8 +80,8 @@ const Profile = () => {
 
                 setForm((prev) => ({
                     ...prev,
-                    fullName: user.fullName || "",
-                    phoneNumber: user.phoneNumber || "",
+                    full_name: user.full_name || "",
+                    phone_number: user.phone_number || "",
                     email: user.email || "",
                     address: user.address || "",
                     avatar: user.avatar || prev.avatar,
@@ -130,17 +130,17 @@ const Profile = () => {
 
     const handleSaveChanges = async () => {
         // 2. Thêm logic Validate kiểm tra không null / khoảng trắng
-        if (!form.fullName || !form.fullName.trim()) {
+        if (!form.full_name || !form.full_name.trim()) {
             return message.error("Vui lòng nhập họ và tên!");
         }
-        if (!form.phoneNumber || !form.phoneNumber.trim()) {
+        if (!form.phone_number || !form.phone_number.trim()) {
             return message.error("Vui lòng nhập số điện thoại!");
         }
 
         try {
             const payload = {
-                fullName: form.fullName,
-                phoneNumber: form.phoneNumber,
+                full_name: form.full_name,
+                phone_number: form.phone_number,
                 address: form.address,
                 avatar: form.avatar,
             };
@@ -150,8 +150,8 @@ const Profile = () => {
             if (updated) {
                 setForm((prev) => ({
                     ...prev,
-                    fullName: updated.fullName || prev.fullName,
-                    phoneNumber: updated.phoneNumber || prev.phoneNumber,
+                    full_name: updated.full_name || prev.full_name,
+                    phone_number: updated.phone_number || prev.phone_number,
                     address: updated.address || prev.address,
                     avatar: updated.avatar || prev.avatar,
                 }));
@@ -184,14 +184,14 @@ const Profile = () => {
                         {/* 3. Truyền prop required và sửa lỗi cú pháp */}
                         <FormField
                             label="Họ và tên"
-                            value={form.fullName}
-                            onChange={setField("fullName")}
+                            value={form.full_name}
+                            onChange={setField("full_name")}
                             required
                         />
                         <FormField
                             label="Số điện thoại"
-                            value={form.phoneNumber}
-                            onChange={setField("phoneNumber")}
+                            value={form.phone_number}
+                            onChange={setField("phone_number")}
                             required
                         />
                     </div>

@@ -27,8 +27,8 @@ public class AdminProductController {
             @RequestParam("page") Integer page,
             @RequestParam("size") Integer size,
             @RequestParam(value = "name", required = false) String name,
-            @RequestParam(value = "productStatus", required = false) String productStatus,
-            @RequestParam(value = "categoryId", required = false) Long categoryId) {
+            @RequestParam(value = "product_status", required = false) String productStatus,
+            @RequestParam(value = "category_id", required = false) Long categoryId) {
         Pageable pageable = PageRequest.of(page - 1, size);
         ProductSearchRequest request = new ProductSearchRequest();
         request.setName(name);
@@ -71,7 +71,7 @@ public class AdminProductController {
     @PatchMapping("/{id}/hot")
     public ResponseEntity<ApiResponse<Product>> updateHotProduct(
             @PathVariable Long id,
-            @RequestParam("isHot") Boolean isHot) {
+            @RequestParam("is_hot") Boolean isHot) {
         ApiResponse<Product> response = this.productService.updateHotProduct(id, isHot);
         return ResponseEntity
                 .status(HttpStatus.OK)

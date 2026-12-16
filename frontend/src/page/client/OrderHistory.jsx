@@ -63,10 +63,10 @@ const OrderHistory = () => {
 
       if (response && response.meta && response.data) {
         apiData = response.data;
-        apiTotalPages = response.meta.totalPages;
+        apiTotalPages = response.meta.total_pages;
       } else if (response && response.data && response.data.data) {
         apiData = response.data.data;
-        apiTotalPages = response.data.meta.totalPages;
+        apiTotalPages = response.data.meta.total_pages;
       }
 
       if (Array.isArray(apiData)) {
@@ -76,16 +76,16 @@ const OrderHistory = () => {
           return {
             id: order.id,
             orderNumber: order.id,
-            datePlaced: order.createdAt
-              ? new Date(order.createdAt).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })
+            datePlaced: order.created_at
+              ? new Date(order.created_at).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" })
               : "N/A",
-            total: order.totalAmount
-              ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.totalAmount)
+            total: order.total_amount
+              ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.total_amount)
               : "0 ₫",
             status: order.status,
             products: Array.isArray(order.items) ? order.items.map(item => ({
-              image: item.productImg || "https://placehold.co/160",
-              name: item.productName || "Sản phẩm không xác định",
+              image: item.product_img || "https://placehold.co/160",
+              name: item.product_name || "Sản phẩm không xác định",
               price: item.price ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(item.price) : "0 ₫",
               description: item.description || "Chưa có mô tả.",
             })) : []

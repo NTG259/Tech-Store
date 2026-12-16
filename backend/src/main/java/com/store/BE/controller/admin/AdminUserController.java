@@ -56,11 +56,11 @@ public class AdminUserController {
 //    }
 
     //Phân trang danh sách người dùng
-    @GetMapping(params = {"page", "size", "fullName"})
+    @GetMapping(params = {"page", "size", "full_name"})
     public ResponseEntity<PaginationResponse<UserResponseDTO>> getAllUsersPagination(
             @RequestParam("page") Integer page,
             @RequestParam("size") Integer size,
-            @RequestParam("fullName") String fullName
+            @RequestParam("full_name") String fullName
     ) {
         UserSearchRequest request = new UserSearchRequest();
         request.setFullName(fullName);

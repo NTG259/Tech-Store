@@ -67,22 +67,22 @@ const ProductEdit = (props) => {
                 brand: selectedProductData.brand,
                 category: categoryId, // Truyền đúng ID vào đây
                 price: selectedProductData.price,
-                stockQuantity: selectedProductData.stockQuantity,
+                stock_quantity: selectedProductData.stock_quantity,
                 description: selectedProductData.description,
-                productStatus: selectedProductData.productStatus,
+                product_status: selectedProductData.product_status,
             });
 
             // Xử lý hiển thị ảnh cũ nếu sản phẩm đã có ảnh
-            if (selectedProductData.productImg) {
+            if (selectedProductData.product_img) {
                 setFileList([
                     {
                         uid: '-1',
                         name: 'product.png',
                         status: 'done',
-                        url: selectedProductData.productImg,
+                        url: selectedProductData.product_img,
                     }
                 ]);
-                setImageUrl(selectedProductData.productImg);
+                setImageUrl(selectedProductData.product_img);
             } else {
                 setFileList([]);
                 setImageUrl("");
@@ -128,12 +128,12 @@ const ProductEdit = (props) => {
         const payloadToBackend = {
             name: values.name,
             brand: values.brand,
-            categoryId: values.category, // Cần đảm bảo backend của bạn map trường categoryId này
+            category_id: values.category, // Cần đảm bảo backend của bạn map trường categoryId này
             price: values.price,
-            stockQuantity: values.stockQuantity,
+            stock_quantity: values.stock_quantity,
             description: values.description,
-            productStatus: values.productStatus,
-            productImg: imageUrl || previewImage
+            product_status: values.product_status,
+            product_img: imageUrl || previewImage
         };
 
         const productId = selectedProductData?.id || values.id;
@@ -214,7 +214,7 @@ const ProductEdit = (props) => {
                             </Col>
 
                             <Col span={8}>
-                                <Form.Item label="Trạng thái kinh doanh" name="productStatus" rules={[{ required: true, message: 'Vui lòng chọn trạng thái' }]}>
+                                <Form.Item label="Trạng thái kinh doanh" name="product_status" rules={[{ required: true, message: 'Vui lòng chọn trạng thái' }]}>
                                     <Select>
                                         <Option value="PUBLISHED">Đang kinh doanh</Option>
                                         <Option value="DISCONTINUED">Ngừng kinh doanh</Option>
@@ -235,7 +235,7 @@ const ProductEdit = (props) => {
                                 </Form.Item>
                             </Col>
                             <Col span={12}>
-                                <Form.Item label="Số lượng tồn kho" name="stockQuantity" rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}>
+                                <Form.Item label="Số lượng tồn kho" name="stock_quantity" rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}>
                                     <InputNumber style={{ width: '100%' }} min={0} />
                                 </Form.Item>
                             </Col>
@@ -249,7 +249,7 @@ const ProductEdit = (props) => {
                     {/* CỘT PHẢI: HÌNH ẢNH */}
                     <Col span={8} style={{ borderLeft: '1px solid #f0f0f0', textAlign: 'center' }}>
                         <Title level={5} style={{ textAlign: 'left' }}>Ảnh sản phẩm</Title>
-                        <Form.Item name="productImg">
+                        <Form.Item name="product_img">
                             <Upload
                                 customRequest={handleCustomUpload}
                                 listType="picture-card"

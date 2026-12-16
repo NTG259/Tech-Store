@@ -6,13 +6,13 @@ import { addToCart } from "../../service/cart/api";
 
 export default function ProductCard({ 
     id, 
-    productImg, 
-    name, 
-    price, 
-    showAddToCart = true, 
+    product_img: productImg,
+    name,
+    price,
+    showAddToCart = true,
     category,
-    stockQuantity = 0,
-    isHot = false // Thêm prop isHot (mặc định false)
+    stock_quantity: stockQuantity = 0,
+    is_hot: isHot = false,
 }) {
     const [, setHovered] = useState(false);
 
@@ -22,7 +22,7 @@ export default function ProductCard({
     const handleAddToCart = async (e) => {
         e.preventDefault();
         try {
-            await addToCart({ productId: id, quantity: 1 });
+            await addToCart({ product_id: id, quantity: 1 });
             message.success("Đã thêm vào giỏ hàng");
         } catch (err) {
             const errMsg =

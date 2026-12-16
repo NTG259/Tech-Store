@@ -29,20 +29,23 @@ Quy tắc:
 
 ## 2. Đặt tên field JSON
 
-- **Token và dữ liệu xác thực: `snake_case`**. Đây là quy ước đã thống nhất:
-  - response login và refresh: `{ "access_token": "...", "user": {...} }`
-  - localStorage: `access_token`, `user`
-  - Redux `auth` state: `access_token`
-  - cookie refresh token: `rf_token`
-- Ở backend, field Java vẫn viết camelCase. Để ra JSON snake_case, dùng `@JsonProperty`:
+**Toàn bộ API dùng `snake_case`**: request body, response body, query param, và tên field trong lỗi validation.
+
+```json
+{ "id": 1, "full_name": "Nguyễn Văn A", "phone_number": "09...", "is_enabled": true, "created_at": "..." }
+```
+
+- Backend bật sẵn `spring.jackson.property-naming-strategy=SNAKE_CASE` trong `application.properties`. Field Java **vẫn viết camelCase** (`private Long stockQuantity;`), Jackson tự chuyển thành `stock_quantity`. **Không cần, và không nên, gắn `@JsonProperty`** cho từng field.
+- Query param thì Jackson không tự chuyển. Phải ghi rõ tên snake_case:
 
   ```java
-  @JsonProperty("access_token")
-  private String accessToken;
+  @RequestParam(value = "category_id", required = false) Long categoryId
   ```
 
-- Các field nghiệp vụ còn lại (`fullName`, `stockQuantity`, `categoryId`, `totalItems`, …) **hiện đang là camelCase**, và frontend đang đọc theo đúng tên này. Không đổi tên một field đơn lẻ. Nếu chuyển sang snake_case thì phải đổi đồng loạt cả backend lẫn frontend trong cùng một lần.
-- Query param viết camelCase, giống tên field: `?categoryId=1&minPrice=100`.
+  Nếu dùng `@GetMapping(params = {...})` thì tên trong `params` cũng phải là snake_case.
+- Ở frontend, **key của dữ liệu API** viết snake_case: `product.stock_quantity`, `{ product_id: id }`, `dataIndex: 'full_name'`, `<Form.Item name="full_name">`. **Biến, state và props nội bộ của JS vẫn viết camelCase**: `const [totalPages, setTotalPages]`, `stockQuantity = 0`.
+- Dữ liệu xác thực cũng tuân theo quy tắc này: response `{ "access_token", "user" }`, localStorage `access_token`, cookie `rf_token`.
+- Query param ví dụ: `?category_id=1&min_price=100&product_status=PUBLISHED`.
 - Enum gửi và nhận dạng chuỗi viết HOA: `PUBLISHED`, `ADMIN`, `PENDING`.
 - Thời gian dùng `Instant`, serialize sang ISO-8601 UTC.
 
@@ -66,7 +69,7 @@ Quy tắc:
 
 ```json
 {
-  "meta": { "page": 1, "size": 10, "totalPages": 5, "totalItems": 45 },
+  "meta": { "page": 1, "size": 10, "total_pages": 5, "total_items": 45 },
   "data": [ ]
 }
 ```

@@ -50,9 +50,9 @@ const DetailProductModal = (props) => {
                 brand: selectedProductData?.brand || '',
                 category: categoryName, // Sử dụng categoryName đã xử lý an toàn
                 price: selectedProductData?.price || 0,
-                stockQuantity: selectedProductData?.stockQuantity || 0,
+                stock_quantity: selectedProductData?.stock_quantity || 0,
                 description: selectedProductData?.description || 'Không có mô tả',
-                productStatus: selectedProductData.productStatus === "PUBLISHED" ? 'Đang kinh doanh' : 'Ngừng kinh doanh',
+                product_status: selectedProductData.product_status === "PUBLISHED" ? 'Đang kinh doanh' : 'Ngừng kinh doanh',
             });
         } else {
             form.resetFields();
@@ -108,7 +108,7 @@ const DetailProductModal = (props) => {
                                 </Form.Item>
                             </Col>
                             <Col span={8}>
-                                <Form.Item label="Trạng thái" name="productStatus" style={{ marginBottom: '12px' }}>
+                                <Form.Item label="Trạng thái" name="product_status" style={{ marginBottom: '12px' }}>
                                     <Input readOnly />
                                 </Form.Item>
                             </Col>
@@ -125,7 +125,7 @@ const DetailProductModal = (props) => {
                                 </Form.Item>
                             </Col>
                             <Col span={12}>
-                                <Form.Item label="Số lượng tồn" name="stockQuantity" style={{ marginBottom: '12px' }}>
+                                <Form.Item label="Số lượng tồn" name="stock_quantity" style={{ marginBottom: '12px' }}>
                                     <InputNumber style={{ width: '100%' }} readOnly />
                                 </Form.Item>
                             </Col>
@@ -150,13 +150,13 @@ const DetailProductModal = (props) => {
                             justifyContent: 'center'
                         }}>
                             <img
-                                src={selectedProductData?.productImg || ""}
+                                src={selectedProductData?.product_img || ""}
                                 alt="Product"
                                 style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                             />
                         </div>
-                        <Tag color={(selectedProductData?.stockQuantity || 0) > 0 ? "green" : "red"} style={{ fontSize: '14px', padding: '4px 12px' }}>
-                            {(selectedProductData?.stockQuantity || 0) > 0 ? "CÒN HÀNG" : "HẾT HÀNG"}
+                        <Tag color={(selectedProductData?.stock_quantity || 0) > 0 ? "green" : "red"} style={{ fontSize: '14px', padding: '4px 12px' }}>
+                            {(selectedProductData?.stock_quantity || 0) > 0 ? "CÒN HÀNG" : "HẾT HÀNG"}
                         </Tag>
                     </Col>
                 </Row>

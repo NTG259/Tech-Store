@@ -94,7 +94,7 @@ export default function Cart() {
         const payloads = itemsRef.current
             .filter((it) => it.qty > 0)
             .map((it) => ({
-                productId: it.id, // Đảm bảo Backend cần productId ở đây
+                product_id: it.id, // Đảm bảo Backend cần productId ở đây
                 quantity: it.qty,
             }));
 
@@ -139,15 +139,15 @@ export default function Cart() {
                 setError(null);
                 const res = await getCart();
                 
-                const cartItems = res?.data?.cartItems ?? [];
-                const resInvalidItems = res?.data?.invalidItems ?? [];
+                const cartItems = res?.data?.cart_items ?? [];
+                const resInvalidItems = res?.data?.invalid_items ?? [];
 
                 const normalized = (Array.isArray(cartItems) ? cartItems : []).map((ci) => {
                     const product = ci?.product ?? {};
                     const name = product?.name ?? ci?.name ?? "Unknown product";
                     const unitPrice = Number(ci?.price ?? product?.price ?? 0);
                     const qty = Number(ci?.quantity ?? ci?.qty ?? 0);
-                    const image = product?.productImg || product?.image || imgFallback;
+                    const image = product?.product_img || product?.image || imgFallback;
 
                     return {
                         id: product?.id, // Lấy ID của Product để update/delete
@@ -195,7 +195,7 @@ export default function Cart() {
         if (!productId) return;
         
         setInvalidItems((prev) => prev.filter((it) => {
-            const currentId = it.productResponse?.id || it.product?.id;
+            const currentId = it.product_response?.id || it.product?.id;
             return currentId !== productId;
         }));
         
@@ -282,9 +282,9 @@ export default function Cart() {
                                 
                                 <div className="flex flex-col gap-4">
                                     {invalidItems.map((invalidItem, index) => {
-                                        const productData = invalidItem.productResponse || invalidItem.product || {};
+                                        const productData = invalidItem.product_response || invalidItem.product || {};
                                         const name = productData.name || "Unknown Product";
-                                        const image = productData.productImg || imgFallback;
+                                        const image = productData.product_img || imgFallback;
                                         
                                         // ĐÃ CÓ ID TỪ BACKEND
                                         const deleteId = productData.id; 

@@ -71,11 +71,11 @@ const UserForm = (props) => {
     const onFinish = async (values) => {
         setLoading(true);
         const payloadToBackend = {
-            fullName: values.fullName,
+            full_name: values.full_name,
             email: values.email,
             password: values.password,
             role: values.role,
-            phoneNumber: values.phone,
+            phone_number: values.phone,
             address: values.address,
             avatar: imageUrl
         };
@@ -141,7 +141,7 @@ const UserForm = (props) => {
 
                             <Form.Item
                                 label="Full Name"
-                                name="fullName"
+                                name="full_name"
                                 style={{ marginBottom: '12px' }}
                                 rules={[{ required: true, message: 'Vui lòng nhập họ tên!' }]}
                             >

@@ -45,20 +45,20 @@ const User = () => {
                 const formattedData = users.map(user => ({
                     key: user.id,
                     id: user.id,
-                    fullName: user.fullName,
+                    full_name: user.full_name,
                     email: user.email,
-                    phone: user.phoneNumber,
+                    phone: user.phone_number,
                     address: user.address,
                     avatar: user.avatar,
                     role: user.role,
                     // SỬA: Lấy chính xác trường isEnabled từ API
-                    isEnabled: user.isEnabled 
+                    is_enabled: user.is_enabled 
                 }));
 
                 setData(formattedData);
 
-                if (metaData && metaData.totalItems !== undefined) {
-                    setTotal(metaData.totalItems);
+                if (metaData && metaData.total_items !== undefined) {
+                    setTotal(metaData.total_items);
                 }
             }
         } catch (error) {
@@ -114,8 +114,8 @@ const User = () => {
         },
         {
             title: 'Họ và tên',
-            dataIndex: 'fullName',
-            key: 'fullName',
+            dataIndex: 'full_name',
+            key: 'full_name',
             render: (text) => <span style={{ fontWeight: 500, color: '#1890ff' }}>{text}</span>
         },
         {
@@ -131,8 +131,8 @@ const User = () => {
         {
             title: 'Trạng thái',
             // SỬA: Đổi dataIndex thành isEnabled
-            dataIndex: 'isEnabled',
-            key: 'isEnabled',
+            dataIndex: 'is_enabled',
+            key: 'is_enabled',
             align: 'center',
             width: 120,
             render: (isEnabled) => {
@@ -192,25 +192,25 @@ const User = () => {
 
                     {/* SỬA: Sử dụng isEnabled cho logic hiển thị và thông báo */}
                     <Popconfirm
-                        title={record.isEnabled ? "Khóa tài khoản" : "Mở khóa tài khoản"}
-                        description={`Bạn có chắc muốn ${record.isEnabled ? "khóa" : "mở khóa"} ${record.fullName}?`}
-                        onConfirm={() => handleToggleLock(record.id, record.isEnabled)}
+                        title={record.is_enabled ? "Khóa tài khoản" : "Mở khóa tài khoản"}
+                        description={`Bạn có chắc muốn ${record.is_enabled ? "khóa" : "mở khóa"} ${record.full_name}?`}
+                        onConfirm={() => handleToggleLock(record.id, record.is_enabled)}
                         okText="Đồng ý"
                         cancelText="Hủy"
                     >
-                        <Tooltip title={record.isEnabled ? "Khóa tài khoản" : "Mở khóa"}>
+                        <Tooltip title={record.is_enabled ? "Khóa tài khoản" : "Mở khóa"}>
                             <Button
                                 type="default"
                                 shape="circle"
-                                danger={record.isEnabled} 
-                                icon={record.isEnabled ? <LockOutlined /> : <UnlockOutlined style={{ color: '#52c41a' }} />}
+                                danger={record.is_enabled} 
+                                icon={record.is_enabled ? <LockOutlined /> : <UnlockOutlined style={{ color: '#52c41a' }} />}
                             />
                         </Tooltip>
                     </Popconfirm>
 
                     <Popconfirm
                         title="Xóa người dùng"
-                        description={`Bạn có chắc muốn xóa ${record.fullName}?`}
+                        description={`Bạn có chắc muốn xóa ${record.full_name}?`}
                         onConfirm={() => handleDelete(record.id)}
                         okText="Xóa"
                         cancelText="Hủy"

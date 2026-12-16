@@ -52,7 +52,7 @@ const Orders = () => {
           ...prev,
           current: response.meta.page,
           pageSize: response.meta.size,
-          total: response.meta.totalItems,
+          total: response.meta.total_items,
         }));
       } else {
         console.warn("Không có dữ liệu hoặc cấu trúc không đúng:", response);
@@ -102,8 +102,8 @@ const Orders = () => {
     },
     {
       title: 'Ngày tạo',
-      dataIndex: 'createdAt',
-      key: 'createdAt',
+      dataIndex: 'created_at',
+      key: 'created_at',
       render: (text) => {
         if (!text) return "N/A";
         const dateObj = new Date(text);
@@ -127,14 +127,14 @@ const Orders = () => {
     },
     {
       title: 'Người nhận',
-      dataIndex: 'receiverName',
-      key: 'receiverName',
+      dataIndex: 'receiver_name',
+      key: 'receiver_name',
       render: (text) => <span style={{ fontWeight: 500 }}>{text || 'Khách vãng lai'}</span>
     },
     {
       title: 'Tổng giá',
-      dataIndex: 'totalAmount',
-      key: 'totalAmount',
+      dataIndex: 'total_amount',
+      key: 'total_amount',
       render: (text, record) => {
         let total = text;
         if (total === null && record.items) {

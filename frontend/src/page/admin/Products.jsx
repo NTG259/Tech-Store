@@ -78,8 +78,8 @@ const Product = () => {
                 }));
                 setData(formattedData);
 
-                if (metaData && metaData.totalItems !== undefined) {
-                    setTotal(metaData.totalItems);
+                if (metaData && metaData.total_items !== undefined) {
+                    setTotal(metaData.total_items);
                 }
             }
         } catch (error) {
@@ -101,7 +101,7 @@ const Product = () => {
     const handleToggleHot = async (record) => {
         try {
             // Giả sử API nhận vào id và giá trị boolean isHot cần update
-            const newIsHotStatus = !record.isHot;
+            const newIsHotStatus = !record.is_hot;
             
             // BẠN CẦN THÊM HÀM NÀY VÀO FILE API
             const res = await updateProductIsHotAPI(record.id, newIsHotStatus); 
@@ -155,7 +155,7 @@ const Product = () => {
                 <Space>
                     <span style={{ fontWeight: 500, color: '#1890ff' }}>{text}</span>
                     {/* Hiển thị thêm icon nhỏ xíu cạnh tên nếu đang Hot (Tùy chọn) */}
-                    {record.isHot && <FireFilled style={{ color: '#fa8c16' }} />}
+                    {record.is_hot && <FireFilled style={{ color: '#fa8c16' }} />}
                 </Space>
             )
         },
@@ -186,14 +186,14 @@ const Product = () => {
         },
         {
             title: 'Số lượng tồn kho',
-            dataIndex: 'stockQuantity',
-            key: 'stockQuantity',
+            dataIndex: 'stock_quantity',
+            key: 'stock_quantity',
             align: 'center',
         },
         {
             title: 'Trạng thái',
-            dataIndex: 'productStatus',
-            key: 'productStatus',
+            dataIndex: 'product_status',
+            key: 'product_status',
             align: 'center',
             render: (status) => (
                 <Tag color={status === "PUBLISHED" ? 'green' : 'red'}>
@@ -209,9 +209,9 @@ const Product = () => {
             render: (_, record) => (
                 <Space size="small">
                     {/* NÚT THIẾT LẬP HOT */}
-                    <Tooltip title={record.isHot ? "Bỏ trạng thái Hot" : "Đặt làm sản phẩm Hot"}>
+                    <Tooltip title={record.is_hot ? "Bỏ trạng thái Hot" : "Đặt làm sản phẩm Hot"}>
                         <Popconfirm
-                            title={record.isHot ? "Bỏ Hot sản phẩm này?" : "Cập nhật thành sản phẩm Hot?"}
+                            title={record.is_hot ? "Bỏ Hot sản phẩm này?" : "Cập nhật thành sản phẩm Hot?"}
                             onConfirm={() => handleToggleHot(record)}
                             okText="Đồng ý"
                             cancelText="Hủy"
@@ -219,10 +219,10 @@ const Product = () => {
                             <Button
                                 shape="circle"
                                 // Đổi icon và màu cam rực rỡ nếu đang isHot
-                                icon={record.isHot ? <FireFilled /> : <FireOutlined />}
+                                icon={record.is_hot ? <FireFilled /> : <FireOutlined />}
                                 style={{
-                                    color: record.isHot ? '#fff' : '#fa8c16',
-                                    backgroundColor: record.isHot ? '#fa8c16' : 'transparent',
+                                    color: record.is_hot ? '#fff' : '#fa8c16',
+                                    backgroundColor: record.is_hot ? '#fa8c16' : 'transparent',
                                     borderColor: '#fa8c16'
                                 }}
                             />

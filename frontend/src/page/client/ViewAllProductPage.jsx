@@ -19,16 +19,16 @@ export default function AllProductList() {
     const [searchDraft, setSearchDraft] = useState("");
     const [filtersDraft, setFiltersDraft] = useState({
         category: "",
-        minPrice: "",
-        maxPrice: ""
+        min_price: "",
+        max_price: ""
     });
 
     // 2. STATE ÁP DỤNG (Chỉ cập nhật khi ấn Enter hoặc bấm nút - Dùng để gọi API)
     const [appliedSearch, setAppliedSearch] = useState("");
     const [appliedFilters, setAppliedFilters] = useState({
         category: "",
-        minPrice: "",
-        maxPrice: ""
+        min_price: "",
+        max_price: ""
     });
 
     const loadProducts = async () => {
@@ -37,8 +37,8 @@ export default function AllProductList() {
             // Lấy các giá trị từ state APPLIED thay vì state nháp
             const categoryId = appliedFilters.category || undefined;
             const searchName = appliedSearch || undefined;
-            const minPrice = appliedFilters.minPrice || undefined;
-            const maxPrice = appliedFilters.maxPrice || undefined;
+            const minPrice = appliedFilters.min_price || undefined;
+            const maxPrice = appliedFilters.max_price || undefined;
 
             const res = await fetchAllProductsAPI(
                 currentPage,
@@ -52,8 +52,8 @@ export default function AllProductList() {
 
             if (res && res.data) {
                 setProducts(res.data);
-                if (res.meta && res.meta.totalItems !== undefined) {
-                    setTotal(res.meta.totalItems);
+                if (res.meta && res.meta.total_items !== undefined) {
+                    setTotal(res.meta.total_items);
                 }
             }
         } catch (error) {
@@ -106,8 +106,8 @@ export default function AllProductList() {
     const handlePriceSubmit = () => {
         setAppliedFilters(prev => ({
             ...prev,
-            minPrice: filtersDraft.minPrice,
-            maxPrice: filtersDraft.maxPrice
+            min_price: filtersDraft.min_price,
+            max_price: filtersDraft.max_price
         }));
         setPage(1);
     };
@@ -137,8 +137,8 @@ export default function AllProductList() {
                         onCategoryChange={(val) => handleFilterChange("category", val)}
 
                         // 3. Phần khoảng giá
-                        minPrice={filtersDraft.minPrice}
-                        maxPrice={filtersDraft.maxPrice}
+                        minPrice={filtersDraft.min_price}
+                        maxPrice={filtersDraft.max_price}
                         onPriceChange={handleFilterChange}
                         onApplyPrice={handlePriceSubmit}
                     />
@@ -150,7 +150,6 @@ export default function AllProductList() {
                                         <ProductCard
                                             key={product.id}
                                             {...product}
-                                            stockQuantity={product.stockQuantity}
                                         />
                                     ))
                                 ) : (

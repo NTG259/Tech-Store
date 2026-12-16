@@ -35,4 +35,4 @@ Ví dụ minh hoạ: thêm resource `Brand` có trang quản trị CRUD.
   - [ ] User thường gọi API admin thì trả 403.
   - [ ] Dữ liệu sai thì trả 400, kèm `errors.fields`.
   - [ ] Tạo mới, sửa, xoá chạy đúng. Tiếng Việt có dấu lưu và hiển thị đúng.
-- [ ] Field JSON mới đặt tên theo [api-conventions.md](api-conventions.md#2-đặt-tên-field-json).
+- [ ] Request, response và query param đều dùng snake_case, theo [api-conventions.md](api-conventions.md#2-đặt-tên-field-json). `@RequestParam` nhiều từ đã ghi rõ tên snake_case.

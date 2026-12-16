@@ -92,11 +92,11 @@ const ProductForm = (props) => {
             name: values.name,
             brand: values.brand,
             price: values.price,
-            categoryId: values.category, // Hoặc `category: { id: values.category }` tùy theo chuẩn BE của bạn
-            stockQuantity: values.stockQuantity,
+            category_id: values.category, // Hoặc `category: { id: values.category }` tùy theo chuẩn BE của bạn
+            stock_quantity: values.stock_quantity,
             description: values.description,
-            productImg: imageUrl,
-            productStatus: values.productStatus,
+            product_img: imageUrl,
+            product_status: values.product_status,
         };
 
         try {
@@ -141,7 +141,7 @@ const ProductForm = (props) => {
                 form={form}
                 layout="vertical"
                 onFinish={onFinish}
-                initialValues={{ stockQuantity: 0, productStatus: 'DISCONTINUED' }}
+                initialValues={{ stock_quantity: 0, product_status: 'DISCONTINUED' }}
             >
                 <Row gutter={24}>
                     {/* CỘT TRÁI: THÔNG TIN CƠ BẢN */}
@@ -187,7 +187,7 @@ const ProductForm = (props) => {
                                 </Form.Item>
                             </Col>
                             <Col span={8}>
-                                <Form.Item label="Trạng thái kinh doanh" name="productStatus" rules={[{ required: true, message: 'Vui lòng chọn trạng thái' }]}>
+                                <Form.Item label="Trạng thái kinh doanh" name="product_status" rules={[{ required: true, message: 'Vui lòng chọn trạng thái' }]}>
                                     <Select>
                                         <Option value="PUBLISHED">Đang bán</Option>
                                         <Option value="DISCONTINUED">Ngừng kinh doanh</Option>
@@ -214,7 +214,7 @@ const ProductForm = (props) => {
                             <Col span={12}>
                                 <Form.Item
                                     label="Số lượng tồn kho"
-                                    name="stockQuantity"
+                                    name="stock_quantity"
                                     rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
                                 >
                                     <InputNumber style={{ width: '100%' }} min={0} />

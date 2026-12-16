@@ -40,7 +40,7 @@ export function ProductDetail() {
     const handleAddToCart = async () => {
         if (!product) return;
         try {
-            await addToCart({ productId: product.id, quantity: qty });
+            await addToCart({ product_id: product.id, quantity: qty });
             message.success("Đã thêm vào giỏ hàng");
         } catch (err) {
             const errMsg =
@@ -80,7 +80,7 @@ export function ProductDetail() {
                             <div className="w-full md:w-1/2 lg:w-[500px] h-[400px] lg:h-[600px] bg-[#f5f5f5] rounded flex items-center justify-center shrink-0 overflow-hidden">
                                 <img
                                     src={
-                                        product.productImg ||
+                                        product.product_img ||
                                         "https://placehold.co/500x500/f5f5f5/333333/png?text=No+Image"
                                     }
                                     alt={product.name}
@@ -95,7 +95,7 @@ export function ProductDetail() {
 
                                 <div className="flex items-center gap-4">
                                     <span className="text-sm font-medium text-[#00ff66]">
-                                        {product.stockQuantity > 0 ? "In Stock" : "Out of Stock"}
+                                        {product.stock_quantity > 0 ? "In Stock" : "Out of Stock"}
                                     </span>
                                 </div>
 
@@ -155,7 +155,7 @@ export function ProductDetail() {
                                     <button
                                         onClick={handleAddToCart}
                                         className="bg-[#db4444] text-white px-10 h-12 rounded font-medium hover:bg-[#c03c3c] transition-colors disabled:opacity-60"
-                                        disabled={!product || product.stockQuantity <= 0}
+                                        disabled={!product || product.stock_quantity <= 0}
                                     >
                                         Thêm vào giỏ
                                     </button>

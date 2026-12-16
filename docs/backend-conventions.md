@@ -46,6 +46,7 @@ Thêm tính năng mới thì đặt file đúng các thư mục trên. Không t�
   - một đối tượng hoặc một hành động: `ResponseEntity<ApiResponse<T>>`
   - danh sách có phân trang: `ResponseEntity<PaginationResponse<T>>`
 - Phân trang: nhận `page` (bắt đầu từ 1) và `size`, rồi tạo `PageRequest.of(page - 1, size)`.
+- Tham số query nhiều từ phải ghi rõ tên snake_case: `@RequestParam(value = "min_price", required = false) Long minPrice`.
 
 ```java
 @RestController
@@ -100,7 +101,7 @@ public class AdminProductController {
 - Thời gian tạo: field `Instant createdAt`, gán trong `@PrePersist`.
 - Validation (`@NotBlank`, `@Positive`, `@Size`, …) đặt trên **DTO request**. Message validation viết tiếng Việt.
 - Không trả entity có field nhạy cảm (`password`, `refreshToken`) ra API. Phải map sang `...Response` hoặc `UserResponseDTO`.
-- Field JSON cần snake_case (token, …) thì dùng `@JsonProperty("snake_name")`. Xem [api-conventions.md](api-conventions.md#2-đặt-tên-field-json).
+- JSON tự động là snake_case nhờ cấu hình Jackson toàn cục. Field Java vẫn viết camelCase, không gắn `@JsonProperty`. Riêng `@RequestParam` thì phải ghi rõ tên snake_case. Xem [api-conventions.md](api-conventions.md#2-đặt-tên-field-json).
 
 ## 7. Tìm kiếm, lọc, phân trang
 

@@ -29,7 +29,7 @@ const StatCard = ({ title, value, icon, iconBg, iconColor }) => (
 );
 
 const Dashboard = () => {
-    const [summaryStats, setSummaryStats] = useState({ userCount: 0, productCount: 0, orderCount: 0 });
+    const [summaryStats, setSummaryStats] = useState({ user_count: 0, product_count: 0, orderCount: 0 });
     const [revenueData, setRevenueData] = useState([]); 
     const [topProducts, setTopProducts] = useState([]); 
     const [topUsers, setTopUsers] = useState([]); 
@@ -47,14 +47,14 @@ const Dashboard = () => {
             const resSum = await getSummaryAPI(year);
             if (resSum?.status === 200 && resSum.data) {
                 setSummaryStats({
-                    userCount: resSum.data.userCount || 0,
-                    productCount: resSum.data.productCount || 0,
-                    orderCount: resSum.data.orderSuccessCount || 0
+                    user_count: resSum.data.user_count || 0,
+                    product_count: resSum.data.product_count || 0,
+                    orderCount: resSum.data.order_success_count || 0
                 });
-                if (resSum.data.totalRevenueMonthly) {
-                    setRevenueData(resSum.data.totalRevenueMonthly.map(item => ({
+                if (resSum.data.total_revenue_monthly) {
+                    setRevenueData(resSum.data.total_revenue_monthly.map(item => ({
                         month: `T${item.month}`,
-                        revenue: item.totalRevenue
+                        revenue: item.total_revenue
                     })));
                 }
             }
@@ -63,12 +63,12 @@ const Dashboard = () => {
             const resProd = await getTop10Products(year);
             const rawProd = resProd?.data || [];
             setTopProducts(rawProd.map(item => ({
-                id: item.productId,
-                name: item.productName,
-                img: item.productImg,
-                stock: item.stockQuantity,
-                sold: item.totalSold,
-                revenue: item.totalRevenue
+                id: item.product_id,
+                name: item.product_name,
+                img: item.product_img,
+                stock: item.stock_quantity,
+                sold: item.total_sold,
+                revenue: item.total_revenue
             })));
 
             // 3. Fetch Top Khách hàng
@@ -76,10 +76,10 @@ const Dashboard = () => {
             if (resUser?.status === 200) {
                 setTopUsers((resUser.data || []).map((u, i) => ({
                     id: u.id,
-                    name: u.fullName,
+                    name: u.full_name,
                     email: u.email,
-                    orders: u.totalOrder,
-                    spent: u.totalSpend,
+                    orders: u.total_order,
+                    spent: u.total_spend,
                     avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.id || i}`
                 })));
             }
@@ -153,8 +153,8 @@ const Dashboard = () => {
                 
                 {/* THỐNG KÊ TỔNG QUAN */}
                 <Row gutter={[20, 20]}>
-                    <Col xs={24} sm={8}><StatCard title="Tổng Người Dùng" value={summaryStats.userCount} icon={<UserOutlined />} iconBg="#eff6ff" iconColor="#3b82f6" /></Col>
-                    <Col xs={24} sm={8}><StatCard title="Tổng Sản Phẩm" value={summaryStats.productCount} icon={<ProductOutlined />} iconBg="#ecfdf5" iconColor="#10b981" /></Col>
+                    <Col xs={24} sm={8}><StatCard title="Tổng Người Dùng" value={summaryStats.user_count} icon={<UserOutlined />} iconBg="#eff6ff" iconColor="#3b82f6" /></Col>
+                    <Col xs={24} sm={8}><StatCard title="Tổng Sản Phẩm" value={summaryStats.product_count} icon={<ProductOutlined />} iconBg="#ecfdf5" iconColor="#10b981" /></Col>
                     <Col xs={24} sm={8}><StatCard title="Đơn Hàng Thành Công" value={summaryStats.orderCount} icon={<ShoppingOutlined/>} iconBg="#fff7ed" iconColor="#f59e0b" /></Col>
                 </Row>
 

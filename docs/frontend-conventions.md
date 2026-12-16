@@ -26,8 +26,9 @@ utils/axios.custom.js     Axios instance dùng chung
 | Page, layout component | PascalCase, file `.jsx` | `ProductDetail.jsx`, `AppHeader.jsx` |
 | Component trong `components/` | `<entity>.<vai trò>.jsx` | `product.form.jsx`, `user.edit.jsx` |
 | Hàm gọi API | `<động từ><Tên>API` | `fetchAllProductsAPI`, `createProductAPI`, `updateProductIsHotAPI` |
-| Biến/state | camelCase | `isOpenEditProductModal`, `pageSize` |
-| Dữ liệu xác thực | snake_case | `access_token` |
+| Biến, state, props nội bộ | camelCase | `isOpenEditProductModal`, `pageSize`, `totalPages` |
+| Key dữ liệu gửi lên hoặc nhận về từ API | **snake_case** | `product.stock_quantity`, `{ product_id: id }`, `dataIndex: 'full_name'`, `params: { category_id }` |
+| Tên field trong antd `Form.Item` khi giá trị gửi thẳng lên API | snake_case | `<Form.Item name="stock_quantity">` |
 
 Code cũ còn vài hàm không có hậu tố `API` (`getCart`, `addToCart`). Hàm mới **luôn thêm hậu tố `API`**.
 
@@ -40,13 +41,14 @@ Code cũ còn vài hàm không có hậu tố `API` (`getCart`, `addToCart`). H�
   const fetchAllOrdersByAdminAPI = (page, size, status) => {
       const URL_BACKEND = `/api/admin/orders`;
       return axios.get(URL_BACKEND, {
-          params: { page, size, status: status || undefined },
+          params: { page, size, status: status || undefined, category_id: categoryId || undefined },
       });
   };
   ```
 
 - URL viết đường dẫn tương đối bắt đầu bằng `/api/...`. `baseURL` lấy từ `VITE_BACKEND_URL`: khi dev là `http://localhost:8082`, khi chạy Docker thì để rỗng (cùng origin, đi qua nginx).
 - Tham số lọc rỗng thì truyền `undefined` (`value || undefined`), để axios không gửi lên.
+- Khi truyền cả object API vào component bằng spread (`<ProductCard {...product} />`), props nhận được sẽ có tên snake_case. Đổi tên ngay ở chỗ lấy props: `({ product_img: productImg, stock_quantity: stockQuantity = 0 })`.
 - **Interceptor đã bóc response sẵn.** Kết quả `await` nhận được chính là body của backend, không phải axios response:
 
   ```js
@@ -71,7 +73,7 @@ const loadData = async () => {
     try {
         const res = await fetchAllProductsByAdminAPI(current, pageSize, searchText);
         setData(res.data ?? []);
-        setTotal(res.meta?.totalItems ?? 0);
+        setTotal(res.meta?.total_items ?? 0);
     } catch (err) {
         message.error(err?.message || "Lỗi khi tải dữ liệu");
     } finally {

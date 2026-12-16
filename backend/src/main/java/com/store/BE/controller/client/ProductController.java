@@ -43,10 +43,10 @@ public class ProductController {
     public ResponseEntity<PaginationResponse<Product>> getAllProductsByPagination(
             @RequestParam("page") Integer page,
             @RequestParam("size") Integer size,
-            @RequestParam(value = "categoryId", required = false) Long categoryId,
+            @RequestParam(value = "category_id", required = false) Long categoryId,
             @RequestParam(value = "name", required = false) String name,
-            @RequestParam(value = "minPrice", required = false) Long minPrice,
-            @RequestParam(value = "maxPrice", required = false) Long maxPrice) {
+            @RequestParam(value = "min_price", required = false) Long minPrice,
+            @RequestParam(value = "max_price", required = false) Long maxPrice) {
         Pageable pageable = PageRequest.of(page - 1, size);
         ProductSearchRequest request = new ProductSearchRequest();
         request.setCategoryId(categoryId);
